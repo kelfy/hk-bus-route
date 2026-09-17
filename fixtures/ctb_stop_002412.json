@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:14+08:00",
+  "data": {
+    "stop": "002412",
+    "name_tc": "譚臣道, 菲林明道",
+    "name_en": "Thomson Road, Fleming Road",
+    "lat": "22.277403262091",
+    "long": "114.17485950053",
+    "name_sc": "谭臣道, 菲林明道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

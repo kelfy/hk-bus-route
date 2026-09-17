@@ -1,3 +1,5 @@
+> 2026-09-17 review update: 本文件為歷史產品構想。實作、MVP 範圍、ETA 過期、API transport、widget 驗收以 SPEC.md 為準；估算及審批／法律結論唔係保證。
+
 # 計劃書：類「App1933 - KMB/LWB」iOS 應用程式（獨立自建版）
 
 **日期：** 2026-09-17（NZST）
@@ -68,7 +70,7 @@
 | 7 | 實時載客量 | ❌ KMB 專有（車上感應器） | ❌ | — | 替代方案：歷史擁擠統計 + 用戶眾包回報 |
 | 8 | 鄰近路線 | 座標 + geospatial query | ✅ | 低 | — |
 | 9 | 落車提示（到站前通知） | CoreLocation geofence | ✅ | 中 | 要注意電池用量（官方都有註明） |
-| 10 | 收藏車站 | 本地 SwiftData | ✅ | 低 | — |
+| 10 | 收藏車站 | 本地 SQLite | ✅ | 低 | — |
 | 11 | 廣告 | AdMob / 自家 | ✅ | 低 | 但見第 5 節：建議反其道而行 |
 
 ---
@@ -79,7 +81,7 @@
 - SwiftUI 全套 UI + MVVM／TCA 架構
 - API client（async/await + retry + backoff + timeout）
 - 多營運商 adapter 層 + 統一 domain model
-- SwiftData 離線快取（路線／車站可完全離線搜）
+- SQLite 離線快取（路線／車站可完全離線搜）
 - WidgetKit（車站 widget）+ ActivityKit（Live Activity / Dynamic Island 倒數）
 - MapKit 地圖、CoreLocation geofence 落車提示
 - XCTest / swift-testing 單元測試 + snapshot test + mock API fixtures
@@ -112,7 +114,7 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 
 | 風險 | 條款 / 依據 | 影響 | 對策 |
 |---|---|---|---|
-| **商標侵權** | App Store Guideline **5.2.1**（唔可以用其他公司名／logo）＋香港商標註冊 | 應用被下架 + 律師信 | 完全自研品牌；**App 內唔可以出現** "1933"、"KMB"、"九巴"、"龍運"、九巴紅黃色系、九巴 logo |
+| **商標侵權** | App Store Guideline **5.2.1**（唔可以用其他公司名／logo）＋香港商標註冊 | 應用被下架 + 律師信 | 完全自研品牌；禁止冒充官方、使用營運商品牌作 App 名或複製 logo／品牌視覺。營運商名稱可作中性資料來源標示；授權條款要逐項核實 |
 | **4.3(a) Spam 被拒** | App Review 慣用語：*"your app shares a similar binary, metadata, and/or concept as apps previously submitted by a third party"* | 上唔到架 | 必須有**明顯差異化功能** + 明確標示「非官方」 |
 | **抄襲** | Guideline 引言：*"copy another developer's work"* → 移出 App Store 並**開除 Apple Developer Program** | 失去整個開發者身份 | 唔好 scrape 原 App／反編譯／1:1 抄 UI |
 | **開放數據授權** | data.gov.hk — 知識產權擁有人為九巴／龍運；運輸署代為發放 | 被要求下架 | 標明數據來源 + 聲明「非官方、與九巴無關、唔代表其立場」 |
@@ -155,7 +157,7 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 
 | 選項 | iOS | Android | 共用率 | Widget / Live Activity | App Store 4.2 風險 | 上手成本 | 判斷 |
 |---|---|---|---|---|---|---|---|
-| **Expo / React Native**（SDK 57 / RN 0.87） | ✅ | ✅ | 90–95% | ✅ `expo-widgets` SDK 56 起 stable（iOS） | 無（非 webview） | 低（TypeScript） | ⭐ **建議** |
+| **Expo / React Native**（SDK 57 / RN 0.86.3） | ✅ | ✅ | 90–95% | ✅ `expo-widgets` SDK 56 起 stable（iOS） | 無（非 webview） | 低（TypeScript） | ⭐ **建議** |
 | Flutter | ✅ | ✅ | ~90% | 插件分散、質素參差 | 無 | 中（Dart） | 次選 |
 | Capacitor 8 / Ionic | ✅ | ✅ | ~95%（直接搬 web） | 要自己寫 native plugin | ⚠️ **高**（webview shell 易被判 "repackaged website"） | 低 | 唔建議 |
 | Tauri 2（2.11） | ✅ | ✅ | 前端共用，native 要寫 Rust | 生態新、插件未齊 | ⚠️ **高**（WKWebView） | 高（Rust） | 唔建議（本項目） |
@@ -164,7 +166,7 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 
 **點解 Expo 係呢個項目嘅正確答案：**
 - **差異化武器開箱即用**：`expo-widgets`（SDK 56 起 stable，SDK 57 版本 ~57.0.19）可以用 React／TS 寫 iOS Widget 同 Live Activity；Continuous Native Generation 自動處理 Widget Extension target 同 App Group — **唔需要維護獨立 Xcode project**。呢個正正係 Phase 2 嘅核心賣點。
-- **4.2 Minimum Functionality 零風險**：React Native 唔係 webview shell，Apple 唔會當你「repackaged website」（Capacitor / Tauri 就有呢個風險）。
+- **4.2 Minimum Functionality 仍須按實際功能審查**：React Native 唔係 webview shell，框架本身唔保證過審，須以實際功能及原創介面判斷。
 - **Codex 產出質素更高**：Codex 對 TypeScript／JS 生態最強，遠比寫 Swift 可靠；每行程式你（web developer）自己睇得明、改得動、日後可複用於其他客戶項目。
 - **一套 build pipeline 出兩邊**：EAS Build 直接出 IPA + APK／AAB。
 
@@ -175,9 +177,9 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 - **現實共用率 85–90%**，剩返係 widget extension、背景定位、平台權限設定。
 
 **具體 Stack**
-- Expo SDK 57 / React Native 0.87 / TypeScript
+- Expo SDK 57 / React Native 0.86.3 / TypeScript
 - 路由：expo-router｜狀態：Zustand｜資料：TanStack Query + SQLite／MMKV 離線快取
-- Widget / Live Activity：`expo-widgets` + `expo-ui`（iOS）
+- Widget / Live Activity：`expo-widgets` + `@expo/ui`（iOS）
 - 地圖：MapLibre GL｜背景：expo-background-task + expo-location（geofence）
 - 測試：Vitest（domain 層）+ Maestro（E2E）｜CI/CD：EAS Build + GitHub Actions
 - 架構：Feature Modules → Domain (UseCase) → Data (Adapter + Cache + Persistence) → Core
@@ -199,7 +201,7 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 │  Data Layer                                                │
 │   ├─ Operators: KMBAdapter │ CTBAdapter │ MTRAdapter        │
 │   │             │ LRTAdapter │ GMBAdapter │ FerryAdapter    │
-│   ├─ Cache: SwiftData (靜態) + 記憶體 TTL (ETA 30s)         │
+│   ├─ Cache: SQLite (靜態) + 記憶體 TTL (ETA 30s)         │
 │   └─ Remote: Workers Proxy (cache + 聚合 + 降級)            │
 └─────────────────────────┬─────────────────────────────────┘
                           │ HTTPS / JSON
@@ -221,7 +223,7 @@ codex CLI                    ❌ 未安裝 → npm install -g @openai/codex
 ### Phase 1 — MVP：到站時間（1.5–2 週）
 - [ ] 路線搜尋（路線號／起點終點關鍵字，支援中／英／簡）
 - [ ] 車站頁：未來 3 班 ETA（30 秒自動刷新）
-- [ ] 收藏車站（SwiftData 持久化）
+- [ ] 收藏車站（SQLite 持久化）
 - [ ] 主畫面 Widget
 - [ ] 離線快取（路線 + 車站可離線搜）
 - **驗收：** 用戶搜「1A」→「中秀茂坪」→ 見到真實 ETA，30 秒自動更新，飛航模式下仍可搜路線

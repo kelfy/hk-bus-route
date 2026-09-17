@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:16+08:00",
+  "data": {
+    "stop": "002491",
+    "name_tc": "昇平樓, 成和道",
+    "name_en": "Shing Ping Mansion, Sing Woo Road",
+    "lat": "22.267818852091",
+    "long": "114.18685370053",
+    "name_sc": "升平楼, 成和道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

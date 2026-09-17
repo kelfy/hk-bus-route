@@ -1,10 +1,10 @@
 # Project-scoped Codex configuration.
 # Codex loads this only when you trust the project.
 #
-# Network access is OFF by default in the sandbox. That is intentional for this repo:
-# all development and tests run against the REAL captured responses in fixtures/.
+# Offline tests use real captured responses in fixtures/. Active session permissions determine
+# whether authorised npm installation, fixture refresh and manual smoke checks can use network.
 # Uncomment the line below only for a task that must reach the live open-data APIs
-# (e.g. refreshing fixtures). Prefer running ./scripts/api-smoke.sh yourself instead.
+# (e.g. refreshing fixtures). The agent may run ./scripts/api-smoke.sh within authorised scope.
 
 [sandbox_workspace_write]
 # network_access = true

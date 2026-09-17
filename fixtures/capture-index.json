@@ -1,0 +1,296 @@
+[
+  {
+    "file": "kmb_route_list.json",
+    "url": "https://data.etabus.gov.hk/v1/transport/kmb/route/",
+    "capturedAt": "2026-09-17T09:21:54.334271+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "kmb_stop_list.json",
+    "url": "https://data.etabus.gov.hk/v1/transport/kmb/stop",
+    "capturedAt": "2026-09-17T09:21:55.255506+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_route_stop.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/1/outbound",
+    "capturedAt": "2026-09-17T09:21:55.781168+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_route_stop_1_I.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/1/inbound",
+    "capturedAt": "2026-09-17T09:21:56.609023+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_route_list.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/route/CTB",
+    "capturedAt": "2026-09-17T09:22:09.557702+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001025.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001025",
+    "capturedAt": "2026-09-17T09:22:10.484484+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001027.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001027",
+    "capturedAt": "2026-09-17T09:22:10.502325+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001044.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001044",
+    "capturedAt": "2026-09-17T09:22:10.664918+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001049.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001049",
+    "capturedAt": "2026-09-17T09:22:11.176526+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001050.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001050",
+    "capturedAt": "2026-09-17T09:22:11.411258+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001052.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001052",
+    "capturedAt": "2026-09-17T09:22:11.667089+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001054.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001054",
+    "capturedAt": "2026-09-17T09:22:12.115364+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001056.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001056",
+    "capturedAt": "2026-09-17T09:22:12.310881+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001140.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001140",
+    "capturedAt": "2026-09-17T09:22:12.557676+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001142.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001142",
+    "capturedAt": "2026-09-17T09:22:12.778102+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001173.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001173",
+    "capturedAt": "2026-09-17T09:22:12.972257+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_001175.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/001175",
+    "capturedAt": "2026-09-17T09:22:13.448786+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002402.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002402",
+    "capturedAt": "2026-09-17T09:22:13.682532+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002403.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002403",
+    "capturedAt": "2026-09-17T09:22:13.903422+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002412.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002412",
+    "capturedAt": "2026-09-17T09:22:14.430975+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002431.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002431",
+    "capturedAt": "2026-09-17T09:22:14.595211+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002427.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002427",
+    "capturedAt": "2026-09-17T09:22:14.658424+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002449.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002449",
+    "capturedAt": "2026-09-17T09:22:15.289420+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002446.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002446",
+    "capturedAt": "2026-09-17T09:22:15.331340+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002453.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002453",
+    "capturedAt": "2026-09-17T09:22:15.346651+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002490.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002490",
+    "capturedAt": "2026-09-17T09:22:16.065104+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002491.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002491",
+    "capturedAt": "2026-09-17T09:22:16.229269+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002467.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002467",
+    "capturedAt": "2026-09-17T09:22:16.352111+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002492.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002492",
+    "capturedAt": "2026-09-17T09:22:17.082812+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002537.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002537",
+    "capturedAt": "2026-09-17T09:22:17.262610+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002493.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002493",
+    "capturedAt": "2026-09-17T09:22:17.273704+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002539.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002539",
+    "capturedAt": "2026-09-17T09:22:18.111605+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002540.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002540",
+    "capturedAt": "2026-09-17T09:22:18.207833+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002548.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002548",
+    "capturedAt": "2026-09-17T09:22:18.350591+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002549.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002549",
+    "capturedAt": "2026-09-17T09:22:18.817048+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002550.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002550",
+    "capturedAt": "2026-09-17T09:22:19.149023+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002552.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002552",
+    "capturedAt": "2026-09-17T09:22:19.156582+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002553.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002553",
+    "capturedAt": "2026-09-17T09:22:19.519849+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002566.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002566",
+    "capturedAt": "2026-09-17T09:22:20.080063+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_002560.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/002560",
+    "capturedAt": "2026-09-17T09:22:20.232182+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "ctb_stop_003845.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/stop/003845",
+    "capturedAt": "2026-09-17T09:22:20.431100+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2000997.json",
+    "url": "https://data.etagmb.gov.hk/route/2000997",
+    "capturedAt": "2026-09-17T09:22:20.470607+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2003045.json",
+    "url": "https://data.etagmb.gov.hk/route/2003045",
+    "capturedAt": "2026-09-17T09:22:20.776679+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2003048.json",
+    "url": "https://data.etagmb.gov.hk/route/2003048",
+    "capturedAt": "2026-09-17T09:22:21.075042+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2003051.json",
+    "url": "https://data.etagmb.gov.hk/route/2003051",
+    "capturedAt": "2026-09-17T09:22:22.064282+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2003771.json",
+    "url": "https://data.etagmb.gov.hk/route/2003771",
+    "capturedAt": "2026-09-17T09:22:22.700132+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_stop_routes_20000010.json",
+    "url": "https://data.etagmb.gov.hk/stop-route/20000010",
+    "capturedAt": "2026-09-17T09:22:23.031078+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2001004.json",
+    "url": "https://data.etagmb.gov.hk/route/2001004",
+    "capturedAt": "2026-09-17T09:22:23.224917+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "gmb_route_2000999.json",
+    "url": "https://data.etagmb.gov.hk/route/2000999",
+    "capturedAt": "2026-09-17T09:22:23.256517+00:00",
+    "trimmed": false
+  }
+]

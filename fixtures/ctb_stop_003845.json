@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:20+08:00",
+  "data": {
+    "stop": "003845",
+    "name_tc": "金鐘 - 金鐘廊, 金鐘道",
+    "name_en": "Admiralty - Queensway Plaza, Queensway",
+    "lat": "22.278485362091",
+    "long": "114.16447808053",
+    "name_sc": "金钟 - 金钟廊, 金钟道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

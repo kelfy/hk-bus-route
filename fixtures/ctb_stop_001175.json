@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:13+08:00",
+  "data": {
+    "stop": "001175",
+    "name_tc": "急庇利街, 德輔道中",
+    "name_en": "Cleverly Street, Des Voeux Road Central",
+    "lat": "22.286597682091",
+    "long": "114.15157623053",
+    "name_sc": "急庇利街, 德辅道中",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

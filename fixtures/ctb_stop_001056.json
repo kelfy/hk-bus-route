@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:12+08:00",
+  "data": {
+    "stop": "001056",
+    "name_tc": "中環街市, 德輔道中",
+    "name_en": "Central Market, Des Voeux Road Central",
+    "lat": "22.284855172091",
+    "long": "114.15539392053",
+    "name_sc": "中环街市, 德辅道中",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

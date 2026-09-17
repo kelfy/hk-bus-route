@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:18+08:00",
+  "data": {
+    "stop": "002540",
+    "name_tc": "天樂里, 灣仔道",
+    "name_en": "Tin Lok Lane, Wan Chai Road",
+    "lat": "22.277898752091",
+    "long": "114.17916388053",
+    "name_sc": "天乐里, 湾仔道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

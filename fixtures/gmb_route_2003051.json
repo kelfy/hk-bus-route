@@ -1,0 +1,135 @@
+{
+  "type": "Route",
+  "version": "1.0",
+  "generated_timestamp": "2026-09-17T17:22:22.018+08:00",
+  "data": [
+    {
+      "route_id": 2003051,
+      "region": "HKI",
+      "route_code": "22S",
+      "description_tc": "特别班次",
+      "description_sc": "特别班次",
+      "description_en": "Special Departure",
+      "directions": [
+        {
+          "route_seq": 1,
+          "orig_tc": "中環(中環碼頭)",
+          "orig_sc": "中环(中环码头)",
+          "orig_en": "Central (Central Ferry Piers)",
+          "dest_tc": "薄扶林花園",
+          "dest_sc": "薄扶林花园",
+          "dest_en": "Pok Fu Lam Gardens",
+          "remarks_tc": null,
+          "remarks_sc": null,
+          "remarks_en": null,
+          "headways": [
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 1,
+              "start_time": "09:15:00",
+              "end_time": "09:45:00",
+              "frequency": 25,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 2,
+              "start_time": "09:46:00",
+              "end_time": "20:30:00",
+              "frequency": 25,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 3,
+              "start_time": "06:45:00",
+              "end_time": "08:30:00",
+              "frequency": 15,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 4,
+              "start_time": "08:31:00",
+              "end_time": "09:45:00",
+              "frequency": 25,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 5,
+              "start_time": "09:46:00",
+              "end_time": "20:30:00",
+              "frequency": 25,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "public_holiday": true,
+              "headway_seq": 6,
+              "start_time": "07:30:00",
+              "end_time": "20:30:00",
+              "frequency": 25,
+              "frequency_upper": null
+            }
+          ],
+          "data_timestamp": "2026-08-11T10:23:48.801+08:00"
+        }
+      ],
+      "data_timestamp": "2026-08-11T10:23:48.801+08:00"
+    }
+  ]
+}

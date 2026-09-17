@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:12+08:00",
+  "data": {
+    "stop": "001142",
+    "name_tc": "中銀大廈, 金鐘道",
+    "name_en": "Bank of China Tower, Queensway",
+    "lat": "22.279480102091",
+    "long": "114.16214434053",
+    "name_sc": "中银大厦, 金钟道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

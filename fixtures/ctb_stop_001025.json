@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:10+08:00",
+  "data": {
+    "stop": "001025",
+    "name_tc": "皇后像廣場, 遮打道",
+    "name_en": "Statue Square, Chater Road",
+    "lat": "22.281482342091",
+    "long": "114.16005494053",
+    "name_sc": "皇后像广场, 遮打道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

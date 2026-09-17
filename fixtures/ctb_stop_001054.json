@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:11+08:00",
+  "data": {
+    "stop": "001054",
+    "name_tc": "置地廣場, 德輔道中",
+    "name_en": "The Landmark, Des Voeux Road Central",
+    "lat": "22.281316152091",
+    "long": "114.15825054053",
+    "name_sc": "置地广场, 德辅道中",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

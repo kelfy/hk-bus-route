@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:16+08:00",
+  "data": {
+    "stop": "002467",
+    "name_tc": "立德里, 摩理臣山道",
+    "name_en": "Lap Tak Lane, Morrison Hill Road",
+    "lat": "22.276064312091",
+    "long": "114.18020849053",
+    "name_sc": "立德里, 摩理臣山道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

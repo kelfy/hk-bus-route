@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:11+08:00",
+  "data": {
+    "stop": "001050",
+    "name_tc": "歷山大廈, 德輔道中",
+    "name_en": "Alexandra House, Des Voeux Road Central",
+    "lat": "22.281459032091",
+    "long": "114.15830013053",
+    "name_sc": "历山大厦, 德辅道中",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

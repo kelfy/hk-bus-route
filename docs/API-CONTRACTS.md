@@ -1,8 +1,10 @@
 # API Contracts — verified live 2026-09-17
 
-Every payload below was captured from production on **2026-09-17 17:36 NZST (13:36 HKT)**.
+Original ETA samples were captured on **2026-09-17 around 13:37 HKT**.
+Static lists and join fixtures were refreshed during the review; `fixtures/capture-index.json`
+records exact UTC capture time, URL and trimming for each new capture.
 Field lists are **exact** — taken from the real responses saved in `fixtures/`.
-No authentication, no API key, no rate-limit header. All timestamps are ISO-8601 with `+08:00`.
+No authentication, no API key, no rate-limit header. Bus/GMB timestamps carry `+08:00`; MTR/LRT server times have no offset and must be parsed as HKT. Counts below describe original captures, not permanent API guarantees.
 
 **Rule: if a field is not listed here and does not appear in `fixtures/`, do not use it.**
 
@@ -35,8 +37,9 @@ Returns **1600** entries (route × bound × service_type). **Official guidance: 
 ### 1.3 Single stop — `GET /stop/{stop_id}` → `fixtures/kmb_stop_detail.json`
 Same shape as one row of 1.2, inside `data`.
 
-### 1.4 Route-stop sequence — `GET /route-stop/{route}/{bound}/{service_type}`
+### 1.4 Route-stop sequence — `GET /route-stop/{route}/{direction}/{service_type}`
 → `fixtures/kmb_route_stop_1A_O.json` (35 rows for route 1A outbound)
+Path direction is `outbound` / `inbound`; payload `bound` is `O` / `I`.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -56,7 +59,7 @@ Same shape as one row of 1.2, inside `data`.
 | `seq` | number | stop sequence |
 | `dest_en` / `dest_tc` / `dest_sc` | string | |
 | `eta_seq` | number | 1, 2, 3 … the 3 next buses |
-| `eta` | string \| **null** | ISO-8601 arrival. **`null` = no further bus / last bus departed → render `—`, never "0 min"** |
+| `eta` | string \| **null** | ISO-8601 arrival. **`null` = no arrival estimate for this row → render `—`, never "0 min"; preserve remarks rather than infer why** |
 | `rmk_en` / `rmk_tc` / `rmk_sc` | string | free text, often empty. Real example: `原定班次` / `Scheduled Bus` |
 | `data_timestamp` | ISO | when the operator generated this ETA — use for the "updated Ns ago" indicator |
 
@@ -74,6 +77,15 @@ Same wrapper as KMB.
 | `GET /route/CTB` (408 routes) | `ctb_route_list.json` | `co`, `route`, `orig_tc/en/sc`, `dest_tc/en/sc`, `data_timestamp` |
 | `GET /route-stop/CTB/{route}/{dir}` | `ctb_route_stop.json` | `co`, `route`, `dir`, `seq`, `stop`, `data_timestamp` |
 | `GET /eta/CTB/{stop_id}/{route}` | `ctb_eta.json` | `co`, `route`, `dir`, `seq`, `stop`, `dest_tc/en/sc`, `eta`, `eta_seq`, `rmk_tc/en/sc`, `data_timestamp` |
+
+Stop detail: `GET /stop/{stop_id}` → `fixtures/ctb_stop_*.json`, `data` object
+with `stop`, `name_tc/en/sc`, `lat`, `long` (coordinate strings). IDs retain leading zeroes.
+Route-stop path direction is `outbound` / `inbound`; payload `dir` is `O` / `I`.
+Stop-wide ETA requires the local stop→route index and one request per route, with concurrency
+limited to 3; filter each response by route identity/direction/stop sequence before grouping.
+
+Full review capture: CTB route 47P lacks `orig_sc` and `dest_sc`; these fields are optional
+in route-list schema only, with tc→sc fallback in the parser. Do not weaken required tc/en fields.
 
 Note: CTB uses `dir` (`"O"`/`"I"`) everywhere — there is no `bound` field.
 
@@ -120,7 +132,7 @@ Line codes seen: `AEL`, `TCL`, `TML` (others: `TWL`, `KTL`, `ISL`, `EAL`, `SIL`,
     "route_list": [ { "train_length":1, "arrival_departure":"D", "dest_en":"Tuen Mun Ferry Pier",
       "dest_ch":"屯門碼頭", "time_en":"14 mins", "time_ch":"14 分鐘", "route_no":"614",
       "special":0, "stop":0, "additionalInfo1":"", "routeRemarkEng2":"", "routeRemarkChi2":"" } ] } ],
-  "status": 0, "system_time": "..." }
+  "status": 1, "system_time": "..." }
 ```
 
 - **Pre-formatted strings**, not timestamps: `time_en` `"14 mins"` / `time_ch` `"14 分鐘"`; `"-"` when unknown.
@@ -138,7 +150,23 @@ Wrapper: `{ "type", "version", "generated_timestamp", "data" }`
 | `GET /route` | `gmb_route_list.json` | `data.routes` = `{ HKI: [codes], KLN: [...], NT: [...] }`, plus `data.data_timestamp` |
 | `GET /route/{region}` | — | same but one region. Region ∈ `HKI`, `KLN`, `NT` (**case sensitive — lowercase returns HTTP 500**) |
 | `GET /stop/{stop_id}` | `gmb_stop.json` | `data.coordinates.wgs84.{latitude,longitude}`, `data.coordinates.hk80`, `data.enabled`, `data.remarks_tc/sc/en`, `data.data_timestamp` |
-| `GET /eta/stop/{stop_id}` | `gmb_stop_eta.json` | array of `{ route_id, route_seq, stop_seq, enabled, eta: [ {eta_seq, eta, ...} ] }` |
+| `GET /eta/stop/{stop_id}` | `gmb_stop_eta.json` | array of `{ route_id, route_seq, stop_seq, enabled, eta: [ {eta_seq, diff, timestamp, remarks_tc/sc/en} ] }`; disabled rows may instead carry `description_tc/sc/en` |
+
+Additional verified join endpoints (official spec and captured payloads):
+- `GET /route/{route_id}` → `gmb_route_<id>.json`: `data` is an array of route variants
+  with `region`, `route_code`, `route_id`, `description_tc/sc/en`, `directions`, `data_timestamp`.
+  Each direction has `route_seq`, `orig_tc/sc/en`, `dest_tc/sc/en`, `remarks_tc/sc/en`, `headways`, `data_timestamp`.
+- `GET /stop-route/{stop_id}` → `gmb_stop_routes_20000010.json`: `data` rows contain
+  `route_id`, `route_seq`, `stop_seq`, `name_tc/sc/en`. Names may differ by route occurrence;
+  keep occurrence labels rather than invent one universal station name.
+- `GET /route-stop/{route_id}/{route_seq}`: official spec supports `data.route_stops` rows
+  `{stop_seq, stop_id, name_tc/sc/en}` and `data.data_timestamp`; no captured fixture yet,
+  so capture before implementing full GMB route browsing.
+
+Inner ETA `timestamp` is absolute arrival, `diff` is provider-relative minutes; remarks are nullable.
+Use wrapper `generated_timestamp` as observation time because an ETA row has no `data_timestamp`.
+Join ETA `(route_id, route_seq)` to route directions for destination and `(route_id, route_seq, stop_seq)`
+to stop-route names. `GET /stop/{id}` supplies coordinates, not a name or ID (ID is request context).
 
 GMB route identity is **`route_id` (number) + `route_seq`** — not a route code string. Route codes are
 only unique within a region, so always display region + code.
@@ -153,9 +181,9 @@ before implementing.
 
 ## 7. Cross-provider gotchas (these cause real bugs)
 
-1. **Null ETA means "no more buses", not "now".** `eta: null` → render `—`. Never `0 分鐘`.
-2. **`seq` / `service_type` / `lat` / `long` / `ttnt` arrive as strings** in KMB payloads but as
-   numbers in others. Normalise in the adapter; the domain model uses numbers.
+1. **Null ETA means no estimate for that row, not "now".** `eta: null` → render `—`. Never `0 分鐘`.
+2. **`seq` / `service_type` / `lat` / `long` arrive as strings** in KMB static payloads;
+   KMB ETA seq/service_type are numeric, MTR `ttnt` is string, CTB coordinates are strings. Normalise in the adapter; the domain model uses numbers.
 3. **No `sc` (simplified) for MTR Light Rail** — fall back `ch` → `sc`.
 4. **LWB routes are delivered inside the KMB dataset** (`co: "KMB"`), including the stop list and ETAs.
    Do not build a separate LWB adapter or a separate LWB fetch. Attribute as "KMB / LWB".
@@ -164,7 +192,8 @@ before implementing.
    are all valid states that need an empty-state UI — none of them are errors.
 7. **Never sum or "improve" ETAs.** Display what the operator published, plus its `data_timestamp`.
    We are not an authority on bus location.
-8. KMB route list must be **fetched once daily, not per user session** — the backend worker owns this.
+8. KMB static lists use a daily version, refreshed after 05:00 HKT. Phase 1 uses the local
+   repository and bootstrap snapshot; later a Worker owns shared refresh (SPEC §5–7).
 
 ---
 
@@ -187,9 +216,17 @@ interface Eta {
   operator: Operator;
   routeCode: string;               // display code, e.g. "1A", "614"
   destination: LocalisedText;
-  minutes: number | null;          // derived from timestamp-now, floor; null = no service
-  arrivalAt: string | null;        // ISO-8601 with offset
-  seq: number;                     // 1,2,3 = the next three
+  stopId: string;                  // provider-namespaced, from request context if absent
+  routeId: string;                 // stable canonical route identity, see rules below
+  serviceType?: number;           // KMB variant
+  region?: 'HKI' | 'KLN' | 'NT'; // GMB
+  providerRouteId?: number;        // GMB numeric route_id
+  routeSequence?: number;         // GMB route_seq
+  stopSequence?: number;          // upstream seq / stop_seq, not arrival order
+  arrivalSequence: number;        // upstream eta_seq / train seq
+  arrivalAt: string | null;        // timestamp-based operators only, ISO with +08:00
+  reportedMinutes: number | null; // MTR ttnt / LRT time_en / GMB diff; null for KMB/CTB
+  observedAt: string;             // explicit provider observation timestamp, HKT-normalised
   remark: LocalisedText | null;    // e.g. 原定班次 / Scheduled Bus
   dataTimestamp: string | null;
   platform?: string;               // MTR only
@@ -197,4 +234,18 @@ interface Eta {
 }
 ```
 
-`minutes` is **derived at render time** from `arrivalAt`, never stored, never cached.
+Persist raw arrival/observation data, never a display countdown. Inject `now` at render/use-case time.
+- Route identities: `kmb:<code>:<O|I>:<serviceType>` (LWB shares KMB source),
+  `ctb:<code>:<O|I>`, `mtr:<line>:<UP|DOWN>:<destination>`,
+  `lrt:<route>:<platform>:<destination>`, `gmb:<region>:<route_id>:<route_seq>`.
+- ETA identity: `(stopId, routeId, stopSequence, arrivalSequence)`; preserve repeated stop occurrences.
+- `Route` is `{id, operator, code, direction, origin: LocalisedText, destination: LocalisedText,
+  serviceType?, region?, providerRouteId?, routeSequence?}`. Code alone is not a key.
+- Parser context includes requested stop/line and static join tables; `parse(raw, context)` is allowed.
+  Missing required joins produce a typed incomplete-static-data error, never invented names.
+- MTR preserves published `ttnt` and scheduled `time`; its display countdown ages `ttnt`
+  from `curr_time`. LRT ages parsed `time_en` from `system_time` without claiming a precise arrival.
+- Bus/GMB display countdown derives from the absolute arrival. SPEC §4 governs stale/expiry.
+
+Primary references: [GMB official specification](https://data.etagmb.gov.hk/static/GMB_ETA_API_Specification.pdf)
+and the URLs recorded in the fixture manifest. Unknown status codes are errors, not empty service.

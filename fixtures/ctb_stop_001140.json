@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:12+08:00",
+  "data": {
+    "stop": "001140",
+    "name_tc": "金鐘 - 太古廣場, 金鐘道",
+    "name_en": "Admiralty - Pacific Place, Queensway",
+    "lat": "22.278070732091",
+    "long": "114.16486695053",
+    "name_sc": "金钟 - 太古广场, 金钟道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

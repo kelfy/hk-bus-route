@@ -1,0 +1,63 @@
+{
+  "type": "Stop-Route",
+  "version": "1.0",
+  "generated_timestamp": "2026-09-17T17:22:22.995+08:00",
+  "data": [
+    {
+      "route_id": 2000997,
+      "route_seq": 2,
+      "stop_seq": 13,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2000999,
+      "route_seq": 2,
+      "stop_seq": 12,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2001004,
+      "route_seq": 1,
+      "stop_seq": 12,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2003045,
+      "route_seq": 2,
+      "stop_seq": 12,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2003048,
+      "route_seq": 2,
+      "stop_seq": 6,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2003051,
+      "route_seq": 1,
+      "stop_seq": 12,
+      "name_tc": "薄扶林道, 蒲飛路巴士總站",
+      "name_sc": "薄扶林道, 蒲飞路巴士总站",
+      "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road"
+    },
+    {
+      "route_id": 2003771,
+      "route_seq": 1,
+      "stop_seq": 20,
+      "name_tc": "薄扶林道, 近蒲飛路",
+      "name_sc": "薄扶林道, 近蒲飞路",
+      "name_en": "Pokfulam Road near Pokfield Road"
+    }
+  ]
+}

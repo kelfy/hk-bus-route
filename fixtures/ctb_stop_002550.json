@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:19+08:00",
+  "data": {
+    "stop": "002550",
+    "name_tc": "跑馬地 (下)",
+    "name_en": "Happy Valley (Lower)",
+    "lat": "22.270337792091",
+    "long": "114.18483108053",
+    "name_sc": "跑马地 (下)",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

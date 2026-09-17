@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:20+08:00",
+  "data": {
+    "stop": "002560",
+    "name_tc": "箕璉坊",
+    "name_en": "Green Lane",
+    "lat": "22.265346372091",
+    "long": "114.18855798053",
+    "name_sc": "箕琏坊",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

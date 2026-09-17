@@ -1,3 +1,5 @@
+> Review update: network access follows active session permissions. Authorised npm installs, fixture refresh and smoke checks may run directly; unit tests remain offline. Phase 1 transport/widget/expiry follow SPEC.md.
+
 # Codex kickoff prompt (copy-paste into `codex` at the repo root)
 
 Repo: `~/Projects/hkbus-eta`  ·  Run: `cd ~/Projects/hkbus-eta && codex --sandbox workspace-write`
@@ -44,7 +46,7 @@ Implement task T0.2 from docs/TASKS-PHASE-0-1.md.
 
 ```
 Review your last 3 commits against docs/SPEC.md and docs/DESIGN.md:
-- any forbidden string from AGENTS.md §6? search the repo and show the result
+- any operator-branded app name/title/bundle ID/icon or misleading official claim? audit shipped branding; factual source labels and API identifiers are allowed
 - any fetch() outside src/data/? search and show
 - any hardcoded user-facing string outside src/i18n/? search and show
 - do all acceptance criteria of those tasks hold? prove each one with a command.

@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:15+08:00",
+  "data": {
+    "stop": "002453",
+    "name_tc": "景光街",
+    "name_en": "King Kwong Street",
+    "lat": "22.268939962091",
+    "long": "114.18483901053",
+    "name_sc": "景光街",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

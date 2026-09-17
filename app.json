@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "HK Transit ETA",
+    "slug": "hkbus-eta",
+    "version": "0.1.0",
+    "scheme": "hktransiteta",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

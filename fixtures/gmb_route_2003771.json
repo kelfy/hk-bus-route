@@ -1,0 +1,254 @@
+{
+  "type": "Route",
+  "version": "1.0",
+  "generated_timestamp": "2026-09-17T17:22:22.659+08:00",
+  "data": [
+    {
+      "route_id": 2003771,
+      "region": "HKI",
+      "route_code": "55",
+      "description_tc": "正常班次",
+      "description_sc": "",
+      "description_en": "Normal Route",
+      "directions": [
+        {
+          "route_seq": 1,
+          "orig_tc": "瑪麗醫院",
+          "orig_sc": "玛丽医院",
+          "orig_en": "Queen Mary Hospital",
+          "dest_tc": "中環站(干諾道中)(循環線)",
+          "dest_sc": "中环站(干诺道中)(循环线)",
+          "dest_en": "Central Station (Connaught Road Central)(Circular)",
+          "remarks_tc": null,
+          "remarks_sc": null,
+          "remarks_en": null,
+          "headways": [
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 1,
+              "start_time": "06:30:00",
+              "end_time": "10:00:00",
+              "frequency": 6,
+              "frequency_upper": 8
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 2,
+              "start_time": "10:00:00",
+              "end_time": "16:00:00",
+              "frequency": 8,
+              "frequency_upper": 10
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 3,
+              "start_time": "16:00:00",
+              "end_time": "19:00:00",
+              "frequency": 7,
+              "frequency_upper": 8
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 4,
+              "start_time": "19:00:00",
+              "end_time": "20:00:00",
+              "frequency": 8,
+              "frequency_upper": 10
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 5,
+              "start_time": "20:00:00",
+              "end_time": "22:50:00",
+              "frequency": 12,
+              "frequency_upper": 15
+            },
+            {
+              "weekdays": [
+                true,
+                true,
+                true,
+                true,
+                true,
+                false,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 6,
+              "start_time": "22:50:00",
+              "end_time": "23:10:00",
+              "frequency": 20,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 7,
+              "start_time": "06:30:00",
+              "end_time": "19:00:00",
+              "frequency": 12,
+              "frequency_upper": 15
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 8,
+              "start_time": "19:00:00",
+              "end_time": "22:30:00",
+              "frequency": 15,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false
+              ],
+              "public_holiday": false,
+              "headway_seq": 9,
+              "start_time": "22:30:00",
+              "end_time": "23:10:00",
+              "frequency": 20,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "public_holiday": true,
+              "headway_seq": 10,
+              "start_time": "06:30:00",
+              "end_time": "11:30:00",
+              "frequency": 15,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "public_holiday": true,
+              "headway_seq": 11,
+              "start_time": "11:30:00",
+              "end_time": "19:00:00",
+              "frequency": 12,
+              "frequency_upper": 15
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "public_holiday": true,
+              "headway_seq": 12,
+              "start_time": "19:00:00",
+              "end_time": "22:30:00",
+              "frequency": 15,
+              "frequency_upper": null
+            },
+            {
+              "weekdays": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true
+              ],
+              "public_holiday": true,
+              "headway_seq": 13,
+              "start_time": "22:30:00",
+              "end_time": "23:10:00",
+              "frequency": 20,
+              "frequency_upper": null
+            }
+          ],
+          "data_timestamp": "2026-06-22T18:20:40.429+08:00"
+        }
+      ],
+      "data_timestamp": "2026-06-22T18:20:40.429+08:00"
+    }
+  ]
+}

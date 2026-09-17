@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:14+08:00",
+  "data": {
+    "stop": "002431",
+    "name_tc": "柯布連道, 軒尼詩道",
+    "name_en": "O'Brien Road, Hennessy Road",
+    "lat": "22.277694092091",
+    "long": "114.17312989053",
+    "name_sc": "柯布连道, 轩尼诗道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

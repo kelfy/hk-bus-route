@@ -1,3 +1,5 @@
+> Reviewed: SPEC.md is authoritative. Widget foreground first slice is Phase 1; background refresh/Live Activity/Worker are later. Production snapshots are not fixtures.
+
 # TASKS — Phase 0 & Phase 1
 
 One task per Codex run. Do not start the next task in the same run.
@@ -10,12 +12,12 @@ Report format: **what changed / commands run / actual output / anything unverifi
 
 ### T0.1 — Project scaffold
 **Objective:** create the Expo TypeScript app in the repo root, without breaking the existing docs.
-**Steps:** `npx create-expo-app@latest . --template blank-typescript` (repo already contains `docs/ fixtures/ scripts/ mockups/ prompts/` — keep them), then add `expo-router` per its install guide, set `"strict": true` in tsconfig, add scripts `typecheck` / `lint` / `test` / `smoke` to package.json, install and configure Vitest + eslint.
+**Steps:** Generate the official SDK 57 blank TypeScript template in a temporary directory and copy scaffold-only files into the non-empty repo (never overwrite AGENTS.md/docs); if create-expo-app is incompatible with npm JSON output, extract the pinned official template tarball (repo already contains `docs/ fixtures/ scripts/ mockups/ prompts/` — keep them), then add `expo-router` and its required peer dependencies per its official install guide, set `"strict": true` in tsconfig, add scripts `typecheck` / `lint` / `test` / `smoke` to package.json, install and configure Vitest + eslint.
 **Acceptance:** `npm run typecheck` and `npm test` pass (0 tests is acceptable here), `npx expo start` boots, `git log` has one `chore:` commit.
 **Do not:** add any feature dependency (TanStack Query, Zustand, MapLibre, expo-widgets) yet.
 
 ### T0.2 — Design tokens & primitives
-**Objective:** implement `src/ui/tokens/{color,type,space}.ts` exactly as specified in `docs/DESIGN.md` §2–§3, plus `RoutePill`, `OperatorChip`, `Countdown`, `FreshnessLine`.
+**Objective:** implement `src/ui/tokens/{color,type,space}.ts` exactly as specified in `docs/DESIGN.md` §2–§3 and §7 spacing values (token names documented in T0.2), plus `RoutePill`, `OperatorChip`, `Countdown`, `FreshnessLine`.
 **Acceptance:** a `src/ui/__tests__/tokens.test.ts` asserts the token values equal the DESIGN.md hex/RGB values; a temporary `/dev/kitchen-sink` route renders every primitive in both themes; typecheck + lint + tests green.
 **Verification for the human:** screenshot of the kitchen-sink route.
 
@@ -26,16 +28,16 @@ Report format: **what changed / commands run / actual output / anything unverifi
 **Acceptance:** `npm test` green with ≥ 10 assertions; **no network calls anywhere in this task**.
 
 ### T0.4 — Domain logic + tests
-**Objective:** implement `minutesUntil`, `sortEtas`, `formatCountdown`, `isStale` and the 8 required unit tests in `docs/SPEC.md` §4.
-**Acceptance:** all 8 tests pass; `src/domain` imports nothing from `react`/`react-native` (verify with a grep in the report).
+**Objective:** implement `minutesUntil`, `sortEtas`, `formatCountdown`, `isStale` and the T0.4 clock/expiry/grouping tests in `docs/SPEC.md` §4.
+**Acceptance:** all specified T0.4 tests pass; `src/domain` imports nothing from `react`/`react-native` (verify with a grep in the report).
 
 ### T0.5 — Adapter parse layer
-**Objective:** `parse()` for each operator: raw fixture JSON → domain models, including the string→number normalisation and `ch`→`sc` fallback from `docs/API-CONTRACTS.md` §7.
-**Acceptance:** tests parse each fixture and assert: KMB `seq`/`lat`/`service_type` are numbers, LRT `"14 mins"` → 14 and `"-"` → null, MTR `valid:"N"` filtered, `NT-204` → `[]` not a throw.
+**Objective:** `parse()` for each operator: raw fixture JSON + request/static context → domain models, including the string→number normalisation and `ch`→`sc` fallback from `docs/API-CONTRACTS.md` §7.
+**Acceptance:** all T0.5 cases in SPEC §4, including complete GMB route/name joins and disabled rows; tests parse each fixture and assert: KMB `seq`/`lat`/`service_type` are numbers, LRT `"14 mins"` → 14 and `"-"` → null, MTR `valid:"N"` filtered, `NT-204` → `[]` not a throw.
 
 ### T0.6 — Live transport + repository skeleton
-**Objective:** `src/data/http.ts` (8 s timeout, 2 retries, backoff + jitter, User-Agent, Zod validation) and `fetchEtaForStop(op, stopId)` per operator, wired to `fixtures/` via a `USE_FIXTURES=1` switch.
-**Acceptance:** unit test proves timeout → retry → typed error; with `USE_FIXTURES=1` the repository returns 3+ ETAs for `kmb:A3ADFCDF8487ADB9`. No live network needed.
+**Objective:** `src/data/http.ts` (8 s timeout, 2 retries, backoff + jitter, User-Agent, Zod validation) and `fetchEtaForStop(op, stopId)` per operator, wired to `fixtures/` via a `EXPO_PUBLIC_USE_FIXTURES=1` switch.
+**Acceptance:** unit test proves timeout → retry → typed error; with `EXPO_PUBLIC_USE_FIXTURES=1` the repository returns 3+ ETAs for `kmb:A3ADFCDF8487ADB9`. No live network needed. Phase 1 uses direct API adapters (SPEC §5), later Worker mode is reserved. CTB requires a stop→route index and bounded per-route fan-out. Unknown joins/errors must be typed.
 
 ---
 
@@ -43,7 +45,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 
 ### T1.1 — Home screen shell
 Route `app/(tabs)/index.tsx`: search field (non-functional yet), empty pinned state, `OfflineBanner` placeholder. Follows `docs/DESIGN.md` §5.1 / §7.
-**Acceptance:** renders in the simulator in dark + light, matches `mockups/home.html` structure; screenshot in the report.
+**Acceptance:** renders in the simulator in dark + light, matches `mockups/home-stop-detail.html (Home panel)` structure; screenshot in the report.
 
 ### T1.2 — StopCard + EtaRow against fixtures
 `src/features/home/StopCard.tsx` rendering pinned stops from `fixtures/` (hardcoded two stops for now). Implements `EtaRow`, `RemarkChip`, `FreshnessLine`.
@@ -55,10 +57,10 @@ Route `app/(tabs)/index.tsx`: search field (non-functional yet), empty pinned st
 
 ### T1.4 — Stop Detail screen
 Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution footer, freshness line, empty state.
-**Acceptance:** matches `mockups/stop-detail.html`; `—` case and empty case both reachable; screenshot in the report.
+**Acceptance:** matches `mockups/home-stop-detail.html (Stop Detail panel; Phase 1 omits later actions)`; `—` case and empty case both reachable; screenshot in the report.
 
 ### T1.5 — Persistence (pinned stops)
-`expo-sqlite` + `src/data/cache/`: pinned stops survive an app restart; static route/stop tables created and seeded from fixtures.
+`expo-sqlite` + `src/data/cache/`: pinned stops survive an app restart; versioned static route/stop/route-stop tables seeded from test fixtures in fixture mode only. Build full production bootstrap snapshot and resumable daily importer for KMB/LWB+CTB, including route-stop joins and CTB deduplicated stop details. Validate then atomically switch snapshots; preserve removed-stop pins.
 **Acceptance:** unit test on the repository + manual restart check documented in the report.
 
 ### T1.6 — 30 s foreground refresh + offline behaviour
@@ -70,9 +72,9 @@ Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution 
 **Acceptance:** all three languages render with no missing keys (test asserts key parity across files); About text matches DESIGN.md verbatim.
 
 ### T1.8 — Widget (iOS) — first slice
-`expo-widgets` widget showing one pinned stop with up to 3 route/countdown pairs; timeline refreshed on app foreground.
-**Acceptance:** widget visible on the iOS simulator home screen (screenshot in the report); code lives in the widget's isolated runtime with no hooks/async.
-**Note:** requires a development build, not Expo Go.
+`expo-widgets` widget showing one pinned stop with up to 3 route-group/countdown pairs; timeline refreshed on app foreground; unknown/stale/expired estimates show — and updated-at text. No five-minute background-refresh guarantee. Use serialisable props, no shared RN primitives/module-scope constants in isolated runtime.
+**Acceptance:** widget visible on the iOS simulator home screen (screenshot in the report); code lives in the widget's isolated runtime with no hooks/async; tests verify stale timeline entries and manual foreground update.
+**Note:** requires a development build, not Expo Go. Select an explicit provisional independent bundle ID before prebuild.
 
 ---
 

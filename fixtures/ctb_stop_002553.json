@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:19+08:00",
+  "data": {
+    "stop": "002553",
+    "name_tc": "跑馬地馬場, 黃泥涌道",
+    "name_en": "Happy Valley Racecourse, Wong Nai Chung Road",
+    "lat": "22.271341142091",
+    "long": "114.18075706053",
+    "name_sc": "跑马地马场, 黄泥涌道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

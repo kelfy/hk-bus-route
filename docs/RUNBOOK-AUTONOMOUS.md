@@ -1,3 +1,5 @@
+> Review update: network access follows active session permissions. Authorised npm installs, fixture refresh and smoke checks may run directly; unit tests remain offline. Phase 1 transport/widget/expiry follow SPEC.md.
+
 # RUNBOOK — 無人值守運行手冊（Codex Desktop）
 
 **目的**：Kelvin 唔得閒，想 Codex 自己跑。呢份文件寫明**邊啲可以自動跑、邊啲一定要人、點樣設定**。
@@ -146,7 +148,7 @@ Verification:
 ```
 /goal 稽核最近 3 個 commit 是否符合 docs/SPEC.md 與 docs/DESIGN.md。
 Verification（每項貼指令與輸出）:
-- repo 內搜尋 AGENTS.md §6 的禁字（1933 / KMB / 九巴 / 龍運 / LWB）
+- 稽核 AGENTS.md §6：App 名、bundle id、商店標題、icon 有冇使用營運商品牌／冒充官方；資料來源標示及 API 原文允許
 - src/data 以外有無 fetch()
 - src/i18n 以外有無硬編碼使用者可見字串
 - 對照那些 task 的驗收準則，逐條用指令證明
@@ -160,7 +162,7 @@ Verification（每項貼指令與輸出）:
 **CP-1（10 分鐘）— Phase 0 出關**
 - [ ] `cd ~/Projects/hkbus-eta && npm run typecheck && npm test`
 - [ ] `git log --oneline` 有 6 個 task commit
-- [ ] `grep -rn "1933\|九巴" --include=*.ts --include=*.tsx src/ | wc -l` → 應該 0
+- [ ] 檢查 app 名／bundle id／icon 冇營運商品牌或冒充官方；API 原文與資料來源標示允許
 - [ ] 睇一眼 `src/data/adapters/` 有冇 5 個檔案
 
 **CP-2（15 分鐘）— 樣同體驗**

@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:19+08:00",
+  "data": {
+    "stop": "002566",
+    "name_tc": "利景酒店, 灣仔道",
+    "name_en": "The Charterhouse, Wan Chai Road",
+    "lat": "22.277832632091",
+    "long": "114.17916549053",
+    "name_sc": "利景酒店, 湾仔道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

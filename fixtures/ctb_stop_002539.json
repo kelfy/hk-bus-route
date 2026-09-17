@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-17T17:22:17+08:00",
+  "data": {
+    "stop": "002539",
+    "name_tc": "克街, 灣仔道",
+    "name_en": "Heard Street, Wan Chai Road",
+    "lat": "22.277181682091",
+    "long": "114.17717573053",
+    "name_sc": "克街, 湾仔道",
+    "data_timestamp": "2026-09-17T05:00:02+08:00"
+  }
+}

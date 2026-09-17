@@ -75,8 +75,8 @@ Chinese copy: one step smaller than the English equivalent and `lineHeight: 1.4`
 | Component | Spec |
 |---|---|
 | `RoutePill` | Rounded rect 10pt radius, `surfaceRaised` bg, `textPrimary`, 15pt semibold, monospace-ish tracking. Width fits content, min 44pt. |
-| `OperatorChip` | 11pt uppercase, `textSecondary`, 1px `border`, pill, height 20. Text only: `KMB`, `CTB`, `MTR`, `LRT`, `GMB`. |
-| `Countdown` | The hero. `56pt`/`tabular`, `textPrimary`; `< 3 min` → `soon`. Suffix `分` / `min` at 15pt `textSecondary`. `null` ETA → `—`. |
+| `OperatorChip` | 11pt uppercase, `textSecondary`, 1px `border`, pill, height 20. Text only: `KMB`, `LWB`, `CTB`, `MTR`, `LRT`, `GMB`; factual source labels are permitted. |
+| `Countdown` | The hero. `56pt`/`tabular`, `textPrimary`; `< 3 min` → `soon`. Suffix `分` / `min` at 15pt `textSecondary`. `null` or expired ETA → `—`; stale cache must not claim LIVE or Due (SPEC §4). |
 | `EtaRow` | Height 64pt. Layout: `RoutePill` · destination (2-line clamp, 15pt) · `Countdown` right-aligned. `remark` → `RemarkChip` under destination. |
 | `RemarkChip` | 11pt, `warn` text, `warn` 12 % bg, radius 6. E.g. 原定班次 / Scheduled Bus. |
 | `StopCard` | `surface`, radius 20, padding 16, 1px `border`. Title 17pt semibold + walking distance 13pt `textMuted` on the right. Contains up to 3 `EtaRow`s. |
@@ -92,13 +92,12 @@ Skeletons: 3 grey `surfaceRaised` rows with a 1.2 s shimmer — never a centred 
 1. **Home** — greeting-free. Top: a search field (`搜尋路線、車站 / Search routes, stops`). Below: pinned
    `StopCard`s. **One accent moment per card: the nearest countdown.**
 2. **Stop Detail** — the hero screen. Stop name (22pt) + distance, big countdown for the *next* bus,
-   then the next 3 as `EtaRow`s. Sticky header with the 30 s refresh indicator. Actions: pin, start
-   Live Activity, walking directions.
-3. **Search** — three modes: route code (`1A`), stop name, or `A → B` journey. Instant, local, no network.
+   then up to 3 arrivals total per route identity, including the hero arrival. Sticky header with the 30 s refresh indicator. Phase 1 action: pin. Live Activity and walking directions are later-phase actions.
+3. **Search** — three modes: route code (`1A`), stop name, or `A → B` journey. Route/stop search is instant and local. `A → B` journey search is later phase.
 4. **Route Detail** — vertical route line with a dot per stop (our own minimal treatment: 2pt line,
    6pt dots, `accent` for the selected stop). Bottom sheet with the 3 next buses at the selected stop.
 5. **Nearby** — MapLibre, dark map style, our pins only (rounded square, 28pt, `surface` + accent ring).
-6. **About / Data sources** — mandatory attribution (§8) + open-source licences + "not affiliated" text.
+6. **About / Data sources** — mandatory attribution (§9) + open-source licences + "not affiliated" text.
 7. **Settings** — language (tc/sc/en/system), theme, big-text mode, refresh cadence, haptics.
 
 ## 6. Motion
@@ -111,7 +110,7 @@ Skeletons: 3 grey `surfaceRaised` rows with a 1.2 s shimmer — never a centred 
 
 ## 7. Layout rules
 
-- 3 tabs only: **Home · Nearby · Settings**. Search is a persistent field on Home, not a tab.
+- Phase 1: **Home · Settings**; add **Nearby** in its later phase. 3 tabs maximum. Search is a persistent field on Home, not a tab.
 - Safe areas respected; no content under the Dynamic Island; bottom inset ≥ 34pt.
 - Card spacing 12pt; screen gutter 16pt; section gaps 24pt.
 - Every tappable row ≥ 44pt tall. Max content width on tablets: 640pt, centred.
@@ -122,6 +121,7 @@ Skeletons: 3 grey `surfaceRaised` rows with a 1.2 s shimmer — never a centred 
 
 - No hardcoded user-facing string anywhere. `src/i18n/{tc,sc,en}.ts`, keyed, `tc` is the default.
 - Operator-supplied names come from the payload (`*_tc` / `*_sc` / `*_en`) — never translate them.
+- CTB route-list simplified origin/destination may be absent (47P review capture): fall back to tc.
 - LRT has no `sc`: fall back `ch` → `sc` (documented in `docs/API-CONTRACTS.md` §7).
 - Units: `分` / `分钟` / `min`. Dates: `HKT` explicitly labelled in the About screen only.
 
@@ -129,11 +129,15 @@ Skeletons: 3 grey `surfaceRaised` rows with a 1.2 s shimmer — never a centred 
 
 `About / Data sources` screen, and a one-line footer on Stop Detail:
 
-> 資料來源：DATA.GOV.HK（運輸署／九巴／龍運／城巴／港鐵／綠色小巴開放數據）。
-> 本應用並非官方應用，與任何營運商無關。
-> Data source: DATA.GOV.HK. Unofficial app, not affiliated with any operator.
+> Data source: DATA.GOV.HK (Transport Department / KMB / LWB / Citybus / MTR / GMB open data). Unofficial app, not affiliated with any operator.
+
+Canonical English attribution above must match AGENTS.md verbatim. Localised companion text:
+- tc: 資料來源：DATA.GOV.HK（運輸署／九巴／龍運／城巴／港鐵／綠色小巴開放數據）。本應用並非官方應用，與任何營運商無關。
+- sc: 资料来源：DATA.GOV.HK（运输署／九巴／龙运／城巴／港铁／绿色小巴开放数据）。本应用并非官方应用，与任何营运商无关。
+About lists which sources are currently supported and their terms links; names in this statement
+do not imply all later-phase operators are already available.
 
 ## 10. Deliverable for the design task
 
-Before any feature work, produce `mockups/` static HTML for **Home** and **Stop Detail** using these
+The existing combined `mockups/home-stop-detail.html` is the visual reference (illustrative data, not API evidence). Phase 1 omits Nearby, distances and later-phase action buttons. Before feature work, produce `mockups/` static HTML for **Home** and **Stop Detail** using these
 tokens, and a screenshot. The human approves the look, then Phase 1 code follows it.
