@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,6 +31,7 @@ function Gallery({ mode, onChangeMode, lang }: { mode: ThemeMode; onChangeMode: 
       <ScrollView contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}>
         <Text style={{ color: palette.textPrimary, fontSize: type.size.subtitle, fontWeight: type.weight.bold }}>{copy(lang, 'developerGallery')}</Text>
         <Text style={bodyStyle}>{copy(lang, 'sampleData')}</Text>
+        <Link href="/demo/home" style={{ color: palette.accent, minHeight: space.minTapTarget, paddingVertical: 12 }}>{copy(lang, 'demoOpen')}</Link>
         <View style={{ flexDirection: 'row', gap: space.cardGap }}>
           {(['dark', 'light'] as const).map((themeMode) => (
             <Pressable key={themeMode} accessibilityRole="button" accessibilityState={{ selected: mode === themeMode }} onPress={() => onChangeMode(themeMode)} style={{ minHeight: space.minTapTarget, flex: 1, justifyContent: 'center', alignItems: 'center', borderRadius: radius.routePill, backgroundColor: mode === themeMode ? palette.accent : palette.surfaceRaised }}>
