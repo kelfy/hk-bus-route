@@ -93,6 +93,8 @@ Attribution string (exact): `Data source: DATA.GOV.HK (Transport Department / KM
 
 ## 7. How to work
 
+> **待辦清單同自主度設定：見 `docs/RUNBOOK-AUTONOMOUS.md`（邊個 task 可以自動跑、邊個要人）。**
+
 - Pick **one task** from `docs/TASKS-PHASE-0-1.md`, do it, stop, report. Do not chain tasks.
 - Definition of done for every task:
   1. `npm run typecheck` passes
