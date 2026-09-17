@@ -1,0 +1,89 @@
+{
+  "sys_time": "2026-09-17 13:37:17",
+  "curr_time": "2026-09-17 13:37:07",
+  "data": {
+    "TML-TWW": {
+      "curr_time": "2026-09-17 13:37:07",
+      "sys_time": "2026-09-17 13:37:17",
+      "UP": [
+        {
+          "seq": "1",
+          "dest": "TUM",
+          "plat": "1",
+          "time": "2026-09-17 13:42:07",
+          "ttnt": "5",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "2",
+          "dest": "TUM",
+          "plat": "1",
+          "time": "2026-09-17 13:49:07",
+          "ttnt": "12",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "3",
+          "dest": "TUM",
+          "plat": "1",
+          "time": "2026-09-17 13:56:07",
+          "ttnt": "19",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "4",
+          "dest": "TUM",
+          "plat": "1",
+          "time": "2026-09-17 14:03:07",
+          "ttnt": "26",
+          "valid": "Y",
+          "source": "-"
+        }
+      ],
+      "DOWN": [
+        {
+          "seq": "1",
+          "dest": "WKS",
+          "plat": "2",
+          "time": "2026-09-17 13:42:07",
+          "ttnt": "5",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "2",
+          "dest": "WKS",
+          "plat": "2",
+          "time": "2026-09-17 13:49:07",
+          "ttnt": "12",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "3",
+          "dest": "WKS",
+          "plat": "2",
+          "time": "2026-09-17 13:56:07",
+          "ttnt": "19",
+          "valid": "Y",
+          "source": "-"
+        },
+        {
+          "seq": "4",
+          "dest": "WKS",
+          "plat": "2",
+          "time": "2026-09-17 14:03:07",
+          "ttnt": "26",
+          "valid": "Y",
+          "source": "-"
+        }
+      ]
+    }
+  },
+  "isdelay": "N",
+  "status": 1,
+  "message": "successful"
+}

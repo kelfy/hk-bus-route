@@ -1,0 +1,18 @@
+# Project-scoped Codex configuration.
+# Codex loads this only when you trust the project.
+#
+# Network access is OFF by default in the sandbox. That is intentional for this repo:
+# all development and tests run against the REAL captured responses in fixtures/.
+# Uncomment the line below only for a task that must reach the live open-data APIs
+# (e.g. refreshing fixtures). Prefer running ./scripts/api-smoke.sh yourself instead.
+
+[sandbox_workspace_write]
+# network_access = true
+
+[model]
+# Leave model selection to the user's ~/.codex/config.toml defaults.
+
+# Notes
+# - Codex must run inside a git repository; this one is already initialised.
+# - Long tasks: run in the background and poll, e.g.
+#     codex --sandbox workspace-write exec "Implement T0.2 …"

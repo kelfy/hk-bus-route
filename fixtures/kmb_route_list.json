@@ -1,0 +1,227 @@
+{
+  "type": "RouteList",
+  "version": "1.0",
+  "generated_timestamp": "2026-09-17T13:36:58+08:00",
+  "data": [
+    {
+      "route": "1",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "CHUK YUEN ESTATE",
+      "orig_tc": "竹園邨",
+      "orig_sc": "竹园邨",
+      "dest_en": "STAR FERRY",
+      "dest_tc": "尖沙咀碼頭",
+      "dest_sc": "尖沙咀码头"
+    },
+    {
+      "route": "1",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "STAR FERRY",
+      "orig_tc": "尖沙咀碼頭",
+      "orig_sc": "尖沙咀码头",
+      "dest_en": "CHUK YUEN ESTATE",
+      "dest_tc": "竹園邨",
+      "dest_sc": "竹园邨"
+    },
+    {
+      "route": "1A",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "SAU MAU PING (CENTRAL)",
+      "orig_tc": "中秀茂坪",
+      "orig_sc": "中秀茂坪",
+      "dest_en": "STAR FERRY",
+      "dest_tc": "尖沙咀碼頭",
+      "dest_sc": "尖沙咀码头"
+    },
+    {
+      "route": "1A",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "STAR FERRY",
+      "orig_tc": "尖沙咀碼頭",
+      "orig_sc": "尖沙咀码头",
+      "dest_en": "SAU MAU PING (CENTRAL)",
+      "dest_tc": "中秀茂坪",
+      "dest_sc": "中秀茂坪"
+    },
+    {
+      "route": "2",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "STAR FERRY",
+      "orig_tc": "尖沙咀碼頭",
+      "orig_sc": "尖沙咀码头",
+      "dest_en": "CHEUNG SHA WAN (SO UK ESTATE)",
+      "dest_tc": "長沙灣(蘇屋邨)",
+      "dest_sc": "长沙湾(苏屋邨)"
+    },
+    {
+      "route": "2",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "CHEUNG SHA WAN (SO UK ESTATE)",
+      "orig_tc": "長沙灣(蘇屋邨)",
+      "orig_sc": "长沙湾(苏屋邨)",
+      "dest_en": "STAR FERRY",
+      "dest_tc": "尖沙咀碼頭",
+      "dest_sc": "尖沙咀码头"
+    },
+    {
+      "route": "2A",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "LOK WAH",
+      "orig_tc": "樂華",
+      "orig_sc": "乐华",
+      "dest_en": "MEI FOO",
+      "dest_tc": "美孚",
+      "dest_sc": "美孚"
+    },
+    {
+      "route": "2A",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "MEI FOO",
+      "orig_tc": "美孚",
+      "orig_sc": "美孚",
+      "dest_en": "LOK WAH",
+      "dest_tc": "樂華",
+      "dest_sc": "乐华"
+    },
+    {
+      "route": "2B",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "CHUK YUEN ESTATE",
+      "orig_tc": "竹園邨",
+      "orig_sc": "竹园邨",
+      "dest_en": "CHEUNG SHA WAN",
+      "dest_tc": "長沙灣",
+      "dest_sc": "长沙湾"
+    },
+    {
+      "route": "2B",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "CHEUNG SHA WAN",
+      "orig_tc": "長沙灣",
+      "orig_sc": "长沙湾",
+      "dest_en": "CHUK YUEN ESTATE",
+      "dest_tc": "竹園邨",
+      "dest_sc": "竹园邨"
+    },
+    {
+      "route": "2D",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "CHAK ON ESTATE",
+      "orig_tc": "澤安邨",
+      "orig_sc": "泽安邨",
+      "dest_en": "WONG TAI SIN",
+      "dest_tc": "黃大仙",
+      "dest_sc": "黄大仙"
+    },
+    {
+      "route": "2D",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "WONG TAI SIN",
+      "orig_tc": "黃大仙",
+      "orig_sc": "黄大仙",
+      "dest_en": "CHAK ON ESTATE",
+      "dest_tc": "澤安邨",
+      "dest_sc": "泽安邨"
+    },
+    {
+      "route": "2E",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "KOWLOON CITY FERRY",
+      "orig_tc": "九龍城碼頭",
+      "orig_sc": "九龙城码头",
+      "dest_en": "PAK TIN (NORTH)",
+      "dest_tc": "白田(北)",
+      "dest_sc": "白田(北)"
+    },
+    {
+      "route": "2E",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "PAK TIN (NORTH)",
+      "orig_tc": "白田(北)",
+      "orig_sc": "白田(北)",
+      "dest_en": "KOWLOON CITY FERRY",
+      "dest_tc": "九龍城碼頭",
+      "dest_sc": "九龙城码头"
+    },
+    {
+      "route": "2F",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "TSZ WAN SHAN (NORTH)",
+      "orig_tc": "慈雲山(北)",
+      "orig_sc": "慈云山(北)",
+      "dest_en": "CHEUNG SHA WAN",
+      "dest_tc": "長沙灣",
+      "dest_sc": "长沙湾"
+    },
+    {
+      "route": "2F",
+      "bound": "O",
+      "service_type": "2",
+      "orig_en": "TSZ WAN SHAN (NORTH)",
+      "orig_tc": "慈雲山(北)",
+      "orig_sc": "慈云山(北)",
+      "dest_en": "CHEUNG SHA WAN",
+      "dest_tc": "長沙灣",
+      "dest_sc": "长沙湾"
+    },
+    {
+      "route": "2F",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "CHEUNG SHA WAN",
+      "orig_tc": "長沙灣",
+      "orig_sc": "长沙湾",
+      "dest_en": "TSZ WAN SHAN (NORTH)",
+      "dest_tc": "慈雲山(北)",
+      "dest_sc": "慈云山(北)"
+    },
+    {
+      "route": "2P",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "CHEUNG SHA WAN",
+      "orig_tc": "長沙灣",
+      "orig_sc": "长沙湾",
+      "dest_en": "TSZ WAN SHAN (NORTH)",
+      "dest_tc": "慈雲山(北)",
+      "dest_sc": "慈云山(北)"
+    },
+    {
+      "route": "2X",
+      "bound": "O",
+      "service_type": "1",
+      "orig_en": "CHOI FOOK",
+      "orig_tc": "彩福",
+      "orig_sc": "彩福",
+      "dest_en": "MEI FOO",
+      "dest_tc": "美孚",
+      "dest_sc": "美孚"
+    },
+    {
+      "route": "2X",
+      "bound": "I",
+      "service_type": "1",
+      "orig_en": "MEI FOO",
+      "orig_tc": "美孚",
+      "orig_sc": "美孚",
+      "dest_en": "CHOI FOOK",
+      "dest_tc": "彩福",
+      "dest_sc": "彩福"
+    }
+  ]
+}

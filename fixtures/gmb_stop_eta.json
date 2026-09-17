@@ -1,0 +1,115 @@
+{
+  "type": "ETA-Stop",
+  "version": "1.0",
+  "generated_timestamp": "2026-09-17T13:37:22.469+08:00",
+  "data": [
+    {
+      "route_id": 2003048,
+      "route_seq": 2,
+      "stop_seq": 6,
+      "enabled": true,
+      "eta": []
+    },
+    {
+      "route_id": 2003051,
+      "route_seq": 1,
+      "stop_seq": 12,
+      "enabled": true,
+      "eta": [
+        {
+          "eta_seq": 1,
+          "diff": 41,
+          "timestamp": "2026-09-17T14:18:00.094+08:00",
+          "remarks_tc": "未開出",
+          "remarks_sc": "未开出",
+          "remarks_en": "Scheduled"
+        }
+      ]
+    },
+    {
+      "route_id": 2000999,
+      "route_seq": 2,
+      "stop_seq": 12,
+      "enabled": true,
+      "eta": []
+    },
+    {
+      "route_id": 2001004,
+      "route_seq": 1,
+      "stop_seq": 12,
+      "enabled": true,
+      "eta": []
+    },
+    {
+      "route_id": 2003045,
+      "route_seq": 2,
+      "stop_seq": 12,
+      "enabled": true,
+      "eta": [
+        {
+          "eta_seq": 1,
+          "diff": 2,
+          "timestamp": "2026-09-17T13:38:53.805+08:00",
+          "remarks_tc": null,
+          "remarks_sc": null,
+          "remarks_en": null
+        },
+        {
+          "eta_seq": 2,
+          "diff": 20,
+          "timestamp": "2026-09-17T13:57:25.561+08:00",
+          "remarks_tc": "未開出",
+          "remarks_sc": "未开出",
+          "remarks_en": "Scheduled"
+        },
+        {
+          "eta_seq": 3,
+          "diff": 31,
+          "timestamp": "2026-09-17T14:08:15.940+08:00",
+          "remarks_tc": "未開出",
+          "remarks_sc": "未开出",
+          "remarks_en": "Scheduled"
+        }
+      ]
+    },
+    {
+      "route_id": 2000997,
+      "route_seq": 2,
+      "stop_seq": 13,
+      "enabled": true,
+      "eta": []
+    },
+    {
+      "route_id": 2003771,
+      "route_seq": 1,
+      "stop_seq": 20,
+      "enabled": true,
+      "eta": [
+        {
+          "eta_seq": 1,
+          "diff": 19,
+          "timestamp": "2026-09-17T13:56:46.483+08:00",
+          "remarks_tc": "行車受阻",
+          "remarks_sc": "行车受阻",
+          "remarks_en": "Delayed"
+        },
+        {
+          "eta_seq": 2,
+          "diff": 25,
+          "timestamp": "2026-09-17T14:02:40.285+08:00",
+          "remarks_tc": null,
+          "remarks_sc": null,
+          "remarks_en": null
+        },
+        {
+          "eta_seq": 3,
+          "diff": 27,
+          "timestamp": "2026-09-17T14:04:35.825+08:00",
+          "remarks_tc": null,
+          "remarks_sc": null,
+          "remarks_en": null
+        }
+      ]
+    }
+  ]
+}

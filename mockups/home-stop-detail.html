@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<title>HK Bus ETA — 設計方向：Calm Transit Board</title>
+<style>
+  :root{
+    --bg:#0B1015; --surface:#141A21; --raised:#1B232C; --border:#26303B;
+    --text:#F2F6F8; --text2:#9BAAB8; --muted:#63737F;
+    --accent:#2BD9A3; --accent-ink:#04211A; --soon:#FFC64D; --warn:#FF8A5B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#05080B; color:var(--text);
+    font-family:-apple-system,"SF Pro Display","SF Pro Text","PingFang HK","Noto Sans HK",sans-serif;
+    -webkit-font-smoothing:antialiased; padding:28px 24px 40px;
+  }
+  h1{font-size:17px;font-weight:650;letter-spacing:.2px}
+  h1 span{color:var(--muted);font-weight:450;font-size:13px;display:block;margin-top:4px}
+  .stage{display:flex;gap:28px;align-items:flex-start;margin-top:22px;flex-wrap:wrap}
+  .phone{width:390px;height:844px;background:var(--bg);border:1px solid #1E262F;border-radius:46px;
+         overflow:hidden;position:relative;flex:0 0 auto;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:112px;height:30px;
+         background:#000;border-radius:18px;z-index:5}
+  .status{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px;
+          font-size:13px;font-weight:600;color:var(--text)}
+  .status .r{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--text2)}
+  .body{height:calc(844px - 54px);overflow:hidden;padding:6px 16px 0;position:relative}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  /* search */
+  .search{height:44px;border:1px solid var(--border);background:var(--surface);border-radius:14px;
+          display:flex;align-items:center;gap:9px;padding:0 14px;color:var(--muted);font-size:15px;margin:6px 0 20px}
+  .search .mag{width:15px;height:15px;border:2px solid var(--muted);border-radius:50%;position:relative;flex:0 0 auto}
+  .search .mag::after{content:"";position:absolute;width:7px;height:2px;background:var(--muted);bottom:-3px;right:-5px;transform:rotate(45deg)}
+  .seclabel{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:0 2px 9px;font-weight:600}
+
+  /* stop card */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:15px 16px 8px;margin-bottom:14px}
+  .card-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:9px}
+  .card-h .n{font-size:17px;font-weight:620;letter-spacing:.1px}
+  .card-h .d{font-size:13px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:11px;min-height:64px;border-top:1px solid rgba(255,255,255,.045)}
+  .row:first-of-type{border-top:1px solid var(--border)}
+  .pill{background:var(--raised);border-radius:10px;padding:6px 9px;font-size:15px;font-weight:650;
+        min-width:44px;text-align:center;letter-spacing:.3px;flex:0 0 auto}
+  .mid{flex:1;min-width:0}
+  .dest{font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chips{display:flex;gap:6px;margin-top:5px;align-items:center}
+  .op{font-size:10px;letter-spacing:.6px;color:var(--text2);border:1px solid var(--border);border-radius:999px;
+      padding:2px 7px;font-weight:600}
+  .remark{font-size:11px;color:var(--warn);background:rgba(255,138,91,.12);border-radius:6px;padding:2px 6px}
+  .cd{font-size:22px;font-weight:700;letter-spacing:-.5px;text-align:right;white-space:nowrap}
+  .cd .u{font-size:12px;color:var(--text2);font-weight:500;margin-left:2px}
+  .cd.soon{color:var(--soon)}
+  .cd.none{color:var(--muted)}
+  .fresh{font-size:11px;color:var(--muted);padding:7px 2px 9px}
+  .fresh.warn{color:var(--warn)}
+
+  /* tabs */
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:82px;background:rgba(11,16,21,.92);
+        border-top:1px solid var(--border);display:flex;padding:9px 0 0;backdrop-filter:blur(20px)}
+  .tab{flex:1;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+  .tab.on{color:var(--accent)}
+  .tab i{display:block;width:20px;height:20px;margin:0 auto 5px;border:2px solid currentColor;border-radius:6px}
+
+  /* stop detail */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 12px;color:var(--accent);font-size:15px}
+  .nav .pin{color:var(--muted);font-size:15px}
+  .hero{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:18px 18px 16px;margin-bottom:14px}
+  .hero .top{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .hero .big{display:flex;align-items:flex-end;justify-content:space-between}
+  .hero .big .cd{font-size:56px;line-height:.92;letter-spacing:-2px;color:var(--accent)}
+  .hero .big .cd .u{font-size:15px;letter-spacing:0}
+  .hero .sub{font-size:13px;color:var(--text2);margin-top:10px}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--accent);font-weight:600}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+  .actions{display:flex;gap:9px;margin:2px 0 14px}
+  .btn{flex:1;height:46px;border-radius:14px;background:var(--raised);border:1px solid var(--border);
+       display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--text)}
+  .btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .attr{font-size:10.5px;line-height:1.5;color:var(--muted);padding:4px 2px 90px}
+  .note{color:var(--muted);font-size:12.5px;line-height:1.65;max-width:380px}
+  .note b{color:var(--text);font-weight:600}
+  .note s{color:#5b6b78}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.7px;font-weight:700;color:var(--accent);
+         border:1px solid rgba(43,217,163,.35);border-radius:999px;padding:3px 9px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<h1>HK Bus ETA — 設計方向：Calm Transit Board
+  <span>深色底 · 薄荷綠單一強調色 · 倒數優先 · 零廣告。刻意與官方 App 完全相反。</span></h1>
+
+<div class="stage">
+
+  <!-- ================= HOME ================= -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span class="num">17:42</span><span class="r">5G ▪ ▪ ▪</span></div>
+    <div class="body">
+      <div class="search"><span class="mag"></span>搜尋路線、車站</div>
+      <div class="seclabel">已釘選車站</div>
+
+      <div class="card">
+        <div class="card-h"><span class="n">中秀茂坪 (KT975)</span><span class="d num">120 米</span></div>
+        <div class="row">
+          <span class="pill num">1A</span>
+          <div class="mid"><div class="dest">尖沙咀碼頭</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd soon num">3<span class="u">分</span></div>
+        </div>
+        <div class="row">
+          <span class="pill num">11C</span>
+          <div class="mid"><div class="dest">竹園邨</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd num">7<span class="u">分</span></div>
+        </div>
+        <div class="row">
+          <span class="pill num">1A</span>
+          <div class="mid"><div class="dest">尖沙咀碼頭</div>
+            <div class="chips"><span class="op">KMB</span><span class="remark">原定班次</span></div></div>
+          <div class="cd num">12<span class="u">分</span></div>
+        </div>
+        <div class="fresh">更新於 12 秒前</div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="n">竹園邨總站 (WT916)</span><span class="d num">450 米</span></div>
+        <div class="row">
+          <span class="pill num">1</span>
+          <div class="mid"><div class="dest">尖沙咀碼頭</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd num">8<span class="u">分</span></div>
+        </div>
+        <div class="row">
+          <span class="pill num">11K</span>
+          <div class="mid"><div class="dest">紅磡站</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd num">15<span class="u">分</span></div>
+        </div>
+        <div class="fresh">更新於 9 秒前</div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab on"><i></i>車站</div>
+        <div class="tab"><i></i>附近</div>
+        <div class="tab"><i></i>設定</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STOP DETAIL ================= -->
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="status"><span class="num">17:42</span><span class="r">5G ▪ ▪ ▪</span></div>
+    <div class="body">
+      <div class="nav"><span>‹ 返回</span><span class="pin">釘選 ☆</span></div>
+
+      <div class="hero">
+        <div class="top">
+          <span class="pill num">1A</span>
+          <span class="op">KMB</span>
+          <span class="live"><i></i>LIVE</span>
+        </div>
+        <div class="big">
+          <div>
+            <div class="dest" style="font-size:15px">尖沙咀碼頭</div>
+            <div class="sub">預計 17:45 到站</div>
+          </div>
+          <div class="cd num">3<span class="u">分</span></div>
+        </div>
+      </div>
+
+      <div class="seclabel">之後班次</div>
+      <div class="card" style="padding-top:0">
+        <div class="row">
+          <span class="pill num">11C</span>
+          <div class="mid"><div class="dest">竹園邨</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd num">7<span class="u">分</span></div>
+        </div>
+        <div class="row">
+          <span class="pill num">1A</span>
+          <div class="mid"><div class="dest">尖沙咀碼頭</div>
+            <div class="chips"><span class="op">KMB</span><span class="remark">原定班次</span></div></div>
+          <div class="cd num">12<span class="u">分</span></div>
+        </div>
+        <div class="row">
+          <span class="pill num">11K</span>
+          <div class="mid"><div class="dest">紅磡站</div>
+            <div class="chips"><span class="op">KMB</span></div></div>
+          <div class="cd none num">—</div>
+        </div>
+        <div class="fresh warn">更新於 2 分 14 秒前 · 網絡不穩</div>
+      </div>
+
+      <div class="actions">
+        <div class="btn pri">開始 Live Activity</div>
+        <div class="btn">落車提示</div>
+      </div>
+
+      <div class="attr">資料來源：DATA.GOV.HK（運輸署／九巴／龍運／城巴／港鐵／綠色小巴開放數據）。<br>
+        本應用並非官方應用，與任何營運商無關。</div>
+    </div>
+  </div>
+
+  <!-- ================= NOTES ================= -->
+  <div class="note">
+    <span class="badge">與官方 App 的分別</span>
+    <p><b>✓ 用嘅：</b>深墨底 #0B1015、薄荷綠 #2BD9A3 單一強調色、56pt 倒數數字（tabular）、卡片式、3 個 tab。</p>
+    <p><b>✗ 唔用嘅：</b><s>白底</s>、<s>九巴紅／黃品牌色</s>、<s>廣告橫幅</s>、<s>12pt 密密麻麻嘅一行式列表</s>、<s>「請更新」彈窗</s>、<s>5 個 tab + 更多</s>。</p>
+    <p style="margin-top:9px"><b>顏色只表達時間：</b>薄荷綠＝正常、琥珀＝3 分鐘內、灰＝無班次。營運商身分只用文字標籤（KMB / CTB / MTR），唔用品牌色 → 法律上更安全、視覺上更清爽。</p>
+  </div>
+
+</div>
+</body>
+</html>

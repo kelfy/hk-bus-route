@@ -1,0 +1,25 @@
+{
+  "platform_list": [
+    {
+      "platform_id": 2,
+      "route_list": [
+        {
+          "train_length": 1,
+          "arrival_departure": "D",
+          "dest_en": "Tuen Mun Ferry Pier",
+          "dest_ch": "屯門碼頭",
+          "additionalInfo1": "",
+          "routeRemarkEng2": "",
+          "routeRemarkChi2": "",
+          "time_en": "14 mins",
+          "time_ch": "14 分鐘",
+          "special": 0,
+          "route_no": "614",
+          "stop": 0
+        }
+      ]
+    }
+  ],
+  "status": 1,
+  "system_time": "2026-09-17 13:37:20"
+}
