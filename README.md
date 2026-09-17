@@ -1,6 +1,6 @@
 # HK Transit ETA — development scaffold
 
-Independent, ad-free Hong Kong ETA app. This is T0.1 only: no production ETA/search/widget UI yet.
+Independent, ad-free Hong Kong ETA app. Foundations through T0.2: no production ETA/search/widget UI yet.
 Expo SDK 57 official blank TypeScript template, React Native 0.86.3 (owner-approved SDK pairing),
 Expo Router, strict TypeScript, ESLint and offline Vitest tests. App name is provisional;
 template icons are placeholders, not release branding. No final bundle IDs or account deployment.
@@ -31,3 +31,12 @@ full-network route-stop coverage/import, atomic snapshot switch, resumability an
 Scaffold origin: official `expo-template-blank-typescript@57.0.25` tarball. create-expo-app rejected
 npm 12's keyed JSON output, so template files were copied selectively without touching existing docs.
 Router required peers are installed using `expo install`; future feature dependencies remain deferred.
+
+## T0.2 component preview
+
+Open `/dev/kitchen-sink` after `npm start` (`--web` for browser preview). Dark/light controls show
+RoutePill, OperatorChip, Countdown and FreshnessLine. `?lang=en` / `?lang=sc` preview language
+variants. State examples are fixed-clock illustrative data, not live arrivals. Primitives receive
+minutes/observation age from their parent; no fetch or hidden timer. Exact original palette retained
+pending owner choice on light contrast. Typography currently inherits system fallback, uses bold
+tabular numerals and permits native font scaling; SF Pro Rounded/native AX3 are not verified.

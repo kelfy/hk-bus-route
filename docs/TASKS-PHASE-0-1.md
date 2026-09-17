@@ -19,7 +19,8 @@ Report format: **what changed / commands run / actual output / anything unverifi
 ### T0.2 — Design tokens & primitives
 **Objective:** implement `src/ui/tokens/{color,type,space}.ts` exactly as specified in `docs/DESIGN.md` §2–§3 and §7 spacing values (token names documented in T0.2), plus `RoutePill`, `OperatorChip`, `Countdown`, `FreshnessLine`.
 **Acceptance:** a `src/ui/__tests__/tokens.test.ts` asserts the token values equal the DESIGN.md hex/RGB values; a temporary `/dev/kitchen-sink` route renders every primitive in both themes; typecheck + lint + tests green.
-**Verification for the human:** screenshot of the kitchen-sink route.
+**Token names:** `space.cardGap=12`, `gutter=16`, `sectionGap=24`, `bottomInset=34`, `minTapTarget=44`, `maxContentWidth=640`; pill/chip padding comes from the combined HTML mockup. Typography sizes use named semantic tokens with the documented scale.
+**Verification for the human:** screenshot of the kitchen-sink route; browser preview does not prove native font/Dynamic Type behaviour.
 
 ### T0.3 — Domain model + Zod schemas *(pure TS, offline)*
 **Objective:** `src/domain/models.ts` + one Zod schema per operator under `src/data/adapters/`, matching `docs/API-CONTRACTS.md` field-for-field.
