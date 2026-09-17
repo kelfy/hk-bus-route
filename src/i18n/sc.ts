@@ -1,5 +1,23 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  mapZoomIn: '放大地图',
+  mapZoomOut: '缩小地图',
+
+  mapHint: '拖动地图浏览站头 · 放大或点选群组展开',
+  mapScope: '车站位置来自已获取开放数据：KMB 全站目录及 36 个 CTB 样本站；未包括所有营运商。',
+  mapVisible: '当前地图范围内：{count} 个站头',
+  mapSelected: '选取车站',
+  mapNoEta: '此站未接驳路线及到站资料。位置为真实坐标。',
+  mapCenter: '返回秀茂坪',
+  mapCentral: '浏览中环',
+  mapError: '底图加载遇到问题，请检查网络。车站目录仍可浏览。',
+  mapLoading: '正在加载地图…',
+  mapNative: '原生地图需要含 MapLibre 的 development build；Expo Go 不支持。可先于 Web 预览拖动地图。',
+  mapCoordinates: '纬度 / 经度',
+  mapNothing: '此范围未有已获取的车站，尝试移动或缩小地图。',
+  mapList: '地图内车站 · 最多列出 20 个',
+  mapDemoEta: '查看到站 demo',
+
   demoOpen: '打开页面示范',
   demoTc: '繁體中文',
   demoSc: '简体中文',

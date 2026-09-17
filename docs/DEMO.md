@@ -1,6 +1,6 @@
 # 可操作頁面示範
 
-這是獨立、離線的 UI prototype，應用入口暫時指向 `/demo/home`。不代表 Phase 1 功能已完成。
+這是獨立的 UI prototype（到站資料離線，附近地圖會載入網絡圖磚），應用入口暫時指向 `/demo/home`。不代表 Phase 1 功能已完成。
 
 | 路徑 | 示範 |
 |---|---|
@@ -8,14 +8,27 @@
 | `/demo/search` | 本地路線碼、車站名稱及目的地搜尋 |
 | `/demo/route` | 節錄沿途車站、點選車站及三班示範倒數 |
 | `/demo/stop` | 下一班 hero、接續兩班、釘選、重播更新 |
-| `/demo/nearby` | 後續階段的附近頁示意圖、車站入口 |
+| `/demo/nearby` | 可拖動／縮放真實地圖、群組、實際站頭座標及範圍列表 |
 | `/demo/settings` | 繁簡英、深淺色、大字模式 |
 | `/demo/about` | 非官方聲明、資料來源計劃、授權佔位說明 |
 
 正常／離線／無班次選項用來重播 UI 狀態；離線倒數顯示破折號，不宣稱即時到站。名稱來自已擷取樣本；分鐘數為手製示範數字。路線頁只節錄車站，只有具樣本資料的首站提供獨立車站詳情入口。
 
-設定及釘選透過 demo layout 的記憶體 context 共用；完整重新載入會重設。沒有網絡存取、定位、真實地圖、背景刷新、持久化、widgets 或 Live Activities。重播更新只是將更新年齡設為零。
+設定及釘選透過 demo layout 的記憶體 context 共用；完整重新載入會重設。沒有即時 ETA 網絡存取、定位、背景刷新、持久化、widgets 或 Live Activities。地圖圖磚由 MapLibre 載入 OpenStreetMap。重播更新只是將更新年齡設為零。
 
-Nearby tab 僅為今次 UI 預覽提前展示，正式 Phase 1 仍遵從 Home / Settings 兩個 tab 的計劃。三語使用現有 i18n 字典；畫面沿用已批准的色系及 system font fallback。原生 Dynamic Type AX3、真機 safe area 和原生互動仍需另行驗證。
+按用戶要求，Nearby 已提前加入可操作地圖預覽，正式 Phase 1 仍遵從 Home / Settings 兩個 tab 的計劃。三語使用現有 i18n 字典；畫面沿用已批准的色系及 system font fallback。原生 Dynamic Type AX3、真機 safe area 和原生互動仍需另行驗證。
 
 開發：`npm run web -- --port 8099`。元件展示保留在 `/dev/kitchen-sink`。
+
+
+## 真實站頭地圖
+
+位置來自 `fixtures/kmb_stop_list.json` 的 6,741 個 KMB 目錄站頭，加 36 個 `ctb_stop_*.json` 樣本站。每個 payload 經 Zod 解析，座標保留原始精度，以 `[longitude, latitude]` 建立 GeoJSON。不是全營運商車站覆蓋；KMB/CTB 分別是來源標籤，沒有推斷路線或方向。選取資料面板不會捏造到站數字，只有兩個現有樣本站提供 ETA demo 入口。
+
+Web 用 MapLibre GL JS；原生用已指定的 MapLibre React Native，含 config plugin，但需要 development build，Expo Go 沒有此原生模組。原生互動尚未真機驗證。
+
+本次底圖採 OpenStreetMap 標準 raster（保留原圖道路／文字以方便識別），應用介面仍沿用 ink / mint。保留可見 OpenStreetMap attribution、標準 browser Referer/cache，以及原生識別 User-Agent；沒有批次下載、圖磚預取、離線地圖或用戶定位。正式發佈前需選定符合 dark-map 規格、容量及條款的圖磚供應商。
+
+MapLibre v6 的獨立 ES module worker 及 shared module 由 `scripts/prepare-map-worker.mjs` 從 lockfile 對應的 npm 套件複製到 `public/maplibre`，避免 Metro 改寫 worker 路徑。`npm run web` / `npm start` / `npm run export` 會先準備檔案；不要直接用 `npx expo export` 跳過準備步驟。產生檔不進 git 或 lint，複製時附帶 MapLibre BSD licence。
+
+參考：[MapLibre Expo setup](https://maplibre.org/maplibre-react-native/docs/setup/expo/)、[MapLibre clustering](https://maplibre.org/maplibre-gl-js/docs/examples/cluster/)、[OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)。

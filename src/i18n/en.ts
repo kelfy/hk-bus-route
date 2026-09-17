@@ -1,5 +1,23 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  mapZoomIn: 'Zoom in',
+  mapZoomOut: 'Zoom out',
+
+  mapHint: 'Drag to explore stops · zoom in or tap a group to expand',
+  mapScope: 'Captured open data: KMB stop catalogue and 36 CTB sample stops; other operators are not included.',
+  mapVisible: 'Stops in this map area: {count}',
+  mapSelected: 'Selected stop',
+  mapNoEta: 'Routes and arrivals are not connected for this stop. These are real coordinates.',
+  mapCenter: 'Back to Sau Mau Ping',
+  mapCentral: 'Explore Central',
+  mapError: 'Map tiles could not load. Check your connection; the stop catalogue is still available.',
+  mapLoading: 'Loading map…',
+  mapNative: 'Native maps need a MapLibre development build; Expo Go is unsupported. Use the web preview for now.',
+  mapCoordinates: 'Latitude / longitude',
+  mapNothing: 'No captured stops in this area. Pan or zoom out.',
+  mapList: 'Stops in view · showing up to 20',
+  mapDemoEta: 'View arrival demo',
+
   demoOpen: 'Open screen demos',
   demoTc: '繁體中文',
   demoSc: '简体中文',

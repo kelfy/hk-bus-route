@@ -1,4 +1,22 @@
 export const tc = {
+  mapZoomIn: '放大地圖',
+  mapZoomOut: '縮小地圖',
+
+  mapHint: '拖動地圖瀏覽站頭 · 放大或點選群組展開',
+  mapScope: '車站位置來自已擷取開放數據：KMB 全站目錄及 36 個 CTB 樣本站；未包括所有營運商。',
+  mapVisible: '目前地圖範圍內：{count} 個站頭',
+  mapSelected: '選取車站',
+  mapNoEta: '此站未接駁路線及到站資料。位置為真實座標。',
+  mapCenter: '返回秀茂坪',
+  mapCentral: '瀏覽中環',
+  mapError: '底圖載入遇到問題，請檢查網絡。車站目錄仍可瀏覽。',
+  mapLoading: '正在載入地圖…',
+  mapNative: '原生地圖需要含 MapLibre 嘅 development build；Expo Go 不支援。可先於 Web 預覽拖動地圖。',
+  mapCoordinates: '緯度 / 經度',
+  mapNothing: '此範圍未有已擷取嘅車站，試移動或縮小地圖。',
+  mapList: '地圖內車站 · 最多列出 20 個',
+  mapDemoEta: '查看到站 demo',
+
   demoOpen: '開啟頁面示範',
   demoTc: '繁體中文',
   demoSc: '简体中文',

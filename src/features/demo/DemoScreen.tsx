@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { NearbyMapScreen } from '../nearby/NearbyMapScreen';
+import { useRef, useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -33,6 +34,7 @@ function Row({ children }: { children: ReactNode }) { return <View style={{ flex
 export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: string }) {
   const page = rawPage in pages ? rawPage as keyof typeof pages : 'home';
   const p = usePalette(); const d = useDemo(); const t = (key: Key) => copy(d.lang, key);
+  const scroll = useRef<ScrollView>(null);
   const [query, setQuery] = useState(''); const [selected, setSelected] = useState(0);
   const stop = stops.find(item => item.id === stopId) ?? stops[0];
   const offline = d.scenario === 'offline'; const empty = d.scenario === 'empty';
@@ -59,14 +61,14 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
   </Card>;
   return <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
     <View style={{ flex: 1, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}>
-      <ScrollView contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: 12 }}>
           <Row><Label size={11} muted>{t('demoDemo')}</Label><View style={{ flex: 1 }} /><Button onPress={() => go('about')}><Label size={13}>{t('demoAbout')}</Label></Button></Row>
-          <Row>{(['normal', 'offline', 'empty'] as Scenario[]).map(value => <Button key={value} selected={d.scenario === value} onPress={() => d.setScenario(value)}><Label size={13}>{t(value === 'normal' ? 'demoNormal' : value === 'offline' ? 'demoOffline' : 'demoEmpty')}</Label></Button>)}</Row>
-          {page !== 'home' && <Pressable accessibilityRole="button" onPress={() => go('home')} style={{ minHeight: 44, justifyContent: 'center' }}><Label size={13} muted>{`‹ ${t('demoBack')}`}</Label></Pressable>}
+          {page !== 'nearby' && <Row>{(['normal', 'offline', 'empty'] as Scenario[]).map(value => <Button key={value} selected={d.scenario === value} onPress={() => d.setScenario(value)}><Label size={13}>{t(value === 'normal' ? 'demoNormal' : value === 'offline' ? 'demoOffline' : 'demoEmpty')}</Label></Button>)}</Row>}
+          {page !== 'home' && page !== 'nearby' && <Pressable accessibilityRole="button" onPress={() => go('home')} style={{ minHeight: 44, justifyContent: 'center' }}><Label size={13} muted>{`‹ ${t('demoBack')}`}</Label></Pressable>}
           {page !== 'home' && <Label size={28}>{t(pages[page])}</Label>}
         </View>
-        {offline && <View style={{ padding: 16, borderRadius: 10, backgroundColor: p.surfaceRaised }}><Label size={13}>{t('demoSaved')}</Label></View>}
+        {offline && page !== 'nearby' && <View style={{ padding: 16, borderRadius: 10, backgroundColor: p.surfaceRaised }}><Label size={13}>{t('demoSaved')}</Label></View>}
         {page === 'home' && <>
           <Button onPress={() => go('search')}><Label muted>{t('demoSearchHint')}</Label></Button>
           <Label size={22}>{t('demoHome')}</Label>
@@ -84,15 +86,7 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
           <Card>{(stop.operator === 'KMB' ? routeStops : [stop.names]).map((item, index, list) => <Pressable key={item.en} accessibilityRole="button" accessibilityState={{ selected: selected === index }} onPress={() => setSelected(index)} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 16 }}><View style={{ width: 12, alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center' }}><View style={{ position: 'absolute', width: 2, top: index === 0 ? '50%' : 0, bottom: index === list.length - 1 ? '50%' : 0, backgroundColor: p.border }} /><View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: selected === index ? p.accent : p.textMuted }} /></View><Label accent={selected === index}>{item[d.lang]}</Label></Pressable>)}</Card>
           {arrivalSheet}
         </>}
-        {page === 'nearby' && <>
-          <Label muted size={13}>{t('demoMapNote')}</Label>
-          <View style={{ height: 240, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised, justifyContent: 'center', padding: 24, gap: 24 }}>
-            {[40, 100, 160, 220].map(top => <View key={top} style={{ position: 'absolute', top, height: 2, left: 0, right: 0, backgroundColor: p.border }} />)}
-            <View style={{ position: 'absolute', top: 0, bottom: 0, width: 2, left: '45%', backgroundColor: p.border }} />
-            {stops.map((item, index) => <Pressable key={item.id} accessibilityRole="button" onPress={() => go('stop', item.id)} style={{ alignSelf: index ? 'flex-end' : 'flex-start', padding: 12, minHeight: 44, borderRadius: 10, backgroundColor: p.surface, borderWidth: 1, borderColor: p.accent }}><Label>{item.names[d.lang]}</Label></Pressable>)}
-          </View>
-          <Label muted size={13}>{t('demoMapLater')}</Label><Label size={22}>{t('demoAllStops')}</Label>{empty ? emptyCard : stops.map(stopCard)}
-        </>}
+        {page === 'nearby' && <NearbyMapScreen onFocusMap={() => scroll.current?.scrollTo({ y: 0, animated: false })} />}
         {page === 'settings' && <>
           <Card><Label size={22}>{t('demoLanguage')}</Label><Row>{(['tc', 'sc', 'en'] as UiLanguage[]).map(lang => <Button key={lang} selected={d.lang === lang} onPress={() => d.setLang(lang)}><Label>{t(lang === 'tc' ? 'demoTc' : lang === 'sc' ? 'demoSc' : 'demoEn')}</Label></Button>)}</Row></Card>
           <Card><Label size={22}>{t('demoTheme')}</Label><Row>{(['dark', 'light'] as const).map(mode => <Button key={mode} selected={mode === d.mode} onPress={() => d.setMode(mode)}><Label>{t(mode === 'dark' ? 'demoDark' : 'demoLight')}</Label></Button>)}</Row></Card>
