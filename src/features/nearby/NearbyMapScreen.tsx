@@ -8,6 +8,7 @@ import { OperatorChip } from '../../ui/OperatorChip';
 import { usePalette } from '../../ui/theme';
 import { space, radius } from '../../ui/tokens/space';
 import { useDemo } from '../demo/state';
+import { NextArrivals } from '../demo/NextArrivals';
 import { stops } from '../demo/data';
 import { StopMap } from './StopMap';
 import { initialCamera } from './mapStyle';
@@ -32,7 +33,11 @@ export function NearbyMapScreen({ onFocusMap }: { onFocusMap?: () => void }) {
     </View>
     <View style={{ height: 420, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>
       <StopMap zoomInLabel={copy(lang, 'mapZoomIn')} zoomOutLabel={copy(lang, 'mapZoomOut')} camera={camera} onSelect={setSelectedId} onBounds={setBounds} onError={() => setError(true)} onReady={() => { setReady(true); setError(false); }} accessibilityLabel={copy(lang, 'demoNearby')} nativeMessage={copy(lang, 'mapNative')} />
-      {selected && <View pointerEvents="none" style={{ position: 'absolute', top: 12, left: 12, right: 52, borderRadius: 10, backgroundColor: p.surface, borderWidth: 1, borderColor: p.accent, padding: 12 }}><Text style={{ ...text, color: p.textPrimary }}>{selected.names[lang]}</Text></View>}
+      {selected && <View style={{ position: 'absolute', bottom: 32, left: 12, right: 12, borderRadius: radius.card, backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, padding: 16, gap: 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Text style={{ ...text, color: p.textPrimary, flex: 1 }}>{selected.names[lang]}</Text><Pressable accessibilityRole="button" style={button} onPress={() => setSelectedId(null)}><Text style={text}>{copy(lang, 'close')}</Text></Pressable></View>
+        <NextArrivals minutes={sample?.minutes ?? null} code={sample?.code} />
+        {sample && <Pressable accessibilityRole="button" style={button} onPress={() => router.push({ pathname: '/demo/[page]', params: { page: 'stop', stop: sample.id } })}><Text style={text}>{copy(lang, 'demoOpenStop')}</Text></Pressable>}
+      </View>}
     </View>
     <Text accessibilityLiveRegion="polite" style={text}>{copy(lang, 'mapVisible', { count: visible.length })}</Text>
     {(!ready || error) && <Text accessibilityRole="alert" style={{ ...text, color: error ? p.warn : p.textSecondary }}>{copy(lang, error ? 'mapError' : 'mapLoading')}</Text>}
@@ -40,7 +45,7 @@ export function NearbyMapScreen({ onFocusMap }: { onFocusMap?: () => void }) {
       <Text style={text}>{copy(lang, 'mapSelected')}</Text>
       <Text style={{ ...text, color: p.textPrimary, fontSize: 22 }}>{selected.names[lang]}</Text><OperatorChip operator={selected.operator} />
       <Text style={text}>{`${copy(lang, 'mapCoordinates')}: ${selected.latitude.toFixed(6)} / ${selected.longitude.toFixed(6)}`}</Text>
-      <Text style={text}>{copy(lang, 'mapNoEta')}</Text>
+      {!sample && <Text style={text}>{copy(lang, 'mapNoEta')}</Text>}
       {sample && <Pressable accessibilityRole="button" style={button} onPress={() => router.push({ pathname: '/demo/[page]', params: { page: 'stop', stop: sample.id } })}><Text style={text}>{copy(lang, 'mapDemoEta')}</Text></Pressable>}
     </View>}
     <Text style={text}>{copy(lang, 'mapScope')}</Text>

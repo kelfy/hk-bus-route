@@ -1,4 +1,11 @@
 export const tc = {
+  close: '關閉',
+  nextThree: '之後三班到站估計',
+  arrivalNumber: '第 {number} 班',
+  arrivalDemo: '距離現在約幾多分鐘 · 固定時鐘 demo，非即時 ETA',
+  pullRefresh: '下拉更新到站估計 · demo 不會連接網絡',
+  refreshDone: '已重播到站更新示範',
+
   mapZoomIn: '放大地圖',
   mapZoomOut: '縮小地圖',
 

@@ -1,7 +1,7 @@
 import { NearbyMapScreen } from '../nearby/NearbyMapScreen';
 import { useRef, useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { copy, type UiLanguage } from '../../i18n';
 import { Countdown } from '../../ui/Countdown';
@@ -35,6 +35,8 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
   const page = rawPage in pages ? rawPage as keyof typeof pages : 'home';
   const p = usePalette(); const d = useDemo(); const t = (key: Key) => copy(d.lang, key);
   const scroll = useRef<ScrollView>(null);
+  const [refreshed, setRefreshed] = useState(false);
+  const refresh = () => { d.setAge(0); setRefreshed(true); };
   const [query, setQuery] = useState(''); const [selected, setSelected] = useState(0);
   const stop = stops.find(item => item.id === stopId) ?? stops[0];
   const offline = d.scenario === 'offline'; const empty = d.scenario === 'empty';
@@ -49,19 +51,21 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
     </Card>;
   }
   const arrivalSheet = <Card>
+    <Label size={22}>{copy(d.lang, 'nextThree')}</Label>
     <Label muted size={13}>{page === 'route' ? t('demoSelected') : t('demoNext')}</Label>
     {page === 'route' && <Label size={22}>{name}</Label>}
     <Row><RoutePill code={stop.code} /><OperatorChip operator={stop.operator} /><View style={{ flex: 1 }} /><Countdown minutes={empty ? null : stop.minutes[0] + (page === 'route' ? selected : 0)} stale={offline} lang={d.lang} /></Row>
     <Label muted>{`${t('demoTowards')} ${stop.destination[d.lang]}`}</Label>
-    {empty ? <Label muted>{t('demoNoService')}</Label> : <><Label size={13} muted>{t('demoArrivals')}</Label>{stop.minutes.slice(1).map((minute) => <View key={minute} style={{ minHeight: 64, borderTopWidth: 1, borderTopColor: p.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><Label muted>{stop.destination[d.lang]}</Label><Countdown minutes={page === 'route' ? minute + selected : minute} stale={offline} lang={d.lang} size="row" /></View>)}</>}
+    {empty ? <Label muted>{t('demoNoService')}</Label> : <><Label size={13} muted>{t('demoArrivals')}</Label>{stop.minutes.slice(1).map((minute, index) => <View key={index} style={{ minHeight: 64, borderTopWidth: 1, borderTopColor: p.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><View style={{ flex: 1, gap: 6 }}><Label muted size={13}>{copy(d.lang, 'arrivalNumber', { number: index + 2 })}</Label><Label muted>{stop.destination[d.lang]}</Label></View><Countdown minutes={page === 'route' ? minute + selected : minute} stale={offline} lang={d.lang} size="row" /></View>)}</>}
     <FreshnessLine ageSeconds={offline ? 180 : d.age} lang={d.lang} />
-    <Button onPress={() => d.setAge(0)}><Label>{t('demoRefresh')}</Label></Button>
+    <Label muted size={11}>{copy(d.lang, 'arrivalDemo')}</Label>
+    <Button onPress={refresh}><Label>{t('demoRefresh')}</Label></Button>
     {page === 'stop' && <Button selected={d.pins.includes(stop.id)} onPress={() => d.togglePin(stop.id)}><Label>{t(d.pins.includes(stop.id) ? 'demoUnpin' : 'demoPin')}</Label></Button>}
     {page === 'route' && selected === 0 && <Button onPress={() => go('stop', stop.id)}><Label>{t('demoOpenStop')}</Label></Button>}
   </Card>;
   return <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
     <View style={{ flex: 1, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}>
-      <ScrollView ref={scroll} contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} refreshControl={page === 'stop' ? <RefreshControl refreshing={false} onRefresh={refresh} tintColor={p.accent} colors={[p.accent]} /> : undefined} contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: 12 }}>
           <Row><Label size={11} muted>{t('demoDemo')}</Label><View style={{ flex: 1 }} /><Button onPress={() => go('about')}><Label size={13}>{t('demoAbout')}</Label></Button></Row>
           {page !== 'nearby' && <Row>{(['normal', 'offline', 'empty'] as Scenario[]).map(value => <Button key={value} selected={d.scenario === value} onPress={() => d.setScenario(value)}><Label size={13}>{t(value === 'normal' ? 'demoNormal' : value === 'offline' ? 'demoOffline' : 'demoEmpty')}</Label></Button>)}</Row>}
@@ -79,7 +83,7 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
           <Label muted size={13}>{t('demoJourney')}</Label>
           {searchStops(query, d.lang).length ? searchStops(query, d.lang).map(stopCard) : <Card><Label muted>{t('demoNoResults')}</Label></Card>}
         </>}
-        {page === 'stop' && <><Label size={22}>{name}</Label><Label muted size={13}>{t('demoCadence')}</Label>{arrivalSheet}<Label muted size={13}>{t('demoLater')}</Label><Label muted size={11}>{attribution}</Label></>}
+        {page === 'stop' && <><Label size={22}>{name}</Label><Label muted size={13}>{t('demoCadence')}</Label><Label muted size={13}>{copy(d.lang, 'pullRefresh')}</Label>{refreshed && <View accessibilityLiveRegion="polite"><Label muted size={13}>{copy(d.lang, 'refreshDone')}</Label></View>}{arrivalSheet}<Label muted size={13}>{t('demoLater')}</Label><Label muted size={11}>{attribution}</Label></>}
         {page === 'route' && <>
           <Row><RoutePill code={stop.code} /><OperatorChip operator={stop.operator} /><Label size={22}>{stop.destination[d.lang]}</Label></Row>
           <Label muted size={13}>{t('demoStops')}</Label>

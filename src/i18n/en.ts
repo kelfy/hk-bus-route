@@ -1,5 +1,12 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  close: 'Close',
+  nextThree: 'Next three arrivals',
+  arrivalNumber: 'Arrival {number}',
+  arrivalDemo: 'Minutes from now · fixed-clock demo, not live ETA',
+  pullRefresh: 'Pull down to refresh estimates · demo does not connect to the network',
+  refreshDone: 'Arrival refresh demo replayed',
+
   mapZoomIn: 'Zoom in',
   mapZoomOut: 'Zoom out',
 

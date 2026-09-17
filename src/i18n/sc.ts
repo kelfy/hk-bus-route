@@ -1,5 +1,12 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  close: '关闭',
+  nextThree: '之后三班到站估计',
+  arrivalNumber: '第 {number} 班',
+  arrivalDemo: '距离现在约多少分钟 · 固定时钟 demo，非实时 ETA',
+  pullRefresh: '下拉更新到站估计 · demo 不会连接网络',
+  refreshDone: '已重播到站更新示范',
+
   mapZoomIn: '放大地图',
   mapZoomOut: '缩小地图',
 

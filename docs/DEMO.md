@@ -32,3 +32,10 @@ Web 用 MapLibre GL JS；原生用已指定的 MapLibre React Native，含 confi
 MapLibre v6 的獨立 ES module worker 及 shared module 由 `scripts/prepare-map-worker.mjs` 從 lockfile 對應的 npm 套件複製到 `public/maplibre`，避免 Metro 改寫 worker 路徑。`npm run web` / `npm start` / `npm run export` 會先準備檔案；不要直接用 `npx expo export` 跳過準備步驟。產生檔不進 git 或 lint，複製時附帶 MapLibre BSD licence。
 
 參考：[MapLibre Expo setup](https://maplibre.org/maplibre-react-native/docs/setup/expo/)、[MapLibre clustering](https://maplibre.org/maplibre-gl-js/docs/examples/cluster/)、[OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)。
+
+
+## 地圖選站與之後三班
+
+點選地圖站頭會即時打開地圖內到站摘要，現有 KMB / CTB 樣本站分別展示 4 / 12 / 19 分及 2 / 9 / 17 分，三個值全部由相同固定時鐘起計，不是兩班車的間隔。未接駁的車站不產生班次或 ETA；空班次及離線狀態沿用既有規則。
+
+車站詳情保持下一班 hero 加兩個接續班次（合共三班），加入班次順序與由現在起計說明。原生下拉使用 RefreshControl，重播更新按鈕共用同一處理：重設示範更新年齡並顯示完成提示。Web 保留按鈕；原生手勢尚未真機驗證。
