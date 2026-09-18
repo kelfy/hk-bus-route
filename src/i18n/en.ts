@@ -1,5 +1,6 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  appPreferenceSaveError: 'Preferences could not be saved; changes apply to this session.',
   licenseScope: 'Primary open-source packages and their included licence notices.',
   licenseSource: 'Package source code',
   licenseUnavailable: 'This licence entry was not found.',
@@ -8,7 +9,7 @@ export const en: Record<keyof typeof tc, string> = {
   widgetUpdateError: 'The widget could not update; reopening the app will retry.',
   widgetUpdatedAt: 'Updated at',
   widgetUnofficial: 'Unofficial',
-  appStorageNotice: 'Pins survive reopening. Language, appearance and data mode currently last for this session.',
+  appStorageNotice: 'Pins, language, theme and text size survive reopening. Arrival data mode applies to this session.',
   appCacheSaveError: 'Arrival history could not be saved for restart; live queries remain available.',
   appPinSaveError: 'Could not save pins; they are retained for this session only.',
   appLive: 'Live operator API',

@@ -1,5 +1,6 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  appPreferenceSaveError: '设置未能保存，暂时只保留本次使用。',
   licenseScope: '主要开源软件包及其随附授权声明。',
   licenseSource: '软件包源代码',
   licenseUnavailable: '找不到此授权记录。',
@@ -8,7 +9,7 @@ export const sc: Record<keyof typeof tc, string> = {
   widgetUpdateError: 'Widget 暂时未能更新，下次开启会重试。',
   widgetUpdatedAt: '更新于',
   widgetUnofficial: '非官方',
-  appStorageNotice: '固定站点会在重新打开后保留；语言、外观与资料模式暂时仅保留本次使用。',
+  appStorageNotice: '置顶、语言、外观及大字设置会在重新开启后保留；到站数据模式只保留本次使用。',
   appCacheSaveError: '到站记录未能保留至重新开启；目前仍可查询即时数据。',
   appPinSaveError: '固定站点无法保存，暂时仅保留本次使用。',
   appLive: '运营商即时 API',

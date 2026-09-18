@@ -79,7 +79,7 @@ Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution 
 **Acceptance:** airplane-mode manual test documented with the actual banner text observed; no spinner-only screen.
 
 ### T1.7 — i18n + About screen
-**Implemented 2026-09-19:** formal Settings language/theme controls, About canonical attribution and navigable direct-dependency licence text/notices; dictionaries retain key parity. Browser language switching verified; native font/Dynamic Type pending.
+**Implemented 2026-09-19:** formal Settings language/theme controls, About canonical attribution and navigable direct-dependency licence text/notices; dictionaries retain key parity. Language/theme/large-text preferences use a versioned MMKV record in native development builds and localStorage in Web; corrupt/future records are preserved. Ordered writes/hydration are unit tested. Browser language switching verified; native storage/font/Dynamic Type acceptance pending.
 `src/i18n/{tc,sc,en}.ts`, language switch in Settings, `app/about.tsx` with the exact attribution text from `docs/DESIGN.md` §9.
 **Acceptance:** all three languages render with no missing keys (test asserts key parity across files); About text matches DESIGN.md verbatim.
 

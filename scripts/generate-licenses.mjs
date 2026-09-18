@@ -6,6 +6,7 @@ const root = z.object({ dependencies: z.record(z.string(), z.string()) }).parse(
 const lockText = readFileSync('package-lock.json', 'utf8');
 const lock = z.object({ packages: z.record(z.string(), z.object({ version: z.string().optional(), license: z.string().optional() })) }).parse(JSON.parse(lockText));
 const metadata = z.object({ name: z.string(), version: z.string(), license: z.string(), repository: z.union([z.string(), z.object({ url: z.string() })]).optional() });
+const upstream = z.array(z.object({ name: z.string(), version: z.string(), file: z.string(), sha256: z.string(), url: z.string().url() })).parse(JSON.parse(readFileSync('assets/notices/upstream/capture-index.json', 'utf8')));
 const entries = Object.keys(root.dependencies).sort().map(name => {
   const directory = join('node_modules', name); const pkg = metadata.parse(JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')));
   const locked = lock.packages[directory]; if (locked?.version !== pkg.version || locked.license !== pkg.license) throw new Error(`Installed dependency mismatch: ${name}`);
@@ -13,6 +14,7 @@ const entries = Object.keys(root.dependencies).sort().map(name => {
   // Expo packages declare the same monorepo MIT licence; preserve the installed monorepo text.
   const repository = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url;
   if (!notices.length && repository === 'https://github.com/expo/expo.git' && pkg.license === 'MIT') notices.push({ file: 'Expo monorepo LICENSE (installed expo/LICENSE)', text: readFileSync('node_modules/expo/LICENSE', 'utf8') });
+  if (!notices.length) { const captured = upstream.find(entry => entry.name === name && entry.version === pkg.version); if (captured) { const text = readFileSync(captured.file, 'utf8'); if (createHash('sha256').update(text).digest('hex') !== captured.sha256) throw new Error(`Upstream notice changed: ${name}`); notices.push({ file: `Upstream LICENSE (${captured.url})`, text }); } }
   if (!notices.length) throw new Error(`No bundled licence text: ${name}`);
   // Preserve vendored licence notices shipped by the direct package as well.
   const collect = (folder, depth) => { if (depth > 6) return; for (const entry of readdirSync(folder, { withFileTypes: true })) { if (entry.name === 'node_modules') continue; const path = join(folder, entry.name); if (entry.isDirectory()) collect(path, depth + 1); else if (/^(licen[cs]e|copying|notice)/i.test(entry.name)) notices.push({ file: relative(directory, path), text: readFileSync(path, 'utf8') }); } };

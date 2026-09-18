@@ -1,4 +1,5 @@
 export const tc = {
+  appPreferenceSaveError: '設定未能儲存，暫時只保留今次使用。',
   licenseScope: '主要開源套件及其隨附授權聲明。',
   licenseSource: '套件原始碼',
   licenseUnavailable: '找不到此授權記錄。',
@@ -7,7 +8,7 @@ export const tc = {
   widgetUpdateError: 'Widget 暫時未能更新，下次開啟會重試。',
   widgetUpdatedAt: '更新於',
   widgetUnofficial: '非官方',
-  appStorageNotice: '釘選會保留於重新開啟後；語言、外觀及資料模式暫時只保留今次使用。',
+  appStorageNotice: '釘選、語言、外觀及大字設定會保留於重新開啟後；到站資料模式只保留今次使用。',
   appCacheSaveError: '到站紀錄未能保留至重新開啟；目前仍可查詢即時資料。',
   appPinSaveError: '釘選未能儲存，暫時只保留今次使用。',
   appLive: '營運商即時 API',

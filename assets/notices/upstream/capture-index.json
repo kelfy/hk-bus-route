@@ -1,0 +1,20 @@
+[
+  {
+    "name": "react-native-mmkv",
+    "version": "4.3.2",
+    "gitHead": "388b4d8b3d34ed6880d38b9c828ae025c730516f",
+    "url": "https://raw.githubusercontent.com/mrousavy/react-native-mmkv/388b4d8b3d34ed6880d38b9c828ae025c730516f/LICENSE",
+    "file": "assets/notices/upstream/react-native-mmkv-4.3.2-LICENSE",
+    "sha256": "833ee7046f3908173364391ad4a2028560029503faf3a29e8acb77506dfe52ea",
+    "capturedAt": "2026-09-18T21:56:39.010823+00:00"
+  },
+  {
+    "name": "react-native-nitro-modules",
+    "version": "0.37.1",
+    "gitHead": "605017127c16f9d502f527097ffed77439d8ce6c",
+    "url": "https://raw.githubusercontent.com/mrousavy/nitro/605017127c16f9d502f527097ffed77439d8ce6c/LICENSE",
+    "file": "assets/notices/upstream/react-native-nitro-modules-0.37.1-LICENSE",
+    "sha256": "833ee7046f3908173364391ad4a2028560029503faf3a29e8acb77506dfe52ea",
+    "capturedAt": "2026-09-18T21:56:39.332814+00:00"
+  }
+]

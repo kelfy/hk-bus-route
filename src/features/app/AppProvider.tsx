@@ -16,9 +16,17 @@ import { connectEtaPersistence } from './etaPersistence';
 import { getPinStorage } from '../../data/cache/pinStorage';
 import { connectPinPersistence } from './pinPersistence';
 import { useAppStore } from './store';
+import { getPreferenceStorage } from '../../data/cache/preferenceStorage';
+import { connectPreferencePersistence } from './preferencePersistence';
 export function AppProvider({ children }: { children: ReactNode }) {
   const mode = useAppStore(state => state.mode); const transport = useAppStore(state => state.transport); const catalogueReady = useAppStore(state => state.catalogueReady); const catalogueVersion = useAppStore(state => state.catalogue?.metadata.version); const retry = useAppStore(state => state.catalogueRetry); const productionReady = useAppStore(state => state.catalogue?.metadata.coverage === 'production'); const etaCacheReady = useAppStore(state => state.etaCacheReady); const pinsReady = useAppStore(state => state.pinsReady);
+  const preferencesReady = useAppStore(state => state.preferencesReady);
   const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
+  useEffect(() => {
+    let alive = true; let disconnect: (() => void) | undefined;
+    getPreferenceStorage().then(storage => { if (!storage) throw new Error('Persistent preferences unavailable'); return connectPreferencePersistence(storage, () => alive); }).then(stop => { if (alive) disconnect = stop; else stop(); }).catch(() => { if (alive) useAppStore.setState({ preferencesReady: true, preferencesError: true }); });
+    return () => { alive = false; disconnect?.(); };
+  }, []);
   useEffect(() => {
     const connection = bindConnectivity({ read: Network.getNetworkStateAsync, subscribe: listener => { const subscription = Network.addNetworkStateListener(listener); return () => subscription.remove(); } }, online => {
       onlineManager.setOnline(online);
@@ -71,11 +79,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => { alive = false; dispose?.(); useAppStore.setState({ catalogueUpdating: false }); };
   }, [catalogueReady, productionReady, transport, retry]);
   useEffect(() => {
-    if (!widgetSupported() || !catalogueReady || !etaCacheReady || !pinsReady) return;
+    if (!widgetSupported() || !preferencesReady || !catalogueReady || !etaCacheReady || !pinsReady) return;
     const sync = widgetSync({ client, inputs: () => { const state = useAppStore.getState(); return { pins: state.pins, catalogue: state.catalogue ?? developmentCatalogue, lang: state.lang, mode: state.transport, palette: palettes[state.mode] }; }, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), send: publishWidget, error: widgetError => useAppStore.setState({ widgetError }) });
     const focus = focusManager.subscribe(foreground => { if (foreground) void sync.refresh(); });
     const preferences = useAppStore.subscribe((next, previous) => { if (next.pins !== previous.pins || next.lang !== previous.lang || next.mode !== previous.mode) void sync.refresh(); });
     void sync.refresh(); return () => { sync.dispose(); focus(); preferences(); };
-  }, [client, catalogueReady, etaCacheReady, pinsReady, transport]);
+  }, [client, preferencesReady, catalogueReady, etaCacheReady, pinsReady, transport]);
   return <QueryClientProvider client={client}><ThemeProvider mode={mode}>{children}</ThemeProvider></QueryClientProvider>;
 }
