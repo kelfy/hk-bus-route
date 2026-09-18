@@ -18,6 +18,7 @@ export const tc = {
   appModeNotice: '即時模式直接查詢營運商；樣本模式使用 2026-09-17 13:37 香港時間，並非目前到站資訊。',
   appClearPins: '清除釘選車站',
   appSearchStart: '輸入路線碼或車站名稱',
+  appSwitchDirection: '轉往',
   appRouteMapDemo: '查看全線地圖 demo',
   appRouteUnavailable: '此路線嘅車站次序尚未匯入；請先試 1A 去程、城巴 1 號或 A11 回程。',
 

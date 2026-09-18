@@ -19,6 +19,7 @@ export const en: Record<keyof typeof tc, string> = {
   appModeNotice: 'Live mode queries operators directly. Samples use 17 Sep 2026, 13:37 HKT and are not current arrivals.',
   appClearPins: 'Clear pinned stops',
   appSearchStart: 'Enter a route code or stop name',
+  appSwitchDirection: 'Switch towards',
   appRouteMapDemo: 'View full route map demo',
   appRouteUnavailable: 'Stop sequences have not been imported for this route. Try 1A outbound, Citybus 1, or A11 inbound.',
 

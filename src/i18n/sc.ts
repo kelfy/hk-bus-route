@@ -19,6 +19,7 @@ export const sc: Record<keyof typeof tc, string> = {
   appModeNotice: '即时模式直接查询运营商；样本模式使用 2026-09-17 13:37 香港时间，并非当前到站资讯。',
   appClearPins: '清除固定站点',
   appSearchStart: '输入路线码或车站名称',
+  appSwitchDirection: '转往',
   appRouteMapDemo: '查看全线地图 demo',
   appRouteUnavailable: '此路线的站点次序尚未导入；请先试 1A 去程、城巴 1 号或 A11 回程。',
 
