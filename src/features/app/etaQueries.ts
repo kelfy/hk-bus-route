@@ -14,7 +14,7 @@ export function mergePartialResult(next: EtaRepositoryResult, previous?: EtaRepo
 }
 export function etaQueryOptions(operator: Operator, stopId: string, mode: TransportMode, previous?: () => EtaRepositoryResult | undefined) {
   const key = ['eta', mode, ...etaQueryKey(operator, stopId).slice(1)] as const;
-  return queryOptions({ queryKey: key, staleTime: 30_000, retry: false, refetchOnWindowFocus: true,
+  return queryOptions({ queryKey: key, networkMode: mode === 'fixtures' ? 'always' : 'online', staleTime: 30_000, retry: false, refetchOnWindowFocus: true, refetchOnMount: 'always',
     queryFn: async ({ signal }) => {
       const result = await (mode === 'fixtures' ? fixtureEtaRepository : liveRepository).fetchEtaForStop(operator, stopId, { signal });
       if (result.failures.length && !result.etas.length) throw new GroupServiceError(result);

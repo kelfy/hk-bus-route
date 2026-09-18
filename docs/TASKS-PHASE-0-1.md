@@ -74,7 +74,7 @@ Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution 
 **Acceptance:** unit test on the repository + manual restart check documented in the report.
 
 ### T1.6 — 30 s foreground refresh + offline behaviour
-**Partial 2026-09-19:** React Query 30 s staleTime/polling only for subscribed focused foreground screens; AppState cancellation, separate mode caches, retained last-good and failed group estimates with original timestamps. Web live verified. Persistent cache and native airplane-mode check pending.
+**Partial 2026-09-19:** React Query 30 s staleTime/polling only for subscribed focused foreground screens; AppState cancellation, separate mode caches, retained last-good and failed group estimates with original timestamps. Web live verified. Validated persisted last-good cache (native SQLite / Web localStorage, 128 entries) hydrates before network-first mount refresh; original timestamps and partial failures retained. expo-network connectivity listener cancels live requests offline and rechecks on foreground. 186 tests and all-platform exports pass. Native airplane-mode check remains pending.
 `useEta` hook: React Query `staleTime: 30_000`, polling stops on background (`AppState`), keeps last-good data on failure, flips `FreshnessLine` to warn past 120 s.
 **Acceptance:** airplane-mode manual test documented with the actual banner text observed; no spinner-only screen.
 

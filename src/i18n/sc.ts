@@ -1,6 +1,7 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
   appStorageNotice: '固定站点会在重新打开后保留；语言、外观与资料模式暂时仅保留本次使用。',
+  appCacheSaveError: '到站记录未能保留至重新开启；目前仍可查询即时数据。',
   appPinSaveError: '固定站点无法保存，暂时仅保留本次使用。',
   appLive: '运营商即时 API',
   appSample: '已截取样本 · 固定香港时间',

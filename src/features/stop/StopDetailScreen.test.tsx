@@ -24,3 +24,11 @@ it('renders a null estimate as unknown while preserving the published remark', a
   query.data = { ...data, etas: data.etas.map(eta => ({ ...eta, arrivalAt: null })) }; query.now = new Date(fixtureClock);
   const html = render(); expect(html).toContain('aria-label="暫無估計時間"'); expect(html).not.toContain('aria-label="即將"'); expect(html).toContain('原定班次');
 });
+it('keeps an offline first visit usable without a spinner-only screen', () => {
+  query.online = false; query.data = undefined; query.isPending = true; query.isError = false;
+  const html = render(); expect(html).toContain('暫無網絡 · 未有已儲存到站資料'); expect(html).toContain('更新到站資料'); expect(html).toContain('Data source: DATA.GOV.HK');
+});
+it('shows saved observations offline but suppresses expired countdowns', async () => {
+  query.online = false; query.isPending = false; query.data = await fixtureEtaRepository.fetchEtaForStop('KMB', 'A3ADFCDF8487ADB9'); query.now = new Date('2026-09-17T13:40:00+08:00');
+  const html = render(); expect(html).toContain('顯示已儲存資料'); expect(html).toContain('aria-label="暫無估計時間"'); expect(html).not.toContain('aria-label="4 分"');
+});

@@ -6,7 +6,7 @@ import type { EtaRepositoryResult } from '../../data/repositories/etaRepository'
 afterEach(() => { vi.unstubAllGlobals(); });
 it('isolates fixture/live caches and lets the shared transport own retries', () => {
   const live = etaQueryOptions('KMB', 'kmb:A3ADFCDF8487ADB9', 'live'); const sample = etaQueryOptions('KMB', 'A3ADFCDF8487ADB9', 'fixtures');
-  expect(live.queryKey).not.toEqual(sample.queryKey); expect(live.staleTime).toBe(30_000); expect(live.retry).toBe(false);
+  expect(live.queryKey).not.toEqual(sample.queryKey); expect(live.staleTime).toBe(30_000); expect(live.retry).toBe(false); expect(live.refetchOnMount).toBe('always'); expect(live.networkMode).toBe('online'); expect(sample.networkMode).toBe('always');
 });
 it('preserves last-good data on a failed update rather than replacing it with empty arrivals', async () => {
   const client = new QueryClient(); const last = await fixtureEtaRepository.fetchEtaForStop('CTB', '001027');

@@ -1,5 +1,6 @@
 export const tc = {
   appStorageNotice: '釘選會保留於重新開啟後；語言、外觀及資料模式暫時只保留今次使用。',
+  appCacheSaveError: '到站紀錄未能保留至重新開啟；目前仍可查詢即時資料。',
   appPinSaveError: '釘選未能儲存，暫時只保留今次使用。',
   appLive: '營運商即時 API',
   appSample: '已擷取樣本 · 固定香港時間',

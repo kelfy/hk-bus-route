@@ -17,10 +17,10 @@ export function AppButton({ children, onPress, selected = false, disabled = fals
 }
 export function AppCard({ children }: { children: ReactNode }) { const p = usePalette(); return <View style={{ backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: radius.card, padding: space.gutter, gap: space.cardGap }}>{children}</View>; }
 export function AppPage({ children, title, back = true }: { children: ReactNode; title: string; back?: boolean }) {
-  const p = usePalette(); const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport);
+  const p = usePalette(); const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport); const cacheError = useAppStore(state => state.etaCacheError);
   return <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}><ScrollView contentContainerStyle={{ padding: space.gutter, gap: space.sectionGap, paddingBottom: space.bottomInset, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>{back && <AppButton onPress={() => router.canGoBack() ? router.back() : router.replace('/')}><AppText size={13}>{copy(lang, 'back')}</AppText></AppButton>}<View style={{ flex: 1 }}><AppText size={11} muted>{copy(lang, transport === 'fixtures' ? 'appSample' : 'appLive')}</AppText></View><AppButton onPress={() => router.push('/about')}><AppText size={13}>{copy(lang, 'demoAbout')}</AppText></AppButton></View>
-    <AppText size={28}>{title}</AppText>{children}
+    <AppText size={28}>{title}</AppText>{cacheError && <AppText size={13} warn>{copy(lang, 'appCacheSaveError')}</AppText>}{children}
   </ScrollView></SafeAreaView>;
 }
 export function EtaSkeleton() { const p = usePalette(); return <View style={{ gap: 12 }}>{[0, 1, 2].map(index => <View key={index} style={{ height: 64, borderRadius: 10, backgroundColor: p.surfaceRaised }} />)}</View>; }
