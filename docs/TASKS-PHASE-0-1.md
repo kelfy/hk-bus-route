@@ -49,19 +49,22 @@ Report format: **what changed / commands run / actual output / anything unverifi
 ## Phase 1 — MVP
 
 ### T1.1 — Home screen shell
+**Implemented 2026-09-19:** formal Home/Settings tabs and empty pins state; root now opens Home while /demo stays available. Web verified; native simulator acceptance remains unverified.
 Route `app/(tabs)/index.tsx`: search field (non-functional yet), empty pinned state, `OfflineBanner` placeholder. Follows `docs/DESIGN.md` §5.1 / §7.
 **Acceptance:** renders in the simulator in dark + light, matches `mockups/home-stop-detail.html (Home panel)` structure; screenshot in the report.
 
 ### T1.2 — StopCard + EtaRow against fixtures
+**Implemented 2026-09-19:** canonical StopCard/EtaRow connected to live/fixture repository. Home shows one next arrival per route occurrence; remarks/null/stale states preserved. Web verified; full suite 165 tests.
 `src/features/home/StopCard.tsx` rendering pinned stops from `fixtures/` (hardcoded two stops for now). Implements `EtaRow`, `RemarkChip`, `FreshnessLine`.
 **Acceptance:** shows 1A/中秀茂坪 with 3 countdowns; `eta: null` row renders `—`; `原定班次` shows the remark chip.
 
 ### T1.3 — Search over static data
-**Domain/index completed 2026-09-19:** validated KMB catalogue plus captured CTB/A11 stops, case-insensitive multilingual/full-width query matching, bounded results and stable route variant identities. Typecheck/lint pass; 159 tests. Formal search-screen wiring follows Home shell work.
+**Domain/index completed 2026-09-19:** validated KMB catalogue plus captured CTB/A11 stops, case-insensitive multilingual/full-width query matching, bounded results and stable route variant identities. Typecheck/lint pass; 159 tests. Formal /search → route → stop flow verified in Web, including all 35 captured 1A outbound stations.
 `src/domain/search.ts`: match by route code (`1A`), stop name (tc/sc/en substring), operator-agnostic. Data loaded from `fixtures/` first, SQLite later.
 **Acceptance:** unit tests: `"1a"` → route 1A; `"中秀"` → 中秀茂坪; `"sau mau"` → same stop; empty query → recent/none, never a crash.
 
 ### T1.4 — Stop Detail screen
+**Implemented 2026-09-19:** thin /stop/[id] route, selected route/occurrence hero plus two follow-ons, every other group capped at three, pin/refresh/attribution. Web and SSR null/stale tests pass; native UI acceptance pending.
 Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution footer, freshness line, empty state.
 **Acceptance:** matches `mockups/home-stop-detail.html (Stop Detail panel; Phase 1 omits later actions)`; `—` case and empty case both reachable; screenshot in the report.
 
@@ -70,10 +73,12 @@ Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution 
 **Acceptance:** unit test on the repository + manual restart check documented in the report.
 
 ### T1.6 — 30 s foreground refresh + offline behaviour
+**Partial 2026-09-19:** React Query 30 s staleTime/polling only for subscribed focused foreground screens; AppState cancellation, separate mode caches, retained last-good and failed group estimates with original timestamps. Web live verified. Persistent cache and native airplane-mode check pending.
 `useEta` hook: React Query `staleTime: 30_000`, polling stops on background (`AppState`), keeps last-good data on failure, flips `FreshnessLine` to warn past 120 s.
 **Acceptance:** airplane-mode manual test documented with the actual banner text observed; no spinner-only screen.
 
 ### T1.7 — i18n + About screen
+**Implemented 2026-09-19:** formal Settings language/theme controls and About canonical attribution; dictionaries retain key parity. Browser language switching verified; native font/Dynamic Type pending.
 `src/i18n/{tc,sc,en}.ts`, language switch in Settings, `app/about.tsx` with the exact attribution text from `docs/DESIGN.md` §9.
 **Acceptance:** all three languages render with no missing keys (test asserts key parity across files); About text matches DESIGN.md verbatim.
 

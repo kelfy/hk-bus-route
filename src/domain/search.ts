@@ -15,6 +15,6 @@ export function search(query: string, index: SearchIndex, limit = 30): SearchRes
   if (!text || !Number.isFinite(limit) || limit <= 0) return [];
   const tokens = text.split(' ');
   return index.entries.filter(entry => tokens.every(token => entry.searchable.includes(token))).map((entry, position) => ({
-    entry, position, rank: entry.code === text ? 0 : entry.code.startsWith(text) ? 1 : entry.result.kind === 'stop' ? (entry.names.some(name => name === text) ? 2 : entry.names.some(name => name.startsWith(text)) ? 3 : 4) : 5,
+    entry, position, rank: entry.code === text ? 0 : entry.code.startsWith(text) ? 1 : entry.code.includes(text) ? 2 : entry.result.kind === 'stop' ? (entry.names.some(name => name === text) ? 3 : entry.names.some(name => name.startsWith(text)) ? 4 : 5) : 6,
   })).sort((a, b) => a.rank - b.rank || a.position - b.position).slice(0, Math.floor(limit)).map(item => item.entry.result);
 }

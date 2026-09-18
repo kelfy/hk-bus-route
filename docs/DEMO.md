@@ -1,6 +1,6 @@
 # 可操作頁面示範
 
-這是獨立的 UI prototype（到站資料離線，附近地圖會載入網絡圖磚），應用入口暫時指向 `/demo/home`。不代表 Phase 1 功能已完成。
+這是獨立的 UI prototype（到站資料離線，附近地圖會載入網絡圖磚），應用入口現在指向正式 Home；`/demo/home` 保留操作 prototype。不代表 Phase 1 功能已完成。
 
 | 路徑 | 示範 |
 |---|---|
@@ -49,3 +49,13 @@ MapLibre v6 的獨立 ES module worker 及 shared module 由 `scripts/prepare-ma
 A11 座標及次序的擷取紀錄在 `fixtures/ctb_a11/capture-index.json`。目前只展示上述四個方向樣本，完整網絡匯入及即時 ETA 仍需後續接駁。没有道路走線資料，因此不以直線冒充巴士實際行車路徑。Web 已操作驗證，原生 MapLibre development build 尚未真機驗證。
 
 車站列表使用 2pt mint 連線及 6pt 站點串連行車次序；首尾站截斷連線，選中站點突出顯示。展開三班後連線隨列高延伸，保持同一路線的連續性。
+
+## 正式資料層畫面
+
+`/` Home、`/search`、`/route/{canonical_id}`、`/stop/{provider:stop}`、`/settings`、`/about` 已接上正式模型與 repository。預設 live API，可在 Settings 明確切換 captured samples；兩種模式分開 query cache，絕不在 live 失敗時偷換成 fixtures。樣本時鐘固定 2026-09-17 13:37 HKT，KMB 1A 去程展示 4/12/19 分。
+
+Home 每組只顯示下一班，Stop Detail 每組最多三班（含 hero）。部分城巴路線失敗時保留該組之前的原始 ETA／timestamp；全組失敗保留 cache 並顯示 service-error，不宣稱装置離線。foreground / focused 查詢每 30 秒刷新；原生 AppState 暫停／取消。此階段釘選及 cache 仍在記憶體，SQLite 及完整 production static bootstrap 待 T1.5。
+
+live API smoke 12 項通過，Web Home 實際顯示 KMB/CTB 發佈估計，正式搜尋至 1A 35 站及詳情三班已操作驗證。原生模擬器未啟動，真機／airplane-mode／字體未驗證。
+
+React Query 實作依據：[React Native focus](https://tanstack.com/query/latest/docs/framework/react/react-native)、[query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation)。
