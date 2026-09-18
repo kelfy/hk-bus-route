@@ -20,3 +20,7 @@ export function parseRoutes(raw: unknown): Route[] {
 export function parseRouteStops(raw: unknown): RouteStop[] {
   return validate(ctbRouteStopSchema, raw).data.map(row => ({ routeId: `ctb:${row.route}:${row.dir}`, stopId: stopKey('ctb', row.stop), sequence: row.seq }));
 }
+export async function fetchEtaForStop(context: ParseContext & { routeCode: string }, options?: import('../http').HttpOptions): Promise<Eta[]> {
+  const { requestJson } = await import('../http');
+  return parse(await requestJson(`https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${encodeURIComponent(context.stopId)}/${encodeURIComponent(context.routeCode)}`, ctbEtaSchema, options), context);
+}

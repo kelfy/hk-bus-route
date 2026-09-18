@@ -40,6 +40,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 **Acceptance:** all T0.5 cases in SPEC §4, including complete GMB route/name joins and disabled rows; tests parse each fixture and assert: KMB `seq`/`lat`/`service_type` are numbers, LRT `"14 mins"` → 14 and `"-"` → null, MTR `valid:"N"` filtered, `NT-204` → `[]` not a throw.
 
 ### T0.6 — Live transport + repository skeleton
+**Completed 2026-09-19:** 8 s per-attempt HTTP wrapper, two retries, bounded Retry-After/jitter, abort support and schema validation. Five operator fetch functions and explicit live/fixture repository; CTB deduplicated bounded fan-out with group failures. Tests use injected fetch only; default fixture repository covers captured KMB/CTB/LRT samples. Production full static indexes remain T1.5. Typecheck/lint pass; 155 tests.
 **Objective:** `src/data/http.ts` (8 s timeout, 2 retries, backoff + jitter, User-Agent, Zod validation) and `fetchEtaForStop(op, stopId)` per operator, wired to `fixtures/` via a `EXPO_PUBLIC_USE_FIXTURES=1` switch.
 **Acceptance:** unit test proves timeout → retry → typed error; with `EXPO_PUBLIC_USE_FIXTURES=1` the repository returns 3+ ETAs for `kmb:A3ADFCDF8487ADB9`. No live network needed. Phase 1 uses direct API adapters (SPEC §5), later Worker mode is reserved. CTB requires a stop→route index and bounded per-route fan-out. Unknown joins/errors must be typed.
 

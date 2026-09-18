@@ -14,3 +14,7 @@ export function parse(raw: unknown, context: ParseContext): Eta[] {
     return { operator: 'MTR', routeCode: context.line, destination, stopId: stopKey('mtr', context.station), routeId: `mtr:${context.line}:${direction}:${row.dest}`, arrivalSequence: Number(row.seq), arrivalAt: hktTimestamp(row.time), reportedMinutes: Number(row.ttnt), observedAt, remark: null, dataTimestamp: observedAt, platform: row.plat, direction };
   }));
 }
+export async function fetchEtaForStop(context: ParseContext, options?: import('../http').HttpOptions): Promise<Eta[]> {
+  const { requestJson } = await import('../http');
+  return parse(await requestJson(`https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=${encodeURIComponent(context.line)}&sta=${encodeURIComponent(context.station)}`, mtrSchema, options), context);
+}

@@ -29,3 +29,7 @@ export function parseStop(raw: unknown, context: { stopId: string; name: Localis
   const row = validate(gmbStopSchema, raw).data;
   return { id: stopKey('gmb', context.stopId), operator: 'GMB', name: context.name, lat: row.coordinates.wgs84.latitude, long: row.coordinates.wgs84.longitude };
 }
+export async function fetchEtaForStop(context: ParseContext, options?: import('../http').HttpOptions): Promise<ParsedEtaResponse> {
+  const { requestJson } = await import('../http');
+  return parseResponse(await requestJson(`https://data.etagmb.gov.hk/eta/stop/${encodeURIComponent(context.stopId)}`, gmbEtaSchema, options), context);
+}

@@ -17,3 +17,7 @@ export function parseRoutes(raw: unknown): Route[] {
 export function parseRouteStops(raw: unknown): RouteStop[] {
   return validate(kmbRouteStopSchema, raw).data.map(row => ({ routeId: `kmb:${row.route}:${row.bound}:${Number(row.service_type)}`, stopId: stopKey('kmb', row.stop), sequence: Number(row.seq) }));
 }
+export async function fetchEtaForStop(context: ParseContext, options?: import('../http').HttpOptions): Promise<Eta[]> {
+  const { requestJson } = await import('../http');
+  return parse(await requestJson(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${encodeURIComponent(context.stopId)}`, kmbEtaSchema, options), context);
+}

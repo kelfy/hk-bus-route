@@ -18,3 +18,7 @@ export function parse(raw: unknown, context: ParseContext): Eta[] {
     });
   });
 }
+export async function fetchEtaForStop(context: ParseContext, options?: import('../http').HttpOptions): Promise<Eta[]> {
+  const { requestJson } = await import('../http');
+  return parse(await requestJson(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${encodeURIComponent(context.stopId)}&with_special=1`, lrtSchema, options), context);
+}
