@@ -1,5 +1,7 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  appStorageNotice: '固定站点会在重新打开后保留；语言、外观与资料模式暂时仅保留本次使用。',
+  appPinSaveError: '固定站点无法保存，暂时仅保留本次使用。',
   appLive: '运营商即时 API',
   appSample: '已截取样本 · 固定香港时间',
   appOfflineFirst: '暂无网络 · 没有已保存到站资料',
@@ -14,7 +16,7 @@ export const sc: Record<keyof typeof tc, string> = {
   appDemoGallery: '打开操作 demo',
   appDataMode: '到站资料模式',
   appModeNotice: '即时模式直接查询运营商；样本模式使用 2026-09-17 13:37 香港时间，并非当前到站资讯。',
-  appClearPins: '清除本次使用的固定站点',
+  appClearPins: '清除固定站点',
   appSearchStart: '输入路线码或车站名称',
   appRouteMapDemo: '查看全线地图 demo',
   appRouteUnavailable: '此路线的站点次序尚未导入；请先试 1A 去程、城巴 1 号或 A11 回程。',

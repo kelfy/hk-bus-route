@@ -1,5 +1,7 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  appStorageNotice: 'Pins survive reopening. Language, appearance and data mode currently last for this session.',
+  appPinSaveError: 'Could not save pins; they are retained for this session only.',
   appLive: 'Live operator API',
   appSample: 'Captured samples · fixed HKT clock',
   appOfflineFirst: 'Offline · no saved arrival estimates',
@@ -14,7 +16,7 @@ export const en: Record<keyof typeof tc, string> = {
   appDemoGallery: 'Open interaction demos',
   appDataMode: 'Arrival data mode',
   appModeNotice: 'Live mode queries operators directly. Samples use 17 Sep 2026, 13:37 HKT and are not current arrivals.',
-  appClearPins: 'Clear pins for this session',
+  appClearPins: 'Clear pinned stops',
   appSearchStart: 'Enter a route code or stop name',
   appRouteMapDemo: 'View full route map demo',
   appRouteUnavailable: 'Stop sequences have not been imported for this route. Try 1A outbound, Citybus 1, or A11 inbound.',

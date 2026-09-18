@@ -9,6 +9,6 @@ export function SettingsScreen() {
     <AppCard><AppText size={22}>{t('demoTheme')}</AppText>{(['dark', 'light'] as const).map(mode => <AppButton key={mode} selected={state.mode === mode} onPress={() => state.setMode(mode)}><AppText>{t(mode === 'dark' ? 'demoDark' : 'demoLight')}</AppText></AppButton>)}</AppCard>
     <AppCard><AppText size={22}>{t('demoBig')}</AppText><AppButton selected={state.big} onPress={() => state.setBig(!state.big)}><AppText>{t(state.big ? 'demoOn' : 'demoOff')}</AppText></AppButton></AppCard>
     <AppCard><AppText size={22}>{t('appDataMode')}</AppText>{(['live', 'fixtures'] as const).map(mode => <AppButton key={mode} selected={state.transport === mode} onPress={() => state.setTransport(mode)}><AppText>{t(mode === 'live' ? 'appLive' : 'appSample')}</AppText></AppButton>)}<AppText size={13} muted>{t('appModeNotice')}</AppText></AppCard>
-    <AppText size={13} muted>{t('demoSession')}</AppText><AppButton onPress={state.clearPins}><AppText>{t('appClearPins')}</AppText></AppButton>
+    {state.pinStorageError && <AppText size={13} warn>{t('appPinSaveError')}</AppText>}<AppText size={13} muted>{t('appStorageNotice')}</AppText><AppButton disabled={!state.pinsReady} onPress={state.clearPins}><AppText>{t('appClearPins')}</AppText></AppButton>
   </AppPage>;
 }

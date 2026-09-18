@@ -1,4 +1,6 @@
 export const tc = {
+  appStorageNotice: '釘選會保留於重新開啟後；語言、外觀及資料模式暫時只保留今次使用。',
+  appPinSaveError: '釘選未能儲存，暫時只保留今次使用。',
   appLive: '營運商即時 API',
   appSample: '已擷取樣本 · 固定香港時間',
   appOfflineFirst: '暫無網絡 · 未有已儲存到站資料',
@@ -13,7 +15,7 @@ export const tc = {
   appDemoGallery: '開啟操作 demo',
   appDataMode: '到站資料模式',
   appModeNotice: '即時模式直接查詢營運商；樣本模式使用 2026-09-17 13:37 香港時間，並非目前到站資訊。',
-  appClearPins: '清除今次使用嘅釘選',
+  appClearPins: '清除釘選車站',
   appSearchStart: '輸入路線碼或車站名稱',
   appRouteMapDemo: '查看全線地圖 demo',
   appRouteUnavailable: '此路線嘅車站次序尚未匯入；請先試 1A 去程、城巴 1 號或 A11 回程。',

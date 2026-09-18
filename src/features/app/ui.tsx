@@ -11,9 +11,9 @@ export function AppText({ children, size = 17, muted = false, warn = false }: { 
   const fontSize = size * (lang === 'en' ? 1 : 0.94) * (big ? 1.35 : 1);
   return <Text style={{ color: warn ? p.warn : muted ? p.textSecondary : p.textPrimary, fontSize, lineHeight: fontSize * 1.4, flexShrink: 1, fontVariant: ['tabular-nums'] }}>{children}</Text>;
 }
-export function AppButton({ children, onPress, selected = false, label }: { children: ReactNode; onPress: () => void; selected?: boolean; label?: string }) {
+export function AppButton({ children, onPress, selected = false, disabled = false, label }: { children: ReactNode; onPress: () => void; selected?: boolean; disabled?: boolean; label?: string }) {
   const p = usePalette();
-  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected }} onPress={onPress} style={({ pressed }) => ({ minHeight: space.minTapTarget, padding: 12, justifyContent: 'center', borderRadius: 10, borderWidth: 1, borderColor: selected ? p.accent : p.border, backgroundColor: pressed ? p.surfaceRaised : p.surface })}>{children}</Pressable>;
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected, disabled }} disabled={disabled} onPress={onPress} style={({ pressed }) => ({ opacity: disabled ? 0.5 : 1, minHeight: space.minTapTarget, padding: 12, justifyContent: 'center', borderRadius: 10, borderWidth: 1, borderColor: selected ? p.accent : p.border, backgroundColor: pressed ? p.surfaceRaised : p.surface })}>{children}</Pressable>;
 }
 export function AppCard({ children }: { children: ReactNode }) { const p = usePalette(); return <View style={{ backgroundColor: p.surface, borderWidth: 1, borderColor: p.border, borderRadius: radius.card, padding: space.gutter, gap: space.cardGap }}>{children}</View>; }
 export function AppPage({ children, title, back = true }: { children: ReactNode; title: string; back?: boolean }) {

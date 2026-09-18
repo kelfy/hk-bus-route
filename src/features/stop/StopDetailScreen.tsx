@@ -23,7 +23,7 @@ export function StopDetailScreen({ id, routeId, sequence }: { id: string; routeI
   return <LoadedStop stop={stop} routeId={routeId} sequence={sequence} />;
 }
 function LoadedStop({ stop, routeId, sequence }: { stop: Stop; routeId?: string; sequence?: string }) {
-  const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport); const pins = useAppStore(state => state.pins); const togglePin = useAppStore(state => state.togglePin); const p = usePalette();
+  const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport); const pins = useAppStore(state => state.pins); const pinsReady = useAppStore(state => state.pinsReady); const togglePin = useAppStore(state => state.togglePin); const p = usePalette();
   const query = useEta(stop.operator, stop.id); const groups = groupEtas(query.data?.etas ?? [], query.now);
   const sequenceNumber = sequence === undefined ? undefined : Number(sequence);
   const chosen = routeId ? groups.find(group => group.routeId === routeId && (sequenceNumber === undefined || group.stopSequence === sequenceNumber)) : groups[0];
@@ -38,7 +38,7 @@ function LoadedStop({ stop, routeId, sequence }: { stop: Stop; routeId?: string;
         <AppText size={13} muted>{copy(lang, 'nextThree')}</AppText>{chosen!.arrivals.slice(1, 3).map(eta => <View key={eta.arrivalSequence}><AppText size={11} muted>{copy(lang, 'arrivalNumber', { number: eta.arrivalSequence })}</AppText><EtaRow eta={eta} now={query.now} /></View>)}<FreshnessLine ageSeconds={hero.dataTimestamp === null ? null : (query.now.getTime() - timestampMillis(hero.dataTimestamp)) / 1000} lang={lang} />
       </AppCard> : query.data && !query.isError ? <AppCard>{requestedRoute && <AppText>{`${requestedRoute.code} · ${requestedRoute.destination[lang]}`}</AppText>}<AppText muted>{copy(lang, 'demoNoService')}</AppText></AppCard> : null}
       {groups.filter(group => group !== chosen).map(group => <AppCard key={`${group.routeId}:${group.stopSequence}`}><AppText size={15}>{`${group.arrivals[0].routeCode} · ${group.arrivals[0].destination[lang]}`}</AppText>{group.arrivals.slice(0, 3).map(eta => <EtaRow key={eta.arrivalSequence} eta={eta} now={query.now} />)}</AppCard>)}
-      <AppButton selected={pins.includes(stop.id)} onPress={() => togglePin(stop.id)}><AppText>{copy(lang, pins.includes(stop.id) ? 'demoUnpin' : 'demoPin')}</AppText></AppButton><AppButton onPress={() => void query.refetch()}><AppText>{copy(lang, 'appRefresh')}</AppText></AppButton><AppText size={11} muted>{attribution}</AppText>
+      <AppButton disabled={!pinsReady} selected={pins.includes(stop.id)} onPress={() => togglePin(stop.id)}><AppText>{copy(lang, pins.includes(stop.id) ? 'demoUnpin' : 'demoPin')}</AppText></AppButton><AppButton onPress={() => void query.refetch()}><AppText>{copy(lang, 'appRefresh')}</AppText></AppButton><AppText size={11} muted>{attribution}</AppText>
     </ScrollView>
   </SafeAreaView>;
 }
