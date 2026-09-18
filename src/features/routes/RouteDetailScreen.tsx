@@ -30,9 +30,10 @@ function MappedRoute({ route }: { route: Route }) {
   const selected = stops.find(stop => stop.id === selectedId); const list = useRef<ScrollView>(null); const positions = useRef<Record<string, number>>({});
   const selectPin = (id: string) => { if (!stops.some(stop => stop.id === id)) return; setSelectedId(id); setExpandedId(id); list.current?.scrollTo({ y: positions.current[id] ?? 0, animated: false }); };
   const selectRow = (stop: RouteMapStop) => { setSelectedId(stop.id); setExpandedId(current => current === stop.id ? undefined : stop.id); setTarget(current => ({ longitude: stop.longitude, latitude: stop.latitude, zoom: 16, revision: (current?.revision ?? 0) + 1 })); };
-  const alternate = catalogue.routes.find(item => item.operator === route.operator && item.code === route.code && item.serviceType === route.serviceType && item.direction !== route.direction && catalogue.routeStops.some(join => join.routeId === item.id));
+  const alternate = catalogue.routes.find(item => item.operator === route.operator && item.code === route.code && item.serviceType === route.serviceType && (route.operator !== 'MTRBUS' || item.referenceId === route.referenceId) && item.direction !== route.direction && catalogue.routeStops.some(join => join.routeId === item.id));
   return <AppPage title={`${route.code} · ${route.destination[lang]}`}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><OperatorChip operator={route.operator} />{route.serviceType !== undefined && route.serviceType !== 1 && <AppText size={13} muted>{copy(lang, 'appSpecialService', { number: route.serviceType })}</AppText>}<View style={{ flex: 1 }} /><AppButton onPress={() => { setTarget(undefined); setReset(value => value + 1); }}><AppText size={13}>{copy(lang, 'routeFit')}</AppText></AppButton></View>
+    {route.serviceName && <AppText size={13} muted>{route.serviceName[lang]}</AppText>}
     {alternate && <AppButton onPress={() => router.replace({ pathname: '/route/[id]', params: { id: alternate.id } })}><AppText size={13}>{`${copy(lang, 'appSwitchDirection')} ${alternate.destination[lang]}`}</AppText></AppButton>}
     <AppText size={13} muted>{copy(lang, 'routeHint')}</AppText>
     <View style={{ height: 320, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>

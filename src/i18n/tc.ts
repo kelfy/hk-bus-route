@@ -1,4 +1,9 @@
 export const tc = {
+  appMtrBusCatalogueDate: '港鐵巴士目錄日期：',
+  appCatalogueDate: '目錄資料日期：',
+  appCatalogueRouteProgress: '路線及方向：{completed} / {total}',
+  appCatalogueStopProgress: '站頭位置：{completed} / {total}',
+  appCatalogueSaving: '正在儲存已驗證目錄…',
   appPreferenceSaveError: '設定未能儲存，暫時只保留今次使用。',
   licenseScope: '主要開源套件及其隨附授權聲明。',
   licenseSource: '套件原始碼',

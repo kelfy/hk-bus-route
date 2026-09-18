@@ -1,10 +1,12 @@
 import type { StaticSnapshot } from '../../data/cache/staticSnapshot';
+import type { ImportProgress } from '../../data/repositories/staticImporter';
 import { create } from 'zustand';
 import type { Lang } from '../../domain/models';
 import type { TransportMode } from '../../data/repositories/etaRepository';
 import type { ThemeMode } from '../../ui/theme';
 interface AppState {
   preferencesReady: boolean; preferencesError: boolean;
+  catalogueProgress?: ImportProgress;
   lang: Lang; mode: ThemeMode; big: boolean; transport: TransportMode; pins: string[]; pinsReady: boolean; pinStorageError: boolean; etaCacheReady: boolean; etaCacheError: boolean; catalogue?: StaticSnapshot; catalogueReady: boolean; catalogueError: boolean; widgetError: boolean; catalogueUpdating: boolean; catalogueRetry: number; retryCatalogue: () => void;
   setLang: (lang: Lang) => void; setMode: (mode: ThemeMode) => void; setBig: (big: boolean) => void;
   setTransport: (transport: TransportMode) => void; togglePin: (id: string) => void; clearPins: () => void;

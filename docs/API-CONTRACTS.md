@@ -203,7 +203,7 @@ before implementing.
 
 ```ts
 type Lang = 'tc' | 'sc' | 'en';
-type Operator = 'KMB' | 'LWB' | 'CTB' | 'MTR' | 'LRT' | 'GMB';
+type Operator = 'KMB' | 'LWB' | 'CTB' | 'MTRBUS' | 'MTR' | 'LRT' | 'GMB';
 
 interface LocalisedText { tc: string; sc: string; en: string }
 
@@ -251,3 +251,16 @@ Persist raw arrival/observation data, never a display countdown. Inject `now` at
 
 Primary references: [GMB official specification](https://data.etagmb.gov.hk/static/GMB_ETA_API_Specification.pdf)
 and the URLs recorded in the fixture manifest. Unknown status codes are errors, not empty service.
+
+## MTR bus / feeder bus — independent `MTRBUS` source (added at owner request)
+
+Official ETA dataset: https://data.gov.hk/tc-data/dataset/mtr-mtr_bus-mtr-bus-eta-data
+Dictionary v1.19 / specification v1.13 (2026-03-01) are linked there. These are separate from heavy rail `MTR` and light rail `LRT`.
+
+ETA: POST `https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule`, JSON body `{ "language": "zh", "routeName": "K12" }`. No API key. Decode with `mtrBusEtaSchema`; captured full responses for all 26 CSV route codes are in fixtures with exact request bodies and capture provenance. The provider's ten-second dataset publication frequency is distinct from our visible-screen thirty-second polling.
+
+Static routes/stations: official `https://opendata.mtr.com.hk/data/mtr_bus_routes.csv` and `https://opendata.mtr.com.hk/data/mtr_bus_stops.csv`, linked from the MTR routes/fares dataset. CSV BOM/quoting/CRLF are decoded before Zod validation. Join via `REFERENCE_ID` + `DIRECTION`; retain `LINE_UP`/`LINE_DOWN` as the exact per-direction ETA `lineRef`. Route identity is `mtrbus:{REFERENCE_ID}:{O|I}`, stop identity `mtrbus:{STATION_ID}`. Special variants share the public code, retain distinct reference IDs/line references, and never borrow another variant's estimates. No special timetable is promised when its API has no service.
+
+Captured differences from examples: `routeStatusTime` uses `yyyy/MM/dd HH:mm` (also accept documented hyphen dates); offsets are explicitly HKT, never device timezone. `footerRemarks` can be null. Departure seconds can be negative (already departed); unknown/negative/explicitly departed observations render —; a combined arriving/departed label with non-negative seconds is a valid due estimate. An empty arrival label can indicate departure-only data with `108000` seconds; use the departure field only when a departure label exists, mark it as departure time, and never show the placeholder as a thirty-hour arrival. Anchor relative seconds at response receipt; preserve the original minute-precision server timestamp for freshness, so revalidation cannot make an old source fresh. Captured test parsing uses an explicit clock.
+
+`status:"0"` is an error/alert flag: captured responses can still contain valid predictions and a system-testing disclaimer. Preserve this warning; do not claim those are verified bus GPS observations. Preserve `isScheduled` and suspended/empty states. Valid captured routes can return an empty station array or omit inactive variant stations: an indexed station then has no supplied predictions, not a fabricated ETA or an HTTP failure. Official station CSV K73 inbound skips sequence 6; canonical UI positions follow the fifteen sorted real records, without inventing a missing station. Repeated station IDs with the same coordinates may have optional interchange suffixes; retain the first official label. Conflicting coordinates, missing reference joins or duplicated positions fail validation.

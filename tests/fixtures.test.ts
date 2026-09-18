@@ -1,3 +1,5 @@
+import { csvRecords } from '../src/data/adapters/csv';
+import { mtrBusEtaSchema } from '../src/data/adapters/mtrBus.schema';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -56,7 +58,9 @@ describe('captured static/ETA joins', () => {
       expect(record.url.startsWith('https://')).toBe(true);
       expect(Number.isFinite(Date.parse(record.capturedAt))).toBe(true);
       expect(record.trimmed).toBe(false);
-      expect(read(record.file)).toHaveProperty('data');
+      if (record.file.endsWith('.csv')) expect(csvRecords(readFileSync(join(directory, record.file), 'utf8')).length).toBeGreaterThan(0);
+      else if (record.file.startsWith('mtr_bus')) expect(mtrBusEtaSchema.safeParse(read(record.file)).success).toBe(true);
+      else expect(read(record.file)).toHaveProperty('data');
     }
     for (const name of readdirSync(directory).filter((n) => /^(ctb_stop_|gmb_route_\d|gmb_stop_routes_|ctb_route_stop_1_I)/.test(n))) {
       expect(records.map((r) => r.file)).toContain(name);

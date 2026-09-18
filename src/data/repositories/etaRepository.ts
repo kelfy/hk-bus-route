@@ -3,6 +3,7 @@ import { AdapterError, missingJoin } from '../adapters/parseContext';
 import * as kmb from '../adapters/kmb';
 import * as ctb from '../adapters/ctb';
 import * as mtr from '../adapters/mtr';
+import * as mtrBus from '../adapters/mtrBus';
 import * as lrt from '../adapters/lrt';
 import * as gmb from '../adapters/gmb';
 import type { HttpOptions } from '../http';
@@ -47,6 +48,23 @@ export function createEtaRepository(config: RepositoryOptions = {}) {
         const context = { stopId, routes: config.routes, occurrences: config.gmbOccurrences };
         const parsed = mode === 'fixtures' ? gmb.parseResponse(await fixture(operator, stopId), context) : await gmb.fetchEtaForStop(context, options);
         result.etas = parsed.etas; result.services = parsed.services; break;
+      }
+      case 'MTRBUS': {
+        if (!config.routes || !config.routeStops) return missingJoin('MTR bus route/stop index not configured');
+        const occurrences = config.routeStops.filter(item => item.stopId === namespacedId || item.stopId === `mtrbus:${stopId}`);
+        const routes = config.routes.filter(route => route.operator === 'MTRBUS' && occurrences.some(item => item.routeId === route.id));
+        if (!routes.length) return missingJoin('MTR bus station not indexed');
+        for (const routeCode of [...new Set(routes.map(route => route.code))]) {
+          const context = { stopId, routeCode, routes, routeStops: occurrences };
+          try {
+            const parsed = mode === 'fixtures' ? mtrBus.parseResponse(await fixture(operator, stopId, routeCode), context) : await mtrBus.fetchEtaForStop(context, options);
+            result.etas.push(...parsed.etas); result.services.push(...parsed.services);
+          } catch (error) {
+            if (!(error instanceof Error)) throw error;
+            result.failures.push(...occurrences.filter(item => routes.some(route => route.id === item.routeId && route.code === routeCode)).map(item => ({ routeId: item.routeId, stopSequence: item.sequence, error })));
+          }
+        }
+        break;
       }
       case 'CTB': {
         if (!config.routeStops || !config.routes) return missingJoin('Citybus stop→route index not configured');

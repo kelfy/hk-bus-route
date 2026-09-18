@@ -72,11 +72,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let alive = true; let dispose: (() => void) | undefined;
     getStaticStorage('live').then(storage => {
       if (!alive) return;
-      const refresh = catalogueRefresh({ source: liveStaticSource, journal: storage.journal, target: storage.snapshots, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), onSuccess: catalogue => useAppStore.setState({ catalogue, catalogueError: false }), onError: () => useAppStore.setState({ catalogueError: true }), onBusy: catalogueUpdating => useAppStore.setState({ catalogueUpdating }) });
+      const refresh = catalogueRefresh({ source: liveStaticSource, journal: storage.journal, target: storage.snapshots, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), onSuccess: catalogue => useAppStore.setState({ catalogue, catalogueError: false }), onError: () => useAppStore.setState({ catalogueError: true }), onProgress: catalogueProgress => useAppStore.setState({ catalogueProgress }), onBusy: catalogueUpdating => useAppStore.setState({ catalogueUpdating, catalogueProgress: undefined }) });
       const focus = focusManager.subscribe(() => { void refresh.check(); }); const connection = onlineManager.subscribe(() => { void refresh.check(); });
       dispose = () => { refresh.dispose(); focus(); connection(); }; void refresh.check(retry > 0);
     }).catch(() => { if (alive) useAppStore.setState({ catalogueError: true }); });
-    return () => { alive = false; dispose?.(); useAppStore.setState({ catalogueUpdating: false }); };
+    return () => { alive = false; dispose?.(); useAppStore.setState({ catalogueUpdating: false, catalogueProgress: undefined }); };
   }, [catalogueReady, productionReady, transport, retry]);
   useEffect(() => {
     if (!widgetSupported() || !preferencesReady || !catalogueReady || !etaCacheReady || !pinsReady) return;

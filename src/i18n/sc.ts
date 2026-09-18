@@ -1,5 +1,10 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  appMtrBusCatalogueDate: '港铁巴士目录日期：',
+  appCatalogueDate: '目录数据日期：',
+  appCatalogueRouteProgress: '路线及方向：{completed} / {total}',
+  appCatalogueStopProgress: '站点位置：{completed} / {total}',
+  appCatalogueSaving: '正在保存已验证目录…',
   appPreferenceSaveError: '设置未能保存，暂时只保留本次使用。',
   licenseScope: '主要开源软件包及其随附授权声明。',
   licenseSource: '软件包源代码',

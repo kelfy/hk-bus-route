@@ -178,3 +178,6 @@ but account/signing credentials and actual builds remain separately verified.
 Final independent app name/bundle IDs, source-specific licence review, Cloudflare account when
 backend starts, monetisation (no payment implementation in MVP), Android widget scope.
 Temporary development name is HK Transit ETA; no commercial/trademark clearance implied.
+
+## Owner-requested addition: MTR bus and feeder bus
+MTRBUS is an independent bus provider included in the current bus UI scope at the owner's explicit request. Use the official route/station CSVs and MTR bus POST ETA endpoint, with separate identity from MTR rail. Preserve service variants, direction/line references, real coordinates, scheduled/departure labels, suspension and source alerts. Include it in static catalogue migration/daily promotion, search, route maps, stop details, pins and original-observation cache. Existing networking, freshness, attribution and native acceptance requirements still apply.

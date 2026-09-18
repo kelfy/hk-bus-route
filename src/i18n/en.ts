@@ -1,5 +1,10 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  appMtrBusCatalogueDate: 'MTR Bus catalogue captured:',
+  appCatalogueDate: 'Catalogue captured:',
+  appCatalogueRouteProgress: 'Routes and directions: {completed} / {total}',
+  appCatalogueStopProgress: 'Station locations: {completed} / {total}',
+  appCatalogueSaving: 'Saving validated catalogue…',
   appPreferenceSaveError: 'Preferences could not be saved; changes apply to this session.',
   licenseScope: 'Primary open-source packages and their included licence notices.',
   licenseSource: 'Package source code',

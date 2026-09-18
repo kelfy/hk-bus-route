@@ -1,5 +1,5 @@
 import { z } from 'zod';
-const pinId = z.string().regex(/^(kmb|ctb|mtr|lrt|gmb):[^:]+$/);
+const pinId = z.string().regex(/^(kmb|ctb|mtrbus|mtr|lrt|gmb):[^:]+$/);
 export const pinListSchema = z.array(pinId).refine(pins => new Set(pins).size === pins.length, 'Duplicate pins');
 export interface PinStorage { load(): Promise<string[] | null>; save(pins: readonly string[]): Promise<void> }
 export interface SqlConnection {

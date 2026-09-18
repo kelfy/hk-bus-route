@@ -4,8 +4,8 @@ import type { EtaRepositoryResult } from '../repositories/etaRepository';
 import type { SqlConnection } from './pinRepository';
 const timestamp = z.string().refine(value => { try { timestampMillis(value); return true; } catch { return false; } }, 'Invalid timestamp');
 const text = z.object({ tc: z.string(), sc: z.string(), en: z.string() });
-const operator = z.enum(['KMB', 'LWB', 'CTB', 'MTR', 'LRT', 'GMB']);
-const qualifiedId = z.string().regex(/^(kmb|ctb|mtr|lrt|gmb):[^:]+$/);
+const operator = z.enum(['KMB', 'LWB', 'CTB', 'MTRBUS', 'MTR', 'LRT', 'GMB']);
+const qualifiedId = z.string().regex(/^(kmb|ctb|mtrbus|mtr|lrt|gmb):[^:]+$/);
 const eta = z.object({
   operator, routeCode: z.string().min(1), destination: text, stopId: qualifiedId, routeId: z.string().min(1),
   serviceType: z.number().int().nonnegative().optional(), region: z.enum(['HKI', 'KLN', 'NT']).optional(), providerRouteId: z.number().int().optional(), routeSequence: z.number().int().optional(),
@@ -17,7 +17,7 @@ const result = z.object({
   services: z.array(z.object({ stopId: qualifiedId, routeId: z.string(), stopSequence: z.number().int().positive(), name: text, state: z.enum(['available', 'empty', 'disabled']), description: text.nullable() })),
   failures: z.array(z.object({ routeId: z.string(), stopSequence: z.number().int().positive(), message: z.string() })),
 });
-export const etaCacheKeySchema = z.tuple([z.literal('eta'), z.enum(['live', 'fixtures']), z.enum(['KMB', 'CTB', 'MTR', 'LRT', 'GMB']), z.string().min(1).refine(value => !value.includes(':'))]);
+export const etaCacheKeySchema = z.tuple([z.literal('eta'), z.enum(['live', 'fixtures']), z.enum(['KMB', 'CTB', 'MTRBUS', 'MTR', 'LRT', 'GMB']), z.string().min(1).refine(value => !value.includes(':'))]);
 export type EtaCacheKey = z.infer<typeof etaCacheKeySchema>;
 export const etaCacheRecordSchema = z.object({ version: z.literal(1), key: etaCacheKeySchema, updatedAt: z.number().int().nonnegative(), result }).superRefine((record, context) => {
   const [, mode, source, rawStop] = record.key; const stop = `${source.toLowerCase()}:${rawStop}`;

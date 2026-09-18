@@ -5,6 +5,7 @@ export class HttpError extends Error {
 }
 export interface HttpOptions {
   signal?: AbortSignal; fetcher?: typeof fetch; timeoutMs?: number;
+  method?: 'GET' | 'POST'; body?: string;
   random?: () => number; now?: () => number;
 }
 function cancelled(attempts: number) { return new HttpError('ABORTED', 'Request cancelled', attempts); }
@@ -17,7 +18,7 @@ async function pause(milliseconds: number, signal: AbortSignal | undefined, atte
   });
 }
 interface AttemptResult { response: Response; raw: unknown }
-async function attempt(url: string, options: HttpOptions, number: number): Promise<AttemptResult> {
+async function attempt(url: string, options: HttpOptions, number: number, format: 'json' | 'text'): Promise<AttemptResult> {
   if (options.signal?.aborted) throw cancelled(number - 1);
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -30,10 +31,10 @@ async function attempt(url: string, options: HttpOptions, number: number): Promi
   try {
     return await Promise.race([stopped, (async () => {
       let response: Response;
-      try { response = await (options.fetcher ?? fetch)(url, { signal: controller.signal, headers: { Accept: 'application/json', ...(typeof window === 'undefined' ? { 'User-Agent': 'hkbus-eta/0.1.0' } : {}) } }); }
+      try { response = await (options.fetcher ?? fetch)(url, { signal: controller.signal, method: options.method, body: options.body, headers: { Accept: format === 'json' ? 'application/json' : 'text/csv', ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(typeof window === 'undefined' ? { 'User-Agent': 'hkbus-eta/0.1.0' } : {}) } }); }
       catch (error) { throw new HttpError('NETWORK', 'Provider request failed', number, undefined, { cause: error }); }
       if (!response.ok) return { response, raw: undefined };
-      try { const raw: unknown = await response.json(); return { response, raw }; }
+      try { const raw: unknown = format === 'json' ? await response.json() : await response.text(); return { response, raw }; }
       catch (error) { throw new HttpError('INVALID_PAYLOAD', 'Provider response is not JSON', number, response.status, { cause: error }); }
     })()]);
   } finally { clearTimeout(timer); if (abortHandler) options.signal?.removeEventListener('abort', abortHandler); }
@@ -47,11 +48,11 @@ function retryDelay(response: Response | undefined, attemptNumber: number, optio
   return Math.min(60_000, 500 * 2 ** (attemptNumber - 1) + Math.max(0, Math.min(1, (options.random ?? Math.random)())) * 250);
 }
 /** Eight seconds per attempt, at most two retries; schema/ordinary 4xx errors never retry. */
-export async function requestJson<T>(url: string, schema: z.ZodType<T>, options: HttpOptions = {}): Promise<T> {
+async function request<T>(url: string, schema: z.ZodType<T>, options: HttpOptions, format: 'json' | 'text'): Promise<T> {
   for (let number = 1; number <= 3; number++) {
     let response: Response | undefined;
     try {
-      const result = await attempt(url, options, number); response = result.response;
+      const result = await attempt(url, options, number, format); response = result.response;
       if (!response.ok) throw new HttpError('HTTP', 'Provider returned an HTTP error', number, response.status);
       const parsed = schema.safeParse(result.raw);
       if (!parsed.success) throw new HttpError('INVALID_PAYLOAD', 'Provider response failed validation', number, response.status, { cause: parsed.error });
@@ -66,3 +67,6 @@ export async function requestJson<T>(url: string, schema: z.ZodType<T>, options:
   }
   throw new HttpError('NETWORK', 'Provider request failed', 3);
 }
+
+export function requestJson<T>(url: string, schema: z.ZodType<T>, options: HttpOptions = {}): Promise<T> { return request(url, schema, options, 'json'); }
+export function requestText(url: string, options: HttpOptions = {}): Promise<string> { return request(url, z.string(), options, 'text'); }

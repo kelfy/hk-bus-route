@@ -94,3 +94,6 @@ Route `app/stop/[id].tsx`: hero countdown, next-3 rows, pin action, attribution 
 ## Not in Phase 1 (do not start)
 Live Activity, watchOS, geofence alerts, MTR/LRT/GMB adapters in the UI, map, journey planner,
 Android widget, payments, the Cloudflare Worker. Each has its own task file later.
+
+## Owner-authorised scope addition — MTR bus / feeder bus
+Implementation connects the independent MTRBUS provider to formal Search, route directions/variants, draggable/zoomable route maps, numbered station timeline, next-three expansions, Stop Detail, ordered pins, original-observation ETA cache and the shared widget timeline input. Uses official captured CSV coordinates and a route POST API; no heavy-rail endpoint is reused. All 26 CSV codes/57 variants are catalogued; operating availability depends on the provider, not catalogue presence. Native acceptance and full next-day live import remain unverified. See API-CONTRACTS and STATIC-IMPORT for observed provider alerts/departure handling and atomic migration.

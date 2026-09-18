@@ -11,7 +11,7 @@ shipping on **iOS + Android from one TypeScript codebase**.
 It is **NOT** a clone of the KMB "App 1933". It is an independent app built on public open data.
 See §6 Legal guardrails — these are hard requirements, not suggestions.
 
-Supported operators: KMB, LWB, Citybus (CTB), MTR heavy rail, MTR Light Rail, Green Minibus (GMB).
+Supported operators: KMB, LWB, Citybus (CTB), MTR bus / feeder bus (MTRBUS), MTR heavy rail, MTR Light Rail, Green Minibus (GMB).
 
 ## 2. Stack (do not change without asking)
 

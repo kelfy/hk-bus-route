@@ -298,5 +298,355 @@
     "url": "https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/001027/111",
     "capturedAt": "2026-09-18T21:49:19.278083+00:00",
     "trimmed": false
+  },
+  {
+    "file": "mtr_bus_routes.csv",
+    "url": "https://opendata.mtr.com.hk/data/mtr_bus_routes.csv",
+    "capturedAt": "2026-09-18T22:20:00.785008+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "mtr_bus_stops.csv",
+    "url": "https://opendata.mtr.com.hk/data/mtr_bus_stops.csv",
+    "capturedAt": "2026-09-18T22:20:02.116585+00:00",
+    "trimmed": false
+  },
+  {
+    "file": "mtr_bus_eta_K12.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:20:03.482227+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K12"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/506.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.364103+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "506"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K14.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.045915+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K14"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K17.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.058095+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K17"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K18.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.661065+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K18"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K51.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.879676+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K51"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K51A.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:41.949618+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K51A"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K52.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:42.459455+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K52"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K52A.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:42.473786+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K52A"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K52P.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:42.544962+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K52P"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K53.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:43.282237+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K53"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K53S.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:43.057074+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K53S"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K54.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:43.195332+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K54"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K54A.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:43.663140+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K54A"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K58.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:43.801661+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K58"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K65.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:44.076601+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K65"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K65A.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:44.262663+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K65A"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K66.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:44.569008+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K66"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K68.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:44.860007+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K68"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K73.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:45.015325+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K73"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K74.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:45.192598+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K74"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K75A.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:45.468229+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K75A"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K75P.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:45.618928+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K75P"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K75S.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:45.773222+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K75S"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K76.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:46.096265+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K76"
+      }
+    }
+  },
+  {
+    "file": "mtr_bus/K76S.json",
+    "url": "https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule",
+    "capturedAt": "2026-09-18T22:23:46.217859+00:00",
+    "trimmed": false,
+    "request": {
+      "method": "POST",
+      "body": {
+        "language": "zh",
+        "routeName": "K76S"
+      }
+    }
   }
 ]

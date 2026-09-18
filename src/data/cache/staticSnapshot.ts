@@ -2,13 +2,13 @@ import { z } from 'zod';
 import { timestampMillis } from '../../domain/etaTime';
 import type { SqlConnection } from './pinRepository';
 const localised = z.object({ tc: z.string(), sc: z.string(), en: z.string() });
-const bus = z.enum(['KMB', 'CTB']);
-const stop = z.object({ id: z.string().regex(/^(kmb|ctb):[^:]+$/), operator: bus, name: localised, lat: z.number().min(-90).max(90), long: z.number().min(-180).max(180) }).refine(item => item.id.startsWith(`${item.operator.toLowerCase()}:`), 'Stop source mismatch');
-const route = z.object({ id: z.string().min(1), operator: bus, code: z.string().min(1), direction: z.enum(['O', 'I']), origin: localised, destination: localised, serviceType: z.number().int().positive().optional() }).refine(item => item.id === (item.operator === 'KMB' ? `kmb:${item.code}:${item.direction}:${item.serviceType}` : `ctb:${item.code}:${item.direction}`), 'Route source identity mismatch');
+const bus = z.enum(['KMB', 'CTB', 'MTRBUS']);
+const stop = z.object({ id: z.string().regex(/^(kmb|ctb|mtrbus):[^:]+$/), operator: bus, name: localised, lat: z.number().min(-90).max(90), long: z.number().min(-180).max(180) }).refine(item => item.id.startsWith(`${item.operator.toLowerCase()}:`), 'Stop source mismatch');
+const route = z.object({ id: z.string().min(1), operator: bus, code: z.string().min(1), direction: z.enum(['O', 'I']), origin: localised, destination: localised, serviceType: z.number().int().positive().optional(), providerLineRef: z.string().min(1).optional(), referenceId: z.string().min(1).optional(), serviceName: localised.optional() }).refine(item => item.operator !== 'MTRBUS' || !!item.referenceId && !!item.providerLineRef, 'Missing MTR bus line identity').refine(item => item.id === (item.operator === 'KMB' ? `kmb:${item.code}:${item.direction}:${item.serviceType}` : item.operator === 'CTB' ? `ctb:${item.code}:${item.direction}` : `mtrbus:${item.referenceId}:${item.direction}`), 'Route source identity mismatch');
 export const staticStopsSchema = z.array(stop);
 export const staticRoutesSchema = z.array(route);
 export const staticRouteStopsSchema = z.array(z.object({ routeId: z.string(), stopId: z.string(), sequence: z.number().int().positive() }));
-export const snapshotMetadataSchema = z.object({ version: z.string().min(1), schemaVersion: z.literal(1), coverage: z.enum(['development', 'production']), capturedAt: z.string().refine(value => { try { timestampMillis(value); return true; } catch { return false; } }), emptyRouteIds: z.array(z.string()) });
+export const snapshotMetadataSchema = z.object({ version: z.string().min(1), schemaVersion: z.literal(1), coverage: z.enum(['development', 'production']), capturedAt: z.string().refine(value => { try { timestampMillis(value); return true; } catch { return false; } }), mtrBusCapturedAt: z.string().datetime({ offset: true }).optional(), emptyRouteIds: z.array(z.string()) });
 export const staticSnapshotSchema = z.object({ metadata: snapshotMetadataSchema, routes: staticRoutesSchema, stops: staticStopsSchema, routeStops: staticRouteStopsSchema }).superRefine((snapshot, context) => {
   const invalid = (message: string) => context.addIssue({ code: 'custom', message });
   const routes = new Map(snapshot.routes.map(item => [item.id, item])); const stops = new Map(snapshot.stops.map(item => [item.id, item])); const empty = new Set(snapshot.metadata.emptyRouteIds);
@@ -23,6 +23,7 @@ export const staticSnapshotSchema = z.object({ metadata: snapshotMetadataSchema,
     if (empty.has(id)) invalid('Empty route also contains stops');
     if (positions.sort((a, b) => a - b).some((position, index) => position !== index + 1)) invalid('Route sequence must be contiguous and unique');
   }
+  if (snapshot.metadata.mtrBusCapturedAt && !snapshot.routes.some(route => route.operator === 'MTRBUS')) invalid('Missing captured MTR bus coverage');
   if (snapshot.metadata.coverage === 'production') {
     if (!snapshot.routes.some(item => item.operator === 'KMB') || !snapshot.routes.some(item => item.operator === 'CTB')) invalid('Production snapshot must cover both bus sources');
     if ([...routes.keys()].some(id => !sequences.has(id) && !empty.has(id))) invalid('Incomplete production route coverage');

@@ -45,3 +45,6 @@ are explicitly derived, not live captures.
 ## Joint-service ETA capture
 
 `ctb_eta_111_joint.json`: untrimmed Citybus route 111 response at stop 001027; exact capture provenance in `capture-index.json`. Empty-string estimates preserve `九巴時段` / `KMB Cycle` remarks and render unknown arrivals.
+
+### MTR bus captures (2026-09-19 HKT)
+`mtr_bus_routes.csv` and `mtr_bus_stops.csv` are complete, unmodified official CSV responses. `mtr_bus_eta_K12.json` plus `mtr_bus/{route-code}.json` cover all 26 published route codes, each an untrimmed POST response. Exact URL/body/capture times are in `capture-index.json`. These are offline test/development captures, never fallback responses for a live request. The separate production raw-CSV asset is validated at load time and compared to the originals offline. K12 fixture ETA uses its own captured server clock; other displayed operator fixtures keep their original clocks. Empty/suspended/alert cases are real observations; derived corrupt cases remain in tests only.
