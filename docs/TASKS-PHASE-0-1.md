@@ -30,6 +30,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 **Acceptance:** `npm test` green with ≥ 10 assertions; **no network calls anywhere in this task**.
 
 ### T0.4 — Domain logic + tests
+**Completed 2026-09-19:** pure TypeScript ETA countdown, freshness/expiry, HKT timestamp validation, three-language formatting and stable grouping/sorting. Fixture-clock and derived boundary tests pass in host, UTC and Pacific/Honolulu timezones. Full suite: 127 tests; typecheck/lint green. UI wiring remains a later task.
 **Objective:** implement `minutesUntil`, `sortEtas`, `formatCountdown`, `isStale` and the T0.4 clock/expiry/grouping tests in `docs/SPEC.md` §4.
 **Acceptance:** all specified T0.4 tests pass; `src/domain` imports nothing from `react`/`react-native` (verify with a grep in the report).
 
