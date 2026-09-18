@@ -5,7 +5,7 @@ export interface PinStorage { load(): Promise<string[] | null>; save(pins: reado
 export interface SqlConnection {
   execAsync(sql: string): Promise<void>;
   runAsync(sql: string, ...params: (string | number | null)[]): Promise<unknown>;
-  getAllAsync(sql: string): Promise<unknown[]>;
+  getAllAsync(sql: string, ...params: (string | number | null)[]): Promise<unknown[]>;
   withTransactionAsync(task: () => Promise<void>): Promise<void>;
 }
 const metadata = z.array(z.object({ schema_version: z.literal(1) })).max(1);

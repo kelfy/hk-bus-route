@@ -24,3 +24,14 @@ export async function fetchEtaForStop(context: ParseContext & { routeCode: strin
   const { requestJson } = await import('../http');
   return parse(await requestJson(`https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/${encodeURIComponent(context.stopId)}/${encodeURIComponent(context.routeCode)}`, ctbEtaSchema, options), context);
 }
+export async function fetchRoutes(options?: import('../http').HttpOptions): Promise<Route[]> {
+  const { requestJson } = await import('../http'); return parseRoutes(await requestJson('https://rt.data.gov.hk/v2/transport/citybus/route/CTB', ctbRouteListSchema, options));
+}
+export async function fetchStop(id: string, options?: import('../http').HttpOptions): Promise<Stop> {
+  const { requestJson } = await import('../http'); const stop = parseStop(await requestJson(`https://rt.data.gov.hk/v2/transport/citybus/stop/${encodeURIComponent(id)}`, ctbStopSchema, options));
+  if (stop.id !== `ctb:${id}`) throw new AdapterError('REQUEST_MISMATCH', 'Citybus stop response identity mismatch'); return stop;
+}
+export async function fetchRouteStops(route: Route, options?: import('../http').HttpOptions): Promise<RouteStop[]> {
+  if (route.operator !== 'CTB' || (route.direction !== 'O' && route.direction !== 'I')) throw new AdapterError('REQUEST_MISMATCH', 'Invalid Citybus route context');
+  const { requestJson } = await import('../http'); return parseRouteStops(await requestJson(`https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/${encodeURIComponent(route.code)}/${route.direction === 'O' ? 'outbound' : 'inbound'}`, ctbRouteStopSchema, options));
+}
