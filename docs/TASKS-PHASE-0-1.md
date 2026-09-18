@@ -23,6 +23,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 **Verification for the human:** screenshot of the kitchen-sink route; browser preview does not prove native font/Dynamic Type behaviour.
 
 ### T0.3 — Domain model + Zod schemas *(pure TS, offline)*
+**Completed 2026-09-19:** canonical Route/Stop/Eta models and five provider schemas; 82 captured payloads validate offline, derived corrupt/empty/disabled cases covered. Typecheck/lint green; full suite 118 tests. Parsing/normalisation and live transport remain T0.5/T0.6.
 **Objective:** `src/domain/models.ts` + one Zod schema per operator under `src/data/adapters/`, matching `docs/API-CONTRACTS.md` field-for-field.
 **Files:** `src/data/adapters/{kmb,ctb,mtr,lrt,gmb}.schema.ts`, `src/domain/models.ts`.
 **Tests:** each schema `.parse()`s its fixture successfully, and rejects a deliberately corrupted copy (e.g. `lat: {}`).
