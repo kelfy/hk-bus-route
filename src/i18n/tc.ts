@@ -1,4 +1,7 @@
 export const tc = {
+  licenseScope: '主要開源套件及其隨附授權聲明。',
+  licenseSource: '套件原始碼',
+  licenseUnavailable: '找不到此授權記錄。',
   appSpecialService: '特別服務 {number}',
   appRouteEmpty: '資料來源目前未提供此方向的停站次序；請試另一方向或稍後更新。',
   widgetUpdateError: 'Widget 暫時未能更新，下次開啟會重試。',

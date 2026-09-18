@@ -1,5 +1,8 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  licenseScope: '主要开源软件包及其随附授权声明。',
+  licenseSource: '软件包源代码',
+  licenseUnavailable: '找不到此授权记录。',
   appSpecialService: '特别服务 {number}',
   appRouteEmpty: '数据来源目前未提供此方向的停站次序；请试另一方向或稍后更新。',
   widgetUpdateError: 'Widget 暂时未能更新，下次开启会重试。',

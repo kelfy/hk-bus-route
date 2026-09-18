@@ -1,5 +1,8 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  licenseScope: 'Primary open-source packages and their included licence notices.',
+  licenseSource: 'Package source code',
+  licenseUnavailable: 'This licence entry was not found.',
   appSpecialService: 'Special service {number}',
   appRouteEmpty: 'The source currently lists no stops for this direction. Try another direction or check again later.',
   widgetUpdateError: 'The widget could not update; reopening the app will retry.',
