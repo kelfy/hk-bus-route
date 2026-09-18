@@ -57,6 +57,7 @@ Route `app/(tabs)/index.tsx`: search field (non-functional yet), empty pinned st
 **Acceptance:** shows 1A/中秀茂坪 with 3 countdowns; `eta: null` row renders `—`; `原定班次` shows the remark chip.
 
 ### T1.3 — Search over static data
+**Domain/index completed 2026-09-19:** validated KMB catalogue plus captured CTB/A11 stops, case-insensitive multilingual/full-width query matching, bounded results and stable route variant identities. Typecheck/lint pass; 159 tests. Formal search-screen wiring follows Home shell work.
 `src/domain/search.ts`: match by route code (`1A`), stop name (tc/sc/en substring), operator-agnostic. Data loaded from `fixtures/` first, SQLite later.
 **Acceptance:** unit tests: `"1a"` → route 1A; `"中秀"` → 中秀茂坪; `"sau mau"` → same stop; empty query → recent/none, never a crash.
 
