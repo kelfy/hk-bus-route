@@ -35,3 +35,9 @@ examples only. A full-network production bootstrap/import remains T1.5 work.
 No ETA for mockup-only 11C/11K or second pinned stop is claimed. Phase 1 demo uses the captured
 1A stop and CTB 1 stop 001027. Synthetic null/empty/disabled/error fixtures live in test code and
 are explicitly derived, not live captures.
+
+## A11 route-map captures
+
+- `ctb_a11/route_stop_I.json`: full 22-stop CTB A11 inbound sequence, captured from `https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/A11/inbound`. Airport Ground Transportation Centre → North Point Ferry Pier.
+- `ctb_a11/stop_*.json`: all 22 stop-detail payloads from `https://rt.data.gov.hk/v2/transport/citybus/stop/{stop_id}`. No trimming.
+- `ctb_a11/capture-index.json`: exact source URLs and UTC capture times; provenance only. No new ETA payload was captured. Route-screen arrival minutes are explicitly synthetic UI examples.

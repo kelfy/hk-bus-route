@@ -1,5 +1,16 @@
 import type { tc } from './tc';
 export const sc: Record<keyof typeof tc, string> = {
+  routeOutbound: '去程',
+  routeInbound: '回程',
+  routeFull: '全线站头地图',
+  routeCount: '沿途 {count} 个车站 · 按行车次序排列',
+  routeFit: '查看全线',
+  routeHint: '点地图选站；点下方站名展开之后三班。',
+  routeDemo: '全线站名及位置为已获取开放数据；每站分钟数仅为操作示范，并非真实 ETA。',
+  routeShowArrivals: '展开之后三班',
+  routeCollapse: '收起班次',
+  routeLoadError: '地图暂时无法加载；下方全线车站仍可浏览。',
+
   close: '关闭',
   nextThree: '之后三班到站估计',
   arrivalNumber: '第 {number} 班',

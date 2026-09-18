@@ -75,7 +75,7 @@ Same wrapper as KMB.
 | Endpoint | Fixture | Row fields |
 |---|---|---|
 | `GET /route/CTB` (408 routes) | `ctb_route_list.json` | `co`, `route`, `orig_tc/en/sc`, `dest_tc/en/sc`, `data_timestamp` |
-| `GET /route-stop/CTB/{route}/{dir}` | `ctb_route_stop.json` | `co`, `route`, `dir`, `seq`, `stop`, `data_timestamp` |
+| `GET /route-stop/CTB/{route}/{direction}` | `ctb_route_stop.json` | `co`, `route`, `dir`, `seq`, `stop`, `data_timestamp` |
 | `GET /eta/CTB/{stop_id}/{route}` | `ctb_eta.json` | `co`, `route`, `dir`, `seq`, `stop`, `dest_tc/en/sc`, `eta`, `eta_seq`, `rmk_tc/en/sc`, `data_timestamp` |
 
 Stop detail: `GET /stop/{stop_id}` → `fixtures/ctb_stop_*.json`, `data` object

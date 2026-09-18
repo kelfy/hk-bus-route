@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:21+08:00",
+  "data": {
+    "stop": "001213",
+    "name_tc": "維多利亞公園, 高士威道",
+    "name_en": "Victoria Park, Causeway Road",
+    "lat": "22.281133262091",
+    "long": "114.19006592053",
+    "name_sc": "维多利亚公园, 高士威道",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

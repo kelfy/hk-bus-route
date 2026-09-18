@@ -1,3 +1,4 @@
+import { RouteMapScreen } from '../routes/RouteMapScreen';
 import { NearbyMapScreen } from '../nearby/NearbyMapScreen';
 import { useRef, useState, type ReactNode } from 'react';
 import { router } from 'expo-router';
@@ -10,7 +11,7 @@ import { OperatorChip } from '../../ui/OperatorChip';
 import { RoutePill } from '../../ui/RoutePill';
 import { usePalette } from '../../ui/theme';
 import { radius, space } from '../../ui/tokens/space';
-import { routeStops, searchStops, stops } from './data';
+import { searchStops, stops } from './data';
 import { attribution } from '../../i18n/attribution';
 import { useDemo, type Scenario } from './state';
 
@@ -31,16 +32,16 @@ function Card({ children }: { children: ReactNode }) {
   return <View style={{ padding: space.gutter, gap: space.cardGap, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface }}>{children}</View>;
 }
 function Row({ children }: { children: ReactNode }) { return <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>{children}</View>; }
-export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: string }) {
+export function DemoScreen({ page: rawPage, stopId, routeId }: { page: string; stopId?: string; routeId?: string }) {
   const page = rawPage in pages ? rawPage as keyof typeof pages : 'home';
   const p = usePalette(); const d = useDemo(); const t = (key: Key) => copy(d.lang, key);
   const scroll = useRef<ScrollView>(null);
   const [refreshed, setRefreshed] = useState(false);
   const refresh = () => { d.setAge(0); setRefreshed(true); };
-  const [query, setQuery] = useState(''); const [selected, setSelected] = useState(0);
+  const [query, setQuery] = useState('');
   const stop = stops.find(item => item.id === stopId) ?? stops[0];
   const offline = d.scenario === 'offline'; const empty = d.scenario === 'empty';
-  const name = page === 'route' && stop.operator === 'KMB' ? routeStops[selected][d.lang] : stop.names[d.lang];
+  const name = stop.names[d.lang];
   const emptyCard = <Card><Label muted>{t('demoNoService')}</Label><Button onPress={() => d.setScenario('normal')}><Label>{t('demoNormal')}</Label></Button></Card>;
   function stopCard(item: typeof stops[number]) {
     return <Card key={item.id}>
@@ -52,23 +53,21 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
   }
   const arrivalSheet = <Card>
     <Label size={22}>{copy(d.lang, 'nextThree')}</Label>
-    <Label muted size={13}>{page === 'route' ? t('demoSelected') : t('demoNext')}</Label>
-    {page === 'route' && <Label size={22}>{name}</Label>}
-    <Row><RoutePill code={stop.code} /><OperatorChip operator={stop.operator} /><View style={{ flex: 1 }} /><Countdown minutes={empty ? null : stop.minutes[0] + (page === 'route' ? selected : 0)} stale={offline} lang={d.lang} /></Row>
+    <Label muted size={13}>{t('demoNext')}</Label>
+    <Row><RoutePill code={stop.code} /><OperatorChip operator={stop.operator} /><View style={{ flex: 1 }} /><Countdown minutes={empty ? null : stop.minutes[0]} stale={offline} lang={d.lang} /></Row>
     <Label muted>{`${t('demoTowards')} ${stop.destination[d.lang]}`}</Label>
-    {empty ? <Label muted>{t('demoNoService')}</Label> : <><Label size={13} muted>{t('demoArrivals')}</Label>{stop.minutes.slice(1).map((minute, index) => <View key={index} style={{ minHeight: 64, borderTopWidth: 1, borderTopColor: p.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><View style={{ flex: 1, gap: 6 }}><Label muted size={13}>{copy(d.lang, 'arrivalNumber', { number: index + 2 })}</Label><Label muted>{stop.destination[d.lang]}</Label></View><Countdown minutes={page === 'route' ? minute + selected : minute} stale={offline} lang={d.lang} size="row" /></View>)}</>}
+    {empty ? <Label muted>{t('demoNoService')}</Label> : <><Label size={13} muted>{t('demoArrivals')}</Label>{stop.minutes.slice(1).map((minute, index) => <View key={index} style={{ minHeight: 64, borderTopWidth: 1, borderTopColor: p.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><View style={{ flex: 1, gap: 6 }}><Label muted size={13}>{copy(d.lang, 'arrivalNumber', { number: index + 2 })}</Label><Label muted>{stop.destination[d.lang]}</Label></View><Countdown minutes={minute} stale={offline} lang={d.lang} size="row" /></View>)}</>}
     <FreshnessLine ageSeconds={offline ? 180 : d.age} lang={d.lang} />
     <Label muted size={11}>{copy(d.lang, 'arrivalDemo')}</Label>
     <Button onPress={refresh}><Label>{t('demoRefresh')}</Label></Button>
     {page === 'stop' && <Button selected={d.pins.includes(stop.id)} onPress={() => d.togglePin(stop.id)}><Label>{t(d.pins.includes(stop.id) ? 'demoUnpin' : 'demoPin')}</Label></Button>}
-    {page === 'route' && selected === 0 && <Button onPress={() => go('stop', stop.id)}><Label>{t('demoOpenStop')}</Label></Button>}
   </Card>;
   return <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
     <View style={{ flex: 1, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}>
       <ScrollView ref={scroll} refreshControl={page === 'stop' ? <RefreshControl refreshing={false} onRefresh={refresh} tintColor={p.accent} colors={[p.accent]} /> : undefined} contentContainerStyle={{ padding: space.gutter, paddingBottom: space.bottomInset, gap: space.sectionGap }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: 12 }}>
           <Row><Label size={11} muted>{t('demoDemo')}</Label><View style={{ flex: 1 }} /><Button onPress={() => go('about')}><Label size={13}>{t('demoAbout')}</Label></Button></Row>
-          {page !== 'nearby' && <Row>{(['normal', 'offline', 'empty'] as Scenario[]).map(value => <Button key={value} selected={d.scenario === value} onPress={() => d.setScenario(value)}><Label size={13}>{t(value === 'normal' ? 'demoNormal' : value === 'offline' ? 'demoOffline' : 'demoEmpty')}</Label></Button>)}</Row>}
+          {page !== 'nearby' && page !== 'route' && <Row>{(['normal', 'offline', 'empty'] as Scenario[]).map(value => <Button key={value} selected={d.scenario === value} onPress={() => d.setScenario(value)}><Label size={13}>{t(value === 'normal' ? 'demoNormal' : value === 'offline' ? 'demoOffline' : 'demoEmpty')}</Label></Button>)}</Row>}
           {page !== 'home' && page !== 'nearby' && <Pressable accessibilityRole="button" onPress={() => go('home')} style={{ minHeight: 44, justifyContent: 'center' }}><Label size={13} muted>{`‹ ${t('demoBack')}`}</Label></Pressable>}
           {page !== 'home' && <Label size={28}>{t(pages[page])}</Label>}
         </View>
@@ -84,12 +83,7 @@ export function DemoScreen({ page: rawPage, stopId }: { page: string; stopId?: s
           {searchStops(query, d.lang).length ? searchStops(query, d.lang).map(stopCard) : <Card><Label muted>{t('demoNoResults')}</Label></Card>}
         </>}
         {page === 'stop' && <><Label size={22}>{name}</Label><Label muted size={13}>{t('demoCadence')}</Label><Label muted size={13}>{copy(d.lang, 'pullRefresh')}</Label>{refreshed && <View accessibilityLiveRegion="polite"><Label muted size={13}>{copy(d.lang, 'refreshDone')}</Label></View>}{arrivalSheet}<Label muted size={13}>{t('demoLater')}</Label><Label muted size={11}>{attribution}</Label></>}
-        {page === 'route' && <>
-          <Row><RoutePill code={stop.code} /><OperatorChip operator={stop.operator} /><Label size={22}>{stop.destination[d.lang]}</Label></Row>
-          <Label muted size={13}>{t('demoStops')}</Label>
-          <Card>{(stop.operator === 'KMB' ? routeStops : [stop.names]).map((item, index, list) => <Pressable key={item.en} accessibilityRole="button" accessibilityState={{ selected: selected === index }} onPress={() => setSelected(index)} style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 16 }}><View style={{ width: 12, alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center' }}><View style={{ position: 'absolute', width: 2, top: index === 0 ? '50%' : 0, bottom: index === list.length - 1 ? '50%' : 0, backgroundColor: p.border }} /><View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: selected === index ? p.accent : p.textMuted }} /></View><Label accent={selected === index}>{item[d.lang]}</Label></Pressable>)}</Card>
-          {arrivalSheet}
-        </>}
+        {page === 'route' && <RouteMapScreen routeId={routeId} stopId={stopId} />}
         {page === 'nearby' && <NearbyMapScreen onFocusMap={() => scroll.current?.scrollTo({ y: 0, animated: false })} />}
         {page === 'settings' && <>
           <Card><Label size={22}>{t('demoLanguage')}</Label><Row>{(['tc', 'sc', 'en'] as UiLanguage[]).map(lang => <Button key={lang} selected={d.lang === lang} onPress={() => d.setLang(lang)}><Label>{t(lang === 'tc' ? 'demoTc' : lang === 'sc' ? 'demoSc' : 'demoEn')}</Label></Button>)}</Row></Card>

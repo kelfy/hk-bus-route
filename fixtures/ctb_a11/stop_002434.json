@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:20+08:00",
+  "data": {
+    "stop": "002434",
+    "name_tc": "史釗域道, 軒尼詩道",
+    "name_en": "Stewart Road, Hennessy Road",
+    "lat": "22.278009642091",
+    "long": "114.17617122053",
+    "name_sc": "史钊域道, 轩尼诗道",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

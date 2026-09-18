@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:23+08:00",
+  "data": {
+    "stop": "001254",
+    "name_tc": "北角道, 渣華道",
+    "name_en": "North Point Road, Java Road",
+    "lat": "22.291788112091",
+    "long": "114.19724449053",
+    "name_sc": "北角道, 渣华道",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

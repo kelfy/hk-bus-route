@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:21+08:00",
+  "data": {
+    "stop": "002713",
+    "name_tc": "銅鑼灣 - 糖街, 怡和街",
+    "name_en": "Causeway Bay - Sugar Street, Yee Wo Street",
+    "lat": "22.279538732091",
+    "long": "114.18684887053",
+    "name_sc": "铜锣湾 - 糖街, 怡和街",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

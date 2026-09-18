@@ -1,4 +1,15 @@
 export const tc = {
+  routeOutbound: '去程',
+  routeInbound: '回程',
+  routeFull: '全線站頭地圖',
+  routeCount: '沿途 {count} 個車站 · 按行車次序排列',
+  routeFit: '查看全線',
+  routeHint: '點地圖選站；點下方站名展開之後三班。',
+  routeDemo: '全線站名及位置為已擷取開放數據；每站分鐘數只係操作示範，並非真實 ETA。',
+  routeShowArrivals: '展開之後三班',
+  routeCollapse: '收起班次',
+  routeLoadError: '地圖暫時未能載入；下方全線車站仍可瀏覽。',
+
   close: '關閉',
   nextThree: '之後三班到站估計',
   arrivalNumber: '第 {number} 班',

@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:18+08:00",
+  "data": {
+    "stop": "001629",
+    "name_tc": "西區海底隧道巴士轉乘站",
+    "name_en": "Western Harbour Crossing Bus-Bus Interchange",
+    "lat": "22.304233652091",
+    "long": "114.15979682053",
+    "name_sc": "西区海底隧道巴士转乘站",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

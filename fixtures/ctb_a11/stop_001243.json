@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:22+08:00",
+  "data": {
+    "stop": "001243",
+    "name_tc": "電氣道街市, 電氣道",
+    "name_en": "Electric Road Market, Electric Road",
+    "lat": "22.289384232091",
+    "long": "114.19363237053",
+    "name_sc": "电气道街市, 电气道",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

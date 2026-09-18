@@ -1,5 +1,16 @@
 import type { tc } from './tc';
 export const en: Record<keyof typeof tc, string> = {
+  routeOutbound: 'Out',
+  routeInbound: 'In',
+  routeFull: 'Full route stop map',
+  routeCount: '{count} stops · in travel order',
+  routeFit: 'Show whole route',
+  routeHint: 'Select a pin on the map; tap a stop name below for the next three arrivals.',
+  routeDemo: 'Captured stop names and locations; arrival values at each stop are interaction demos, not real ETAs.',
+  routeShowArrivals: 'Show next three arrivals',
+  routeCollapse: 'Hide arrivals',
+  routeLoadError: 'Map unavailable; the complete stop list remains available below.',
+
   close: 'Close',
   nextThree: 'Next three arrivals',
   arrivalNumber: 'Arrival {number}',

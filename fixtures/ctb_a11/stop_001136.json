@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:19+08:00",
+  "data": {
+    "stop": "001136",
+    "name_tc": "金鐘 - 金鐘花園, 金鐘道",
+    "name_en": "Admiralty - Admiralty Garden, Queensway",
+    "lat": "22.278493752091",
+    "long": "114.16445856053",
+    "name_sc": "金钟 - 金钟花园, 金钟道",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}

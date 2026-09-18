@@ -4,7 +4,7 @@ import { type Map as MapInstance, type GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { stopGeoJSON } from '../../data/repositories/demoMapStops';
 import { color } from '../../ui/tokens/color';
-import { initialCamera, mapStyle } from './mapStyle';
+import { mapStyle } from './mapStyle';
 import type { StopMapProps } from './StopMap.types';
 export function StopMap(props: StopMapProps) {
   const container = useRef<HTMLDivElement>(null); const instance = useRef<MapInstance | null>(null);
@@ -14,7 +14,7 @@ export function StopMap(props: StopMapProps) {
     if (!container.current) return;
     maplibregl.setWorkerUrl(new URL('/maplibre/maplibre-gl-worker.mjs', window.location.href).href);
     let map: MapInstance;
-    try { map = new maplibregl.Map({ container: container.current, style: mapStyle, center: [initialCamera.longitude, initialCamera.latitude], zoom: initialCamera.zoom, minZoom: 9, maxZoom: 19, maxBounds: [[113.8, 22.1], [114.55, 22.65]], attributionControl: { compact: false }, locale: { 'NavigationControl.ZoomIn': handlers.current.zoomInLabel, 'NavigationControl.ZoomOut': handlers.current.zoomOutLabel, 'Map.Title': handlers.current.accessibilityLabel }, dragRotate: false, pitchWithRotate: false }); }
+    try { map = new maplibregl.Map({ container: container.current, style: mapStyle, center: [handlers.current.camera.longitude, handlers.current.camera.latitude], zoom: handlers.current.camera.zoom, minZoom: 9, maxZoom: 19, maxBounds: [[113.8, 22.1], [114.55, 22.65]], attributionControl: { compact: false }, locale: { 'NavigationControl.ZoomIn': handlers.current.zoomInLabel, 'NavigationControl.ZoomOut': handlers.current.zoomOutLabel, 'Map.Title': handlers.current.accessibilityLabel }, dragRotate: false, pitchWithRotate: false }); }
     catch { handlers.current.onError(); return; }
     instance.current = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -29,7 +29,7 @@ export function StopMap(props: StopMapProps) {
       ctx.beginPath(); ctx.roundRect(2, 2, 52, 52, 16); ctx.fill(); ctx.stroke();
       ctx.fillStyle = color.textPrimary; ctx.fillRect(21, 16, 14, 18); ctx.fillRect(18, 34, 20, 4);
       map.addImage('stop-pin', ctx.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
-      map.addSource('stops', { type: 'geojson', data: stopGeoJSON, cluster: true, clusterRadius: 44, clusterMaxZoom: 15 });
+      map.addSource('stops', { type: 'geojson', data: handlers.current.data ?? stopGeoJSON, cluster: !handlers.current.data, clusterRadius: 44, clusterMaxZoom: 15 });
       // Cluster numbers are generated locally: no remote glyph/font dependency.
       map.on('styleimagemissing', event => {
         if (!event.id.startsWith('cluster-')) return;
@@ -53,6 +53,9 @@ export function StopMap(props: StopMapProps) {
         map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
         map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
       }
+      map.addLayer({ id: 'selected-stop', type: 'circle', source: 'stops', filter: ['==', ['get', 'id'], handlers.current.selectedId ?? ''], paint: { 'circle-radius': 19, 'circle-opacity': 0, 'circle-stroke-color': color.accent, 'circle-stroke-width': 4 } });
+      const bounds = handlers.current.routeBounds;
+      if (bounds) map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: 40, maxZoom: 15, duration: 0 });
       report(); handlers.current.onReady();
     });
     map.on('moveend', report);
@@ -61,5 +64,6 @@ export function StopMap(props: StopMapProps) {
     return () => { observer.disconnect(); instance.current = null; map.remove(); };
   }, []);
   useEffect(() => { instance.current?.jumpTo({ center: [props.camera.longitude, props.camera.latitude], zoom: props.camera.zoom }); }, [props.camera]);
+  useEffect(() => { const map = instance.current; if (map?.getLayer('selected-stop')) map.setFilter('selected-stop', ['==', ['get', 'id'], props.selectedId ?? '']); }, [props.selectedId]);
   return <div ref={container} aria-label={props.accessibilityLabel} role="region" style={{ width: '100%', height: '100%', touchAction: 'none' }} />;
 }

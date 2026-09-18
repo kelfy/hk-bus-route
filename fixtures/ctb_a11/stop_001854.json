@@ -1,0 +1,14 @@
+{
+  "type": "Stop",
+  "version": "2.0",
+  "generated_timestamp": "2026-09-18T13:16:17+08:00",
+  "data": {
+    "stop": "001854",
+    "name_tc": "青嶼幹線巴士轉乘站",
+    "name_en": "Lantau Link Bus-Bus Interchange",
+    "lat": "22.339339292091",
+    "long": "114.04211697053",
+    "name_sc": "青屿干线巴士转乘站",
+    "data_timestamp": "2026-09-18T05:00:03+08:00"
+  }
+}
