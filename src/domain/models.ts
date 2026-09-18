@@ -16,3 +16,10 @@ export interface Eta {
   reportedMinutes: number | null; observedAt: string; remark: LocalisedText | null;
   dataTimestamp: string | null; platform?: string; direction?: string;
 }
+/** Route occurrence is separate from physical stop identity. */
+export interface RouteStop { routeId: string; stopId: string; sequence: number }
+export interface StopService {
+  stopId: string; routeId: string; stopSequence: number; name: LocalisedText;
+  state: 'available' | 'empty' | 'disabled'; description: LocalisedText | null;
+}
+export interface ParsedEtaResponse { etas: Eta[]; services: StopService[] }

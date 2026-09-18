@@ -35,6 +35,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 **Acceptance:** all specified T0.4 tests pass; `src/domain` imports nothing from `react`/`react-native` (verify with a grep in the report).
 
 ### T0.5 — Adapter parse layer
+**Completed 2026-09-19:** all five provider parsers and bus/GMB static joins. Typed missing-join/request-mismatch errors; GMB disabled/empty status and occurrence labels preserved. Typecheck/lint pass; 137 tests. No network calls in this task.
 **Objective:** `parse()` for each operator: raw fixture JSON + request/static context → domain models, including the string→number normalisation and `ch`→`sc` fallback from `docs/API-CONTRACTS.md` §7.
 **Acceptance:** all T0.5 cases in SPEC §4, including complete GMB route/name joins and disabled rows; tests parse each fixture and assert: KMB `seq`/`lat`/`service_type` are numbers, LRT `"14 mins"` → 14 and `"-"` → null, MTR `valid:"N"` filtered, `NT-204` → `[]` not a throw.
 

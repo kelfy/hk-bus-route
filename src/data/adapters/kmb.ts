@@ -1,0 +1,19 @@
+import type { Eta, Route, RouteStop, Stop } from '../../domain/models';
+import { kmbEtaSchema, kmbRouteListSchema, kmbRouteStopSchema, kmbStopListSchema, kmbStopSchema } from './kmb.schema';
+import { hkIso, localised, remark, stopKey, validate } from './parseContext';
+export interface ParseContext { stopId: string }
+export function parse(raw: unknown, context: ParseContext): Eta[] {
+  const stopId = stopKey('kmb', context.stopId); const payload = validate(kmbEtaSchema, raw);
+  return payload.data.map(row => ({ operator: 'KMB', routeCode: row.route, destination: localised(row.dest_tc, row.dest_sc, row.dest_en), stopId, routeId: `kmb:${row.route}:${row.dir}:${row.service_type}`, serviceType: row.service_type, stopSequence: row.seq, arrivalSequence: row.eta_seq, arrivalAt: row.eta === null ? null : hkIso(row.eta), reportedMinutes: null, observedAt: hkIso(payload.generated_timestamp), remark: remark(row.rmk_tc, row.rmk_sc, row.rmk_en), dataTimestamp: hkIso(row.data_timestamp), direction: row.dir }));
+}
+function normaliseStop(row: ReturnType<typeof kmbStopSchema.parse>['data']): Stop {
+  return { id: stopKey('kmb', row.stop), operator: 'KMB', name: localised(row.name_tc, row.name_sc, row.name_en), lat: Number(row.lat), long: Number(row.long) };
+}
+export function parseStops(raw: unknown): Stop[] { return validate(kmbStopListSchema, raw).data.map(normaliseStop); }
+export function parseStop(raw: unknown): Stop { return normaliseStop(validate(kmbStopSchema, raw).data); }
+export function parseRoutes(raw: unknown): Route[] {
+  return validate(kmbRouteListSchema, raw).data.map(row => ({ id: `kmb:${row.route}:${row.bound}:${Number(row.service_type)}`, operator: 'KMB', code: row.route, direction: row.bound, origin: localised(row.orig_tc, row.orig_sc, row.orig_en), destination: localised(row.dest_tc, row.dest_sc, row.dest_en), serviceType: Number(row.service_type) }));
+}
+export function parseRouteStops(raw: unknown): RouteStop[] {
+  return validate(kmbRouteStopSchema, raw).data.map(row => ({ routeId: `kmb:${row.route}:${row.bound}:${Number(row.service_type)}`, stopId: stopKey('kmb', row.stop), sequence: Number(row.seq) }));
+}
