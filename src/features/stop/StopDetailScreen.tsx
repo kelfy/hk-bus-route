@@ -1,7 +1,7 @@
 import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { fixtureStops, fixtureRoutes } from '../../data/repositories/fixtureStaticData';
+import { useCatalogue } from '../app/useCatalogue';
 import { attribution } from '../../i18n/attribution';
 import { copy } from '../../i18n';
 import { countdown, groupEtas } from '../../domain/eta';
@@ -17,17 +17,18 @@ import { useEta } from '../app/useEta';
 import { EtaRow } from '../home/EtaRow';
 import type { Stop } from '../../domain/models';
 export function StopDetailScreen({ id, routeId, sequence }: { id: string; routeId?: string; sequence?: string }) {
-  const lang = useAppStore(state => state.lang);
-  const stop = fixtureStops.find(stop => stop.id === id);
+  const lang = useAppStore(state => state.lang); const catalogue = useCatalogue();
+  if (!catalogue.ready) return <AppPage title={copy(lang, 'demoStop')}><EtaSkeleton /></AppPage>;
+  const stop = catalogue.stops.find(stop => stop.id === id);
   if (!stop || (stop.operator !== 'KMB' && stop.operator !== 'CTB')) return <AppPage title={copy(lang, 'demoStop')}><AppText muted>{copy(lang, 'appUnavailableStop')}</AppText></AppPage>;
   return <LoadedStop stop={stop} routeId={routeId} sequence={sequence} />;
 }
 function LoadedStop({ stop, routeId, sequence }: { stop: Stop; routeId?: string; sequence?: string }) {
-  const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport); const cacheError = useAppStore(state => state.etaCacheError); const pins = useAppStore(state => state.pins); const pinsReady = useAppStore(state => state.pinsReady); const togglePin = useAppStore(state => state.togglePin); const p = usePalette();
+  const catalogue = useCatalogue(); const lang = useAppStore(state => state.lang); const transport = useAppStore(state => state.transport); const cacheError = useAppStore(state => state.etaCacheError); const pins = useAppStore(state => state.pins); const pinsReady = useAppStore(state => state.pinsReady); const togglePin = useAppStore(state => state.togglePin); const p = usePalette();
   const query = useEta(stop.operator, stop.id); const groups = groupEtas(query.data?.etas ?? [], query.now);
   const sequenceNumber = sequence === undefined ? undefined : Number(sequence);
   const chosen = routeId ? groups.find(group => group.routeId === routeId && (sequenceNumber === undefined || group.stopSequence === sequenceNumber)) : groups[0];
-  const hero = chosen?.arrivals[0]; const requestedRoute = fixtureRoutes.find(route => route.id === routeId);
+  const hero = chosen?.arrivals[0]; const requestedRoute = catalogue.routes.find(route => route.id === routeId);
   return <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
     <View style={{ padding: space.gutter, gap: 12, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center' }}><View style={{ flexDirection: 'row', gap: 12 }}><AppButton onPress={() => router.canGoBack() ? router.back() : router.replace('/')}><AppText size={13}>{copy(lang, 'back')}</AppText></AppButton><View style={{ flex: 1 }} /><AppButton onPress={() => router.push('/about')}><AppText size={13}>{copy(lang, 'demoAbout')}</AppText></AppButton></View><AppText size={22}>{stop.name[lang]}</AppText><AppText size={11} muted>{copy(lang, transport === 'fixtures' ? 'appSample' : 'appRefreshCadence')}</AppText></View>
     <ScrollView refreshControl={<RefreshControl refreshing={query.isRefetching} onRefresh={() => void query.refetch()} tintColor={p.accent} />} contentContainerStyle={{ padding: space.gutter, gap: space.sectionGap, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center', paddingBottom: space.bottomInset }}>

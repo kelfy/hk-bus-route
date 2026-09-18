@@ -10,8 +10,8 @@ import { useAppStore } from '../app/store';
 import { AppButton, AppCard, AppText, EtaSkeleton } from '../app/ui';
 import { useEta } from '../app/useEta';
 import { EtaRow } from './EtaRow';
-export function StopCard({ stop }: { stop: Stop }) {
-  const lang = useAppStore(state => state.lang); const query = useEta(stop.operator, stop.id);
+export function StopCard({ stop, visible = true }: { stop: Stop; visible?: boolean }) {
+  const lang = useAppStore(state => state.lang); const query = useEta(stop.operator, stop.id, visible);
   const groups = groupEtas(query.data?.etas ?? [], query.now).slice(0, 3);
   const ages = (query.data?.etas ?? []).map(eta => eta.dataTimestamp === null ? null : (query.now.getTime() - timestampMillis(eta.dataTimestamp)) / 1000);
   const age = ages.some(value => value === null) || !ages.length ? null : Math.max(...ages.filter((value): value is number => value !== null));

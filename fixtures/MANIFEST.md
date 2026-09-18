@@ -5,7 +5,7 @@ in `capture-index.json` (exact UTC time and URL). Unlisted original samples reta
 Unit tests are offline; network permissions depend on the active session. Fixed ETA samples require
 an injected clock (KMB demo: 2026-09-17T13:37:00+08:00). Never silently serve them as live production data.
 Static lists now contain full KMB stops/routes and CTB routes, but route sequences cover selected
-examples only. A full-network production bootstrap/import remains T1.5 work.
+examples only. The separate full-network production bootstrap now lives in `assets/data/bus-bootstrap.json`, with endpoint/time provenance in its adjacent manifest; fixture data is never promoted as live production.
 
 | File | Source URL | Notes | Trimming |
 |---|---|---|---|
@@ -41,3 +41,7 @@ are explicitly derived, not live captures.
 - `ctb_a11/route_stop_I.json`: full 22-stop CTB A11 inbound sequence, captured from `https://rt.data.gov.hk/v2/transport/citybus/route-stop/CTB/A11/inbound`. Airport Ground Transportation Centre → North Point Ferry Pier.
 - `ctb_a11/stop_*.json`: all 22 stop-detail payloads from `https://rt.data.gov.hk/v2/transport/citybus/stop/{stop_id}`. No trimming.
 - `ctb_a11/capture-index.json`: exact source URLs and UTC capture times; provenance only. No new ETA payload was captured. Route-screen arrival minutes are explicitly synthetic UI examples.
+
+## Joint-service ETA capture
+
+`ctb_eta_111_joint.json`: untrimmed Citybus route 111 response at stop 001027; exact capture provenance in `capture-index.json`. Empty-string estimates preserve `九巴時段` / `KMB Cycle` remarks and render unknown arrivals.

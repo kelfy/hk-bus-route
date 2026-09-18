@@ -29,12 +29,17 @@ export const staticSnapshotSchema = z.object({ metadata: snapshotMetadataSchema,
   }
 });
 export type StaticSnapshot = z.infer<typeof staticSnapshotSchema>;
-export interface StaticSnapshotStorage { load(): Promise<StaticSnapshot | null>; replace(snapshot: StaticSnapshot): Promise<void> }
+export type SnapshotMetadata = z.infer<typeof snapshotMetadataSchema>;
+export interface StaticSnapshotStorage { metadata?: () => Promise<SnapshotMetadata | null>; load(): Promise<StaticSnapshot | null>; replace(snapshot: StaticSnapshot): Promise<void> }
 /** Promotion is the final statement of a transaction; failed imports never replace usable data. */
 export class SqlStaticSnapshot implements StaticSnapshotStorage {
   constructor(private readonly db: SqlConnection) {}
   async initialise() {
     await this.db.execAsync('CREATE TABLE IF NOT EXISTS static_snapshots (version TEXT PRIMARY KEY, metadata TEXT NOT NULL); CREATE TABLE IF NOT EXISTS static_active (singleton INTEGER PRIMARY KEY CHECK(singleton=1), version TEXT NOT NULL); CREATE TABLE IF NOT EXISTS static_routes (version TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(version,id)); CREATE TABLE IF NOT EXISTS static_stops (version TEXT NOT NULL, id TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(version,id)); CREATE TABLE IF NOT EXISTS static_route_stops (version TEXT NOT NULL, route_id TEXT NOT NULL, sequence INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(version,route_id,sequence)); CREATE TABLE IF NOT EXISTS static_import_journal (run_id TEXT NOT NULL, task_key TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(run_id,task_key));');
+  }
+  async metadata(): Promise<SnapshotMetadata | null> {
+    const rows = z.array(z.object({ metadata: z.string() })).max(1).parse(await this.db.getAllAsync('SELECT metadata FROM static_snapshots s JOIN static_active a ON a.version=s.version WHERE a.singleton=1'));
+    if (!rows.length) return null; const raw: unknown = JSON.parse(rows[0].metadata); return snapshotMetadataSchema.parse(raw);
   }
   async load(): Promise<StaticSnapshot | null> {
     // One SELECT gives a consistent active version even while another connection promotes a snapshot.
@@ -46,13 +51,20 @@ export class SqlStaticSnapshot implements StaticSnapshotStorage {
     if (!records.length) return null; const row = records[0];
     const raw: unknown = { metadata: JSON.parse(row.metadata), routes: JSON.parse(row.routes), stops: JSON.parse(row.stops), routeStops: JSON.parse(row.route_stops) }; return staticSnapshotSchema.parse(raw);
   }
+  private async insertRows(table: 'static_routes' | 'static_stops' | 'static_route_stops', rows: (string | number)[][]) {
+    // Keep below SQLite's conservative 999-variable limit and avoid one native bridge call per row.
+    for (let offset = 0; offset < rows.length; offset += 200) {
+      const batch = rows.slice(offset, offset + 200); const placeholders = batch.map(row => `(${row.map(() => '?').join(',')})`).join(',');
+      await this.db.runAsync(`INSERT INTO ${table} VALUES ${placeholders}`, ...batch.flat());
+    }
+  }
   async replace(snapshot: StaticSnapshot) {
     const valid = staticSnapshotSchema.parse(snapshot); const version = valid.metadata.version;
     await this.db.withTransactionAsync(async () => {
       await this.db.runAsync('INSERT INTO static_snapshots (version, metadata) VALUES (?, ?)', version, JSON.stringify(valid.metadata));
-      for (const item of valid.routes) await this.db.runAsync('INSERT INTO static_routes VALUES (?, ?, ?)', version, item.id, JSON.stringify(item));
-      for (const item of valid.stops) await this.db.runAsync('INSERT INTO static_stops VALUES (?, ?, ?)', version, item.id, JSON.stringify(item));
-      for (const item of valid.routeStops) await this.db.runAsync('INSERT INTO static_route_stops VALUES (?, ?, ?, ?)', version, item.routeId, item.sequence, JSON.stringify(item));
+      await this.insertRows('static_routes', valid.routes.map(item => [version, item.id, JSON.stringify(item)]));
+      await this.insertRows('static_stops', valid.stops.map(item => [version, item.id, JSON.stringify(item)]));
+      await this.insertRows('static_route_stops', valid.routeStops.map(item => [version, item.routeId, item.sequence, JSON.stringify(item)]));
       // Keep current and previous snapshots; discarded snapshots have no relationship to user pins.
       for (const table of ['static_routes', 'static_stops', 'static_route_stops', 'static_snapshots']) await this.db.runAsync(`DELETE FROM ${table} WHERE version != ? AND version NOT IN (SELECT version FROM static_active)`, version);
       await this.db.runAsync('INSERT INTO static_active VALUES (1, ?) ON CONFLICT(singleton) DO UPDATE SET version=excluded.version', version);

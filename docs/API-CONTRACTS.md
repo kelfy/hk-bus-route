@@ -87,6 +87,8 @@ limited to 3; filter each response by route identity/direction/stop sequence bef
 Full review capture: CTB route 47P lacks `orig_sc` and `dest_sc`; these fields are optional
 in route-list schema only, with tc→sc fallback in the parser. Do not weaken required tc/en fields.
 
+Additional live capture `ctb_eta_111_joint.json` (2026-09-19 05:49 HKT) records `eta: ""` for joint-service rows with `九巴時段` / `KMB Cycle` remarks. The CTB ETA schema accepts exactly an ISO timestamp, null or the empty string; both null and empty string normalise to an unknown arrival, preserving remarks. Whitespace and other text are still rejected. Static and ETA stop sequences can change across daily captures; never attach an estimate to a different occurrence.
+
 Note: CTB uses `dir` (`"O"`/`"I"`) everywhere — there is no `bound` field.
 
 ---

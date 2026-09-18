@@ -292,5 +292,11 @@
     "url": "https://data.etagmb.gov.hk/route/2000999",
     "capturedAt": "2026-09-17T09:22:23.256517+00:00",
     "trimmed": false
+  },
+  {
+    "file": "ctb_eta_111_joint.json",
+    "url": "https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/001027/111",
+    "capturedAt": "2026-09-18T21:49:19.278083+00:00",
+    "trimmed": false
   }
 ]

@@ -14,7 +14,26 @@
       "expo-router",
       "expo-status-bar",
       "@maplibre/maplibre-react-native",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "HKTransitEtaWidget",
+              "displayName": "HK Transit ETA",
+              "description": "Pinned station arrivals from public open data. Unofficial app.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "systemLarge"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

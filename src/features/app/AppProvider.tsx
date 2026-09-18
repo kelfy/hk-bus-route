@@ -1,16 +1,23 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 import { focusManager, onlineManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as Network from 'expo-network';
 import { bindConnectivity } from './connectivity';
-import { ThemeProvider } from '../../ui/theme';
+import { widgetSync } from '../widgets/widgetSync';
+import { widgetSupported, publishWidget } from '../widgets/widgetBridge';
+import { ThemeProvider, palettes } from '../../ui/theme';
+import { getStaticStorage } from '../../data/cache/staticStorage';
+import { liveStaticSource } from '../../data/repositories/liveStaticSource';
+import { catalogueRefresh } from './catalogueRefresh';
+import { loadCatalogue } from '../../data/repositories/loadCatalogue';
+import { developmentCatalogue, productionBootstrap } from '../../data/repositories/staticCatalogue';
 import { getEtaCacheStorage } from '../../data/cache/etaCacheStorage';
 import { connectEtaPersistence } from './etaPersistence';
 import { getPinStorage } from '../../data/cache/pinStorage';
 import { connectPinPersistence } from './pinPersistence';
 import { useAppStore } from './store';
 export function AppProvider({ children }: { children: ReactNode }) {
-  const mode = useAppStore(state => state.mode);
+  const mode = useAppStore(state => state.mode); const transport = useAppStore(state => state.transport); const catalogueReady = useAppStore(state => state.catalogueReady); const catalogueVersion = useAppStore(state => state.catalogue?.metadata.version); const retry = useAppStore(state => state.catalogueRetry); const productionReady = useAppStore(state => state.catalogue?.metadata.coverage === 'production'); const etaCacheReady = useAppStore(state => state.etaCacheReady); const pinsReady = useAppStore(state => state.pinsReady);
   const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
   useEffect(() => {
     const connection = bindConnectivity({ read: Network.getNetworkStateAsync, subscribe: listener => { const subscription = Network.addNetworkStateListener(listener); return () => subscription.remove(); } }, online => {
@@ -38,5 +45,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }).catch(() => { if (alive) useAppStore.setState({ etaCacheReady: true, etaCacheError: true }); });
     return () => { alive = false; disconnect?.(); };
   }, [client]);
+  useEffect(() => {
+    let alive = true;
+    useAppStore.setState({ catalogueReady: false, catalogueError: false });
+    getStaticStorage(transport).then(storage => loadCatalogue(transport, storage.snapshots)).then(catalogue => {
+      if (alive) useAppStore.setState({ catalogue, catalogueReady: true });
+    }).catch(() => { if (alive) useAppStore.setState({ catalogue: transport === 'live' ? productionBootstrap ?? developmentCatalogue : developmentCatalogue, catalogueReady: true, catalogueError: true }); });
+    return () => { alive = false; };
+  }, [transport]);
+  const previousVersion = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!catalogueVersion) return;
+    if (previousVersion.current && previousVersion.current !== catalogueVersion) void client.invalidateQueries({ queryKey: ['eta', transport] });
+    previousVersion.current = catalogueVersion;
+  }, [catalogueVersion, client, transport]);
+  useEffect(() => {
+    if (transport !== 'live' || !catalogueReady || !productionReady) return;
+    let alive = true; let dispose: (() => void) | undefined;
+    getStaticStorage('live').then(storage => {
+      if (!alive) return;
+      const refresh = catalogueRefresh({ source: liveStaticSource, journal: storage.journal, target: storage.snapshots, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), onSuccess: catalogue => useAppStore.setState({ catalogue, catalogueError: false }), onError: () => useAppStore.setState({ catalogueError: true }), onBusy: catalogueUpdating => useAppStore.setState({ catalogueUpdating }) });
+      const focus = focusManager.subscribe(() => { void refresh.check(); }); const connection = onlineManager.subscribe(() => { void refresh.check(); });
+      dispose = () => { refresh.dispose(); focus(); connection(); }; void refresh.check(retry > 0);
+    }).catch(() => { if (alive) useAppStore.setState({ catalogueError: true }); });
+    return () => { alive = false; dispose?.(); useAppStore.setState({ catalogueUpdating: false }); };
+  }, [catalogueReady, productionReady, transport, retry]);
+  useEffect(() => {
+    if (!widgetSupported() || !catalogueReady || !etaCacheReady || !pinsReady) return;
+    const sync = widgetSync({ client, inputs: () => { const state = useAppStore.getState(); return { pins: state.pins, catalogue: state.catalogue ?? developmentCatalogue, lang: state.lang, mode: state.transport, palette: palettes[state.mode] }; }, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), send: publishWidget, error: widgetError => useAppStore.setState({ widgetError }) });
+    const focus = focusManager.subscribe(foreground => { if (foreground) void sync.refresh(); });
+    const preferences = useAppStore.subscribe((next, previous) => { if (next.pins !== previous.pins || next.lang !== previous.lang || next.mode !== previous.mode) void sync.refresh(); });
+    void sync.refresh(); return () => { sync.dispose(); focus(); preferences(); };
+  }, [client, catalogueReady, etaCacheReady, pinsReady, transport]);
   return <QueryClientProvider client={client}><ThemeProvider mode={mode}>{children}</ThemeProvider></QueryClientProvider>;
 }

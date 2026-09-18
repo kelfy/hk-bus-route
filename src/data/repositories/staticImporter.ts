@@ -3,7 +3,7 @@ import { staticVersion } from '../../domain/staticVersion';
 import { staticSnapshotSchema, staticRoutesSchema, staticStopsSchema, staticRouteStopsSchema, type StaticSnapshot, type StaticSnapshotStorage } from '../cache/staticSnapshot';
 import type { SqlConnection } from '../cache/pinRepository';
 import { z } from 'zod';
-export interface ImportJournal { load(runId: string, key: string): Promise<unknown | undefined>; save(runId: string, key: string, value: unknown): Promise<void> }
+export interface ImportJournal { load(runId: string, key: string): Promise<unknown | undefined>; save(runId: string, key: string, value: unknown): Promise<void>; retainRun?(runId: string): Promise<void> }
 export interface StaticSource {
   routes(source: 'kmb' | 'ctb', signal?: AbortSignal): Promise<Route[]>;
   kmbStops(signal?: AbortSignal): Promise<Stop[]>;
@@ -42,7 +42,10 @@ export async function importStaticSnapshot(source: StaticSource, journal: Import
     if (stops[0].id !== id || stops[0].operator !== 'CTB') throw new Error('Citybus stop response identity mismatch'); options.progress?.('ctbStops', ++completed, ctbIds.length); return stops[0];
   }));
   const snapshot = staticSnapshotSchema.parse({ metadata: { version, schemaVersion: 1, coverage: options.mode === 'live' ? 'production' : 'development', capturedAt: options.now.toISOString(), emptyRouteIds: routes.filter((_, index) => !sequences[index].length).map(route => route.id) }, routes, stops: [...kmbStops, ...ctbStops], routeStops });
-  checkAbort(options.signal); options.progress?.('promote', 0, 1); await target.replace(snapshot); options.progress?.('promote', 1, 1); return snapshot;
+  checkAbort(options.signal); options.progress?.('promote', 0, 1); await target.replace(snapshot);
+  // Maintenance cannot turn a committed, usable catalogue into an import failure.
+  try { await journal.retainRun?.(runId); } catch { /* Retry maintenance after the next successful promotion. */ }
+  options.progress?.('promote', 1, 1); return snapshot;
 }
 export class SqlImportJournal implements ImportJournal {
   constructor(private readonly db: SqlConnection) {}
@@ -52,4 +55,5 @@ export class SqlImportJournal implements ImportJournal {
     if (!rows.length) return undefined; const raw: unknown = JSON.parse(rows[0].payload); return raw;
   }
   async save(runId: string, key: string, value: unknown) { await this.db.runAsync('INSERT INTO static_import_journal VALUES (?, ?, ?) ON CONFLICT(run_id,task_key) DO UPDATE SET payload=excluded.payload', runId, key, JSON.stringify(value)); }
+  async retainRun(runId: string) { await this.db.runAsync('DELETE FROM static_import_journal WHERE run_id<>?', runId); }
 }

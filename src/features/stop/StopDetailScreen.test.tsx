@@ -7,6 +7,7 @@ vi.mock('react-native-safe-area-context', async () => ({ SafeAreaView: (await im
 vi.mock('expo-router', () => ({ router: { push: vi.fn(), replace: vi.fn(), back: vi.fn(), canGoBack: () => false } }));
 const query = vi.hoisted(() => ({ data: undefined as unknown, now: new Date('2026-09-17T13:37:00+08:00'), online: true, isPending: false, isError: false, isRefetching: false, refetch: vi.fn() }));
 vi.mock('../app/useEta', () => ({ useEta: () => query }));
+vi.mock('../app/useCatalogue', async () => { const { developmentCatalogue } = await import('../../data/repositories/staticCatalogue'); return { useCatalogue: () => ({ ...developmentCatalogue, ready: true }) }; });
 const { StopDetailScreen } = await import('./StopDetailScreen');
 function render() { return renderToStaticMarkup(createElement(StopDetailScreen, { id: 'kmb:A3ADFCDF8487ADB9', routeId: 'kmb:1A:O:1', sequence: '1' })); }
 it('includes hero plus two follow-on arrivals per selected group, with canonical attribution', async () => {

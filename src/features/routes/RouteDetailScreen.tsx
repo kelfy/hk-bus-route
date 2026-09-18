@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
-import { fixtureRoutes, fixtureRouteStops, fixtureStops } from '../../data/repositories/fixtureStaticData';
+import { useCatalogue } from '../app/useCatalogue';
 import { canonicalRouteStops, routeBounds, type RouteMapStop } from '../../domain/routeMap';
 import { toGeoJSON } from '../../domain/mapStops';
 import type { Route } from '../../domain/models';
@@ -10,27 +10,29 @@ import { OperatorChip } from '../../ui/OperatorChip';
 import { usePalette } from '../../ui/theme';
 import { radius } from '../../ui/tokens/space';
 import { useAppStore } from '../app/store';
-import { AppButton, AppCard, AppPage, AppText } from '../app/ui';
+import { AppButton, AppCard, AppPage, AppText, EtaSkeleton } from '../app/ui';
 import { StopMap } from '../nearby/StopMap';
 import type { CameraTarget } from '../nearby/mapStyle';
 import { RouteArrivals } from './RouteArrivals';
 export function RouteDetailScreen({ id }: { id: string }) {
-  const lang = useAppStore(state => state.lang); const route = fixtureRoutes.find(route => route.id === id);
-  const joins = fixtureRouteStops.filter(item => item.routeId === id);
-  if (!route || !joins.length) return <AppPage title={route ? `${route.code} · ${route.destination[lang]}` : copy(lang, 'demoRoute')}><AppCard><AppText muted>{copy(lang, 'appRouteUnavailable')}</AppText></AppCard></AppPage>;
+  const lang = useAppStore(state => state.lang); const catalogue = useCatalogue();
+  if (!catalogue.ready) return <AppPage title={copy(lang, 'demoRoute')}><EtaSkeleton /></AppPage>;
+  const route = catalogue.routes.find(route => route.id === id);
+  const joins = catalogue.routeStops.filter(item => item.routeId === id);
+  if (!route || !joins.length) return <AppPage title={route ? `${route.code} · ${route.destination[lang]}` : copy(lang, 'demoRoute')}><AppCard><AppText muted>{copy(lang, catalogue.metadata.emptyRouteIds.includes(id) ? 'appRouteEmpty' : 'appRouteUnavailable')}</AppText></AppCard></AppPage>;
   return <MappedRoute key={route.id} route={route} />;
 }
 function MappedRoute({ route }: { route: Route }) {
-  const lang = useAppStore(state => state.lang); const p = usePalette();
-  const stops = useMemo(() => canonicalRouteStops(route.id, fixtureRouteStops, fixtureStops), [route.id]); const bounds = useMemo(() => routeBounds(stops), [stops]); const data = useMemo(() => toGeoJSON(stops), [stops]);
+  const catalogue = useCatalogue(); const lang = useAppStore(state => state.lang); const p = usePalette();
+  const stops = useMemo(() => canonicalRouteStops(route.id, catalogue.routeStops, catalogue.stops), [route.id, catalogue.routeStops, catalogue.stops]); const bounds = useMemo(() => routeBounds(stops), [stops]); const data = useMemo(() => toGeoJSON(stops), [stops]);
   const [selectedId, setSelectedId] = useState<string>(); const [expandedId, setExpandedId] = useState<string>(); const [error, setError] = useState(false); const [reset, setReset] = useState(0); const [target, setTarget] = useState<CameraTarget>();
   const camera = useMemo(() => target ?? { longitude: (bounds[0] + bounds[2]) / 2, latitude: (bounds[1] + bounds[3]) / 2, zoom: 11, revision: 0 }, [target, bounds]);
   const selected = stops.find(stop => stop.id === selectedId); const list = useRef<ScrollView>(null); const positions = useRef<Record<string, number>>({});
   const selectPin = (id: string) => { if (!stops.some(stop => stop.id === id)) return; setSelectedId(id); setExpandedId(id); list.current?.scrollTo({ y: positions.current[id] ?? 0, animated: false }); };
   const selectRow = (stop: RouteMapStop) => { setSelectedId(stop.id); setExpandedId(current => current === stop.id ? undefined : stop.id); setTarget(current => ({ longitude: stop.longitude, latitude: stop.latitude, zoom: 16, revision: (current?.revision ?? 0) + 1 })); };
-  const alternate = fixtureRoutes.find(item => item.operator === route.operator && item.code === route.code && item.serviceType === route.serviceType && item.direction !== route.direction && fixtureRouteStops.some(join => join.routeId === item.id));
+  const alternate = catalogue.routes.find(item => item.operator === route.operator && item.code === route.code && item.serviceType === route.serviceType && item.direction !== route.direction && catalogue.routeStops.some(join => join.routeId === item.id));
   return <AppPage title={`${route.code} · ${route.destination[lang]}`}>
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><OperatorChip operator={route.operator} /><View style={{ flex: 1 }} /><AppButton onPress={() => { setTarget(undefined); setReset(value => value + 1); }}><AppText size={13}>{copy(lang, 'routeFit')}</AppText></AppButton></View>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><OperatorChip operator={route.operator} />{route.serviceType !== undefined && route.serviceType !== 1 && <AppText size={13} muted>{copy(lang, 'appSpecialService', { number: route.serviceType })}</AppText>}<View style={{ flex: 1 }} /><AppButton onPress={() => { setTarget(undefined); setReset(value => value + 1); }}><AppText size={13}>{copy(lang, 'routeFit')}</AppText></AppButton></View>
     {alternate && <AppButton onPress={() => router.replace({ pathname: '/route/[id]', params: { id: alternate.id } })}><AppText size={13}>{`${copy(lang, 'appSwitchDirection')} ${alternate.destination[lang]}`}</AppText></AppButton>}
     <AppText size={13} muted>{copy(lang, 'routeHint')}</AppText>
     <View style={{ height: 320, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>
@@ -47,10 +49,10 @@ function MappedRoute({ route }: { route: Route }) {
           <View style={{ position: 'absolute', left: 5, top: 35, width: 6, height: 6, borderRadius: 3, backgroundColor: selectedId === stop.id ? p.accent : p.textSecondary }} />
         </View>
         <View style={{ marginLeft: 32, gap: 12 }}><Pressable accessibilityRole="button" accessibilityLabel={`${stop.seq} ${stop.names[lang]}`} accessibilityState={{ expanded: expandedId === stop.id, selected: selectedId === stop.id }} onPress={() => selectRow(stop)} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 }}><AppText size={13}>{stop.seq}</AppText><View style={{ flex: 1 }}><AppText>{stop.names[lang]}</AppText></View></Pressable>
-          {expandedId === stop.id && <RouteArrivals stop={fixtureStops.find(item => item.id === `${stop.operator.toLowerCase()}:${stop.sourceId}`)!} route={route} sequence={stop.seq} />}
+          {expandedId === stop.id && <RouteArrivals stop={catalogue.stops.find(item => item.id === `${stop.operator.toLowerCase()}:${stop.sourceId}`)!} route={route} sequence={stop.seq} />}
         </View>
       </View>)}
     </ScrollView>
-    <AppText size={11} muted>{copy(lang, 'appCatalogue')}</AppText>
+    <AppText size={11} muted>{copy(lang, catalogue.metadata.coverage === 'production' ? 'appProductionCatalogue' : 'appCatalogue')}</AppText>
   </AppPage>;
 }

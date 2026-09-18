@@ -54,7 +54,7 @@ A11 座標及次序的擷取紀錄在 `fixtures/ctb_a11/capture-index.json`。�
 
 `/` Home、`/search`、`/route/{canonical_id}`、`/stop/{provider:stop}`、`/settings`、`/about` 已接上正式模型與 repository。預設 live API，可在 Settings 明確切換 captured samples；兩種模式分開 query cache，絕不在 live 失敗時偷換成 fixtures。樣本時鐘固定 2026-09-17 13:37 HKT，KMB 1A 去程展示 4/12/19 分。
 
-Home 每組只顯示下一班，Stop Detail 每組最多三班（含 hero）。部分城巴路線失敗時保留該組之前的原始 ETA／timestamp；全組失敗保留 cache 並顯示 service-error，不宣稱装置離線。foreground / focused 查詢每 30 秒刷新；原生 AppState 暫停／取消。釘選在原生使用 SQLite，Web preview 使用版本化 localStorage；重新載入保留釘選及排序，清空釘選不會重建預設清單，已移除站頭的 ID 不會被刪除。語言／外觀／模式暫時仍在記憶體；完整 production static bootstrap 待 T1.5。原生 SQLite bridge 尚未在裝置驗證。
+Home 每組只顯示下一班，Stop Detail 每組最多三班（含 hero）。部分城巴路線失敗時保留該組之前的原始 ETA／timestamp；全組失敗保留 cache 並顯示 service-error，不宣稱装置離線。foreground / focused 查詢每 30 秒刷新；原生 AppState 暫停／取消。釘選在原生使用 SQLite，Web preview 使用版本化 localStorage；重新載入保留釘選及排序，清空釘選不會重建預設清單，已移除站頭的 ID 不會被刪除。語言／外觀／模式暫時仍在記憶體；正式畫面已使用完整 production bootstrap，前景每日更新及取消／重試流程見 STATIC-IMPORT.md。原生 SQLite bridge 尚未在裝置驗證。
 
 釘選驗證（2026-09-19）：Node SQLite 實際資料庫關閉再開、交易 rollback、future-version rejection；Web 車站頁取消釘選 → reload 按鈕仍顯示「釘選車站」，再次釘選後 Home 顯示該站。Storage 寫入失敗會顯示今次使用 warning。174 tests，typecheck/lint 及 Web/iOS/Android export 通過。
 
@@ -73,3 +73,9 @@ Connectivity is read/listened through expo-network (only connection state; no IP
 `/route/[id]` now embeds the existing interactive map directly for every captured route sequence. Pin or row selection synchronises the numbered station occurrence; row selection zooms to the real coordinates. The lower list retains the mint 2 pt timeline / 6 pt dots. An expanded occurrence mounts one repository query, matches exact route ID and stop sequence and shows up to three parsed estimates. It does not fetch every station just by opening the map. CTB 1 has a direction switch; unavailable sequences are explicitly reported.
 
 Web verified: formal A11 inbound lists all 22 stations; airport row selection zooms and shows API estimates (17 / 37 minutes observed, provider returned two). Collapse then tapping the map marker expands that same airport occurrence. No third estimate is invented. Fixture 1A tests assert 4 / 12 / 19, reject another occurrence, and suppress stale countdowns. 203 tests, typecheck/lint and all-platform export pass. Native map gestures/development build remain unverified. `/demo/route` retains its explicit synthetic ETA demonstrations.
+
+### Complete production catalogue and widget preparation
+
+Formal screens seed a separate validated production bundle: 2,412 bus variants, 9,325 stop IDs and 53,569 occurrences. SQLite/IndexedDB persists current/previous snapshots; foreground checks refresh versions after 05:00 HKT, using resumable bounded imports. Settings exposes retry while retaining usable data. Home only subscribes/polls for cards intersecting its scroll viewport. Search labels KMB special service variants. Source-empty CTB directions show an explicit no-stop-data state, rather than pretending an incomplete import.
+
+Web checked KMB 2 search → 18-stop map → selected first station, with two live estimates (25 / 45 minutes observed). Citybus joint-service empty-string ETA rows were captured and validated; remarks survive and unknown arrivals render —. iOS widgets have an isolated layout, foreground bridge and tested stale/expiry timelines; native build/home-screen validation is pending an explicit independent bundle ID. Original /demo screens continue using their labelled fixture/synthetic demonstrations.

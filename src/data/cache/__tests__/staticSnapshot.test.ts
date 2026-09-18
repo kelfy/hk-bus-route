@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
+import { developmentCatalogue } from '../../repositories/staticCatalogue';
 import { fixtureRoutes } from '../../repositories/fixtureStaticData';
 import { SqlStaticSnapshot, staticSnapshotSchema } from '../staticSnapshot';
 import { developmentSnapshot, sqliteConnection } from './staticHelpers';
@@ -39,4 +40,10 @@ describe('validated static snapshots', () => {
     const derived = { ...source, routes: [...source.routes, extra], metadata: { ...source.metadata, coverage: 'production' } };
     expect(() => staticSnapshotSchema.parse(derived)).toThrow('Incomplete'); expect(staticSnapshotSchema.parse({ ...derived, metadata: { ...derived.metadata, emptyRouteIds: [extra.id] } })).toBeDefined();
   });
+});
+
+it('seeds the full captured development catalogue across batch boundaries without dropping rows', async () => {
+  const db = new DatabaseSync(':memory:'); const repository = new SqlStaticSnapshot(sqliteConnection(db));
+  try { await repository.initialise(); await repository.replace(developmentCatalogue); const restored = await repository.load(); expect(restored?.stops).toHaveLength(developmentCatalogue.stops.length); expect(restored?.routes).toHaveLength(developmentCatalogue.routes.length); for (const index of [0, 199, 200, developmentCatalogue.stops.length - 1]) expect(restored?.stops.find(stop => stop.id === developmentCatalogue.stops[index].id)).toEqual(developmentCatalogue.stops[index]); expect((await repository.metadata())?.version).toBe(developmentCatalogue.metadata.version); }
+  finally { db.close(); }
 });

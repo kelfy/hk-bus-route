@@ -50,6 +50,10 @@ describe('T0.5 operator parsing, offline captured payloads', () => {
     expect(() => ctb.parse(rawCtb, { stopId: '001028' })).toThrow(AdapterError);
     expect(() => ctb.parse(rawCtb, { stopId: '001027', routeCode: '2' })).toThrow(AdapterError);
   });
+  it('preserves captured Citybus joint-service empty estimates and remarks', () => {
+    const captured = fixture('ctb_eta_111_joint.json'); const etas = ctb.parse(captured, { stopId: '001027', routeCode: '111' }); expect(etas).toHaveLength(3); expect(etas.filter(eta => eta.arrivalAt === null)).toHaveLength(2); expect(etas[0].remark?.tc).toBe('九巴時段'); expect(etas[0].remark?.en).toBe('KMB Cycle'); expect(countdown(etas[0], new Date('2026-09-19T05:49:19+08:00'))).toBeNull(); expect(etas[2].arrivalAt).toBe('2026-09-19T06:30:00.000+08:00');
+    for (const eta of [' ', 'unknown', 0]) expect(() => ctb.parse({ ...rawCtb, data: [{ ...rawCtb.data[0], eta }] }, { stopId: '001027' })).toThrow(AdapterError);
+  });
   it('normalises MTR server time to HKT, preserves published ttnt/time and filters valid=N', () => {
     const etas = mtr.parse(rawMtr, mtrContext); expect(etas).toHaveLength(8); expect(etas[0].reportedMinutes).toBe(5); expect(etas[0].arrivalAt).toBe('2026-09-17T13:42:07+08:00');
     expect(etas[0].observedAt).toBe('2026-09-17T13:37:07+08:00'); expect(etas[0].routeId).toBe('mtr:TML:UP:TUM');

@@ -26,6 +26,11 @@ describe('resumable static import', () => {
     const completedCalls = vi.mocked(source.routeStops).mock.calls.filter(([route]) => route.id === 'kmb:1A:O:1').length;
     failed = false; await importStaticSnapshot(source, journal, target, options); expect(source.routes).toHaveBeenCalledTimes(2); expect(source.kmbStops).toHaveBeenCalledOnce(); expect(vi.mocked(source.routeStops).mock.calls.filter(([route]) => route.id === 'kmb:1A:O:1')).toHaveLength(completedCalls);
   });
+  it('prunes only after promotion and preserves a committed snapshot if maintenance fails', async () => {
+    const first = setup(); first.journal.retainRun = vi.fn(async () => { expect((await first.target.load())?.metadata.version).toBe(`v1:fixtures:${staticVersion(options.now)}`); throw new Error('Maintenance failed'); });
+    expect((await importStaticSnapshot(first.source, first.journal, first.target, options)).metadata.version).toBe(`v1:fixtures:${staticVersion(options.now)}`); expect(first.journal.retainRun).toHaveBeenCalledOnce();
+    const second = setup(); second.journal.retainRun = vi.fn(); second.target.replace = async () => { throw new Error('Promotion failed'); }; await expect(importStaticSnapshot(second.source, second.journal, second.target, options)).rejects.toThrow('Promotion failed'); expect(second.journal.retainRun).not.toHaveBeenCalled();
+  });
   it('limits each network phase to three concurrent tasks', async () => {
     const { source, journal, target } = setup(); let active = 0; let maximum = 0; const fetch = source.routeStops;
     source.routeStops = async route => { active++; maximum = Math.max(maximum, active); await new Promise(resolve => setTimeout(resolve, 2)); const result = await fetch(route); active--; return result; };
@@ -40,7 +45,7 @@ describe('resumable static import', () => {
   });
   it('stores restart journals in actual SQLite without mixing fixture/live runs', async () => {
     const db = new DatabaseSync(':memory:'); const sql = sqliteConnection(db);
-    try { await new SqlStaticSnapshot(sql).initialise(); const journal = new SqlImportJournal(sql); await journal.save('v1:fixtures:2026-09-19', 'routes', [{ preserved: 'unknown JSON, validated on resume' }]); expect(await new SqlImportJournal(sql).load('v1:fixtures:2026-09-19', 'routes')).toEqual([{ preserved: 'unknown JSON, validated on resume' }]); expect(await journal.load('v1:live:2026-09-19', 'routes')).toBeUndefined(); }
+    try { await new SqlStaticSnapshot(sql).initialise(); const journal = new SqlImportJournal(sql); await journal.save('v1:fixtures:2026-09-19', 'routes', [{ preserved: 'unknown JSON, validated on resume' }]); expect(await new SqlImportJournal(sql).load('v1:fixtures:2026-09-19', 'routes')).toEqual([{ preserved: 'unknown JSON, validated on resume' }]); expect(await journal.load('v1:live:2026-09-19', 'routes')).toBeUndefined(); await journal.save('v1:fixtures:2026-09-18', 'routes', []); await journal.retainRun('v1:fixtures:2026-09-19'); expect(await journal.load('v1:fixtures:2026-09-18', 'routes')).toBeUndefined(); expect(await journal.load('v1:fixtures:2026-09-19', 'routes')).toBeDefined(); }
     finally { db.close(); }
   });
 });
