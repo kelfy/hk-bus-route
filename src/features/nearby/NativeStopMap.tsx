@@ -9,7 +9,8 @@ TransformRequestManager.addHeader({ id: 'hktransit-user-agent', match: '^https:/
 export function NativeStopMap(props: StopMapProps) {
   const initialCamera = useRef(props.camera);
   const camera = useRef<CameraRef>(null); const source = useRef<GeoJSONSourceRef>(null);
-  useEffect(() => { if (props.routeBounds && props.camera === initialCamera.current) return; camera.current?.jumpTo({ center: [props.camera.longitude, props.camera.latitude], zoom: props.camera.zoom }); }, [props.camera, props.routeBounds]);
+  const { longitude, latitude, zoom, revision } = props.camera; const hasRouteBounds = !!props.routeBounds;
+  useEffect(() => { if (hasRouteBounds && longitude === initialCamera.current.longitude && latitude === initialCamera.current.latitude && zoom === initialCamera.current.zoom && revision === initialCamera.current.revision) return; camera.current?.jumpTo({ center: [longitude, latitude], zoom }); }, [longitude, latitude, zoom, revision, hasRouteBounds]);
   return <Map style={{ flex: 1 }} mapStyle={mapStyle} dragPan touchZoom onDidFinishLoadingMap={props.onReady} onDidFailLoadingMap={props.onError} onRegionDidChange={event => {
     const [west, south, east, north] = event.nativeEvent.bounds; props.onBounds({ west, south, east, north });
   }}>

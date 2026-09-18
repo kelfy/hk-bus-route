@@ -63,7 +63,9 @@ export function StopMap(props: StopMapProps) {
     const observer = new ResizeObserver(() => map.resize()); observer.observe(container.current);
     return () => { observer.disconnect(); instance.current = null; map.remove(); };
   }, []);
-  useEffect(() => { instance.current?.jumpTo({ center: [props.camera.longitude, props.camera.latitude], zoom: props.camera.zoom }); }, [props.camera]);
+  const { longitude, latitude, zoom, revision } = props.camera;
+  useEffect(() => { instance.current?.jumpTo({ center: [longitude, latitude], zoom }); }, [longitude, latitude, zoom, revision]);
+  useEffect(() => { const source = instance.current?.getSource<GeoJSONSource>('stops'); source?.setData(props.data ?? stopGeoJSON); }, [props.data]);
   useEffect(() => { const map = instance.current; if (map?.getLayer('selected-stop')) map.setFilter('selected-stop', ['==', ['get', 'id'], props.selectedId ?? '']); }, [props.selectedId]);
   return <div ref={container} aria-label={props.accessibilityLabel} role="region" style={{ width: '100%', height: '100%', touchAction: 'none' }} />;
 }

@@ -18,7 +18,7 @@ export function RouteArrivals({ stop, route, sequence }: { stop: Stop; route: Ro
   return <View style={{ gap: 12 }}>
     <AppText size={11} muted>{copy(lang, query.mode === 'fixtures' ? 'appSample' : 'appRefreshCadence')}</AppText>
     {query.mode === 'live' && !query.online && <AppText size={13} muted>{copy(lang, query.data ? 'demoSaved' : 'appOfflineFirst')}</AppText>}
-    {query.isPending && !query.isError && (query.online || query.mode === 'fixtures') && <EtaSkeleton />}
+    {!query.data && query.isPending && !query.isError && (query.online || query.mode === 'fixtures') && <EtaSkeleton />}
     {(query.isError || !!query.data?.failures.length) && <><AppText size={13} warn>{copy(lang, query.data ? 'appServiceSaved' : 'appServiceError')}</AppText><AppButton onPress={() => void query.refetch()}><AppText size={13}>{copy(lang, 'appRetry')}</AppText></AppButton></>}
     <ServiceNotices services={query.data?.services.filter(service => service.routeId === route.id && service.stopSequence === sequence)} />
     {group ? <><AppText size={13} muted>{copy(lang, 'nextThree')}</AppText>{group.arrivals.slice(0, 3).map(eta => <View key={eta.arrivalSequence}><AppText size={11} muted>{copy(lang, 'arrivalNumber', { number: eta.arrivalSequence })}</AppText><EtaRow eta={eta} now={query.now} /></View>)}{first && <FreshnessLine ageSeconds={first.dataTimestamp === null ? null : (query.now.getTime() - timestampMillis(first.dataTimestamp)) / 1000} lang={lang} />}</> : query.data && !query.isError ? <AppText muted>{copy(lang, 'demoNoService')}</AppText> : null}

@@ -35,7 +35,7 @@ function LoadedStop({ stop, routeId, sequence }: { stop: Stop; routeId?: string;
     <ScrollView refreshControl={<RefreshControl refreshing={query.isRefetching} onRefresh={() => void query.refetch()} tintColor={p.accent} />} contentContainerStyle={{ padding: space.gutter, gap: space.sectionGap, width: '100%', maxWidth: space.maxContentWidth, alignSelf: 'center', paddingBottom: space.bottomInset }}>
       {cacheError && <AppText size={13} warn>{copy(lang, 'appCacheSaveError')}</AppText>}
       {transport === 'live' && !query.online && <AppText size={13} muted>{copy(lang, query.data ? 'demoSaved' : 'appOfflineFirst')}</AppText>}
-      {query.isPending && !query.isError && query.online && <EtaSkeleton />}
+      {!query.data && query.isPending && !query.isError && query.online && <EtaSkeleton />}
       {(query.isError || !!query.data?.failures.length) && <AppCard><AppText size={13} warn>{copy(lang, query.data ? 'appServiceSaved' : 'appServiceError')}</AppText><AppButton onPress={() => void query.refetch()}><AppText>{copy(lang, 'appRetry')}</AppText></AppButton></AppCard>}
       <ServiceNotices services={query.data?.services} />
       {hero ? <AppCard><View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><Pressable accessibilityRole="button" accessibilityLabel={hero.routeCode} onPress={() => router.push({ pathname: '/route/[id]', params: { id: hero.routeId } })}><RoutePill code={hero.routeCode} /></Pressable><View style={{ flex: 1 }} /><Countdown minutes={countdown(hero, query.now)} lang={lang} /></View><AppText>{hero.destination[lang]}</AppText>{hero.remark?.[lang] && <AppText size={13} warn>{hero.remark[lang]}</AppText>}

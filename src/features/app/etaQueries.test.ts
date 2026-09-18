@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import { etaQueryOptions, GroupServiceError, mergePartialResult } from './etaQueries';
 import { fixtureEtaRepository } from '../../data/repositories/fixtureEtaRepository';
 import type { EtaRepositoryResult } from '../../data/repositories/etaRepository';
@@ -14,6 +14,20 @@ it('preserves last-good data on a failed update rather than replacing it with em
   vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(new Response('{}', { status: 404 })));
   await expect(client.fetchQuery({ ...options, staleTime: 0 })).rejects.toBeInstanceOf(GroupServiceError);
   expect(client.getQueryData<EtaRepositoryResult>(options.queryKey)?.etas).toEqual(last.etas); client.clear();
+});
+it('keeps arrivals available throughout a background refresh and replaces them only when it completes', async () => {
+  const client = new QueryClient(); const previous = await fixtureEtaRepository.fetchEtaForStop('KMB', 'A3ADFCDF8487ADB9');
+  const options = etaQueryOptions('KMB', 'A3ADFCDF8487ADB9', 'live'); client.setQueryData(options.queryKey, previous);
+  let complete!: (result: EtaRepositoryResult) => void;
+  const response = new Promise<EtaRepositoryResult>(resolve => { complete = resolve; });
+  const observer = new QueryObserver(client, { ...options, enabled: false, queryFn: () => response });
+  const unsubscribe = observer.subscribe(() => {});
+  try {
+    const refresh = observer.refetch();
+    expect(observer.getCurrentResult()).toMatchObject({ data: previous, isFetching: true, isPending: false });
+    const next = { ...previous, etas: previous.etas.slice(1) }; complete(next); await refresh;
+    expect(observer.getCurrentResult()).toMatchObject({ data: next, isFetching: false, isPending: false });
+  } finally { unsubscribe(); client.clear(); }
 });
 it('retains only failed occurrence estimates during a partial Citybus update, preserving their timestamps', async () => {
   const previous = await fixtureEtaRepository.fetchEtaForStop('CTB', '001027');

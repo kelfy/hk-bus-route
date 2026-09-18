@@ -6,7 +6,7 @@ import { fixtureRoutes, fixtureStops } from '../../data/repositories/fixtureStat
 vi.mock('react-native', async () => import('react-native-web'));
 vi.mock('react-native-safe-area-context', async () => ({ SafeAreaView: (await import('react-native-web')).View }));
 vi.mock('expo-router', () => ({ router: { push: vi.fn() } }));
-const query = vi.hoisted(() => ({ data: undefined as unknown, now: new Date('2026-09-17T13:37:00+08:00'), mode: 'fixtures', online: true, isPending: false, isError: false, refetch: vi.fn() }));
+const query = vi.hoisted(() => ({ data: undefined as unknown, now: new Date('2026-09-17T13:37:00+08:00'), mode: 'fixtures', online: true, isPending: false, isFetching: false, isError: false, refetch: vi.fn() }));
 vi.mock('../app/useEta', () => ({ useEta: () => query }));
 const { RouteArrivals } = await import('./RouteArrivals');
 function render(sequence = 1) { return renderToStaticMarkup(createElement(RouteArrivals, { stop: fixtureStops.find(stop => stop.id === 'kmb:A3ADFCDF8487ADB9')!, route: fixtureRoutes.find(route => route.id === 'kmb:1A:O:1')!, sequence })); }
@@ -16,3 +16,8 @@ it('expands only the selected route occurrence and uses three parsed estimates',
   expect(render(2)).not.toContain('aria-label="4 分"');
 });
 it('suppresses stale estimates in the route expansion too', () => { query.now = new Date('2026-09-17T13:40:00+08:00'); const html = render(); expect(html).toContain('aria-label="顯示已儲存資料"'); expect(html).not.toContain('aria-label="4 分"'); });
+it('keeps the expanded three arrivals visible while their background request is in flight', async () => {
+  query.data = await fixtureEtaRepository.fetchEtaForStop('KMB', 'A3ADFCDF8487ADB9'); query.now = new Date(fixtureClock);
+  const settled = render(); query.isFetching = true;
+  try { expect(render()).toBe(settled); } finally { query.isFetching = false; }
+});
