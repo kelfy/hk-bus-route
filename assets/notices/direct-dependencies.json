@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "direct-npm-dependencies",
-  "lockHash": "eabb77337e8f199cdcf66a1e58e5ecfc16b192bfcae54ce4df638d9852d4e5ca",
+  "lockHash": "9e39f9d2470d5f5979e53c8315544b834463945a7878448ed48df8d31a1f6d42",
   "entries": [
     {
       "id": "1543569e631c3505",
@@ -76,6 +76,19 @@
       "id": "f0ff5315ff9725d7",
       "name": "expo-constants",
       "version": "57.0.18",
+      "license": "MIT",
+      "source": "https://github.com/expo/expo",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "text": "The MIT License (MIT)\n\nCopyright (c) 2015-present 650 Industries, Inc. (aka Expo)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ]
+    },
+    {
+      "id": "815573c78b66d8d9",
+      "name": "expo-crypto",
+      "version": "57.0.3",
       "license": "MIT",
       "source": "https://github.com/expo/expo",
       "notices": [

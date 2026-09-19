@@ -167,6 +167,11 @@ logs exclude path/query/provider payloads.
 
 ### B0.6 — App proxy adapter
 
+**Download verifier implemented locally 2026-09-19:** HTTPS/local-development origin policy,
+strict manifest, exact UTF-8 byte length, Expo SHA-256, full `StaticSnapshot` Zod validation and
+manifest/snapshot identity checks. Offline tests cover size, digest, schema and identity corruption.
+Transport configuration, 304 handling, atomic storage wiring and deployed integration remain open.
+
 Add explicit `direct | proxy` configuration and manifest/snapshot download. Validate digest and Zod
 before atomic promotion. Do not silently call providers if proxy mode fails. Offline tests cover 304,
 bad digest, bad schema, rollback, ETA partial errors and last-good cache behaviour.
