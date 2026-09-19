@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Fixture search, route map and next-three arrivals
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: home-search
+- tapOn:
+    id: home-search
+- assertVisible:
+    id: search-input
+- tapOn:
+    id: search-input
+- inputText: "1A"
+- assertVisible:
+    id: "search-result-route-kmb:1A:O:1"
+- tapOn:
+    id: "search-result-route-kmb:1A:O:1"
+- assertVisible:
+    id: route-map
+- assertVisible:
+    id: route-stop-1
+- tapOn:
+    id: route-stop-1
+- assertVisible:
+    id: route-arrivals-1
+- assertVisible: "之後三班到站估計"
+- assertVisible: "第 3 班"
+- tapOn: "車站詳情"
+- assertVisible: "之後三班到站估計"
+- assertVisible:
+    id: stop-refresh
+- assertVisible:
+    id: stop-pin

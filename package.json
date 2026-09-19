@@ -60,7 +60,8 @@
     "capture:production": "node scripts/capture-production.mjs",
     "worker:typecheck": "WRANGLER_SEND_METRICS=false wrangler types worker/worker-configuration.d.ts --config worker/wrangler.jsonc --check && tsc -p worker/tsconfig.json --noEmit",
     "worker:test": "vitest run --config worker/vitest.config.mts",
-    "worker:dev": "WRANGLER_SEND_METRICS=false wrangler dev --config worker/wrangler.jsonc"
+    "worker:dev": "WRANGLER_SEND_METRICS=false wrangler dev --config worker/wrangler.jsonc",
+    "maestro:validate": "node scripts/validate-maestro.mjs"
   },
   "private": true
 }

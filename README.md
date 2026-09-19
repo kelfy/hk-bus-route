@@ -18,6 +18,9 @@ npm start
 `npm run ios` / `npm run android` launch available simulators. `npm run smoke` manually validates 13
 official live endpoints, including the MTR bus POST API; unit tests remain offline. Fixture replacement
 requires the explicit `npm run smoke -- --save` form and a subsequent full test run.
+The formal fixture navigation flow is in `.maestro/fixture-route.yaml`; `npm run maestro:validate`
+checks its stable selectors without a simulator. Native execution requires the selected app ID and a
+development build as described in `.maestro/README.md`.
 
 Read docs/SPEC.md first for implementation authority, then AGENTS.md, API-CONTRACTS.md and DESIGN.md.
 Fixtures are captured test examples, never the production bootstrap snapshot. Live ETA polling runs
