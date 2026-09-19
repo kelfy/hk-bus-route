@@ -36,8 +36,9 @@ npm run worker:test
 npm run worker:dev
 ```
 
-`EXPO_PUBLIC_BACKEND_URL` is an explicit opt-in. Leave it unset until a deployed Worker and R2 snapshot
-pass the B0.7 rollback/integration checks. Proxy failure never silently falls back to direct providers.
+`EXPO_PUBLIC_BACKEND_URL` is an explicit catalogue-and-ETA proxy opt-in. Leave it unset until a
+deployed Worker and R2 snapshot pass the B0.7 rollback/integration checks. Proxy failure never
+silently falls back to direct providers.
 No Cloudflare resource has been created or deployed from this repository yet.
 
 The iOS widget still needs an owner-selected independent bundle ID and simulator/device acceptance.

@@ -183,6 +183,8 @@ manifest/snapshot identity checks. Offline tests cover size, digest, schema and 
 `EXPO_PUBLIC_BACKEND_URL` now selects proxy refresh explicitly, skips an already-current manifest,
 promotes only after full verification and never falls back to direct providers on failure. Manifest
 ETags are retained for later foreground checks, and a 304 skips parsing and snapshot download.
+The same opt-in selects the Worker ETA endpoint: canonical output, query identity and failure codes
+are validated before entering TanStack Query, and errors never trigger direct provider fallback.
 Deployed integration remains open; unset builds retain the current direct beta mode.
 
 Add explicit `direct | proxy` configuration and manifest/snapshot download. Validate digest and Zod

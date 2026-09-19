@@ -41,3 +41,9 @@ it('uses the active catalogue for Citybus occurrence fan-out rather than the dev
   const client = new QueryClient(); const options = etaQueryOptions('CTB', airport.id, 'live', undefined, catalogue);
   await expect(client.fetchQuery(options)).rejects.toBeInstanceOf(GroupServiceError); expect(fetcher).toHaveBeenCalled(); expect(fetcher.mock.calls.every(([url]) => String(url).endsWith('/A11'))).toBe(true); client.clear();
 });
+it('uses only the configured proxy in proxy mode and never falls back to an operator endpoint', async () => {
+  const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response('{}', { status: 404 })); vi.stubGlobal('fetch', fetcher);
+  const client = new QueryClient(); const options = etaQueryOptions('KMB', 'A3ADFCDF8487ADB9', 'live', undefined, undefined, 'https://transit.example/');
+  await expect(client.fetchQuery(options)).rejects.toMatchObject({ code: 'HTTP', status: 404 });
+  expect(fetcher).toHaveBeenCalledOnce(); expect(fetcher.mock.calls[0][0]).toBe('https://transit.example/v1/eta/KMB/A3ADFCDF8487ADB9'); client.clear();
+});

@@ -15,7 +15,7 @@ export type ProxyHasher = (text: string) => Promise<string>;
 export interface ProxyCatalogueOptions extends HttpOptions { hasher?: ProxyHasher; currentVersion?: string; manifestEtag?: string }
 export interface ProxyCatalogueUpdate { snapshot: StaticSnapshot | null; manifestEtag?: string }
 
-function endpoint(baseUrl: string): URL {
+export function proxyOrigin(baseUrl: string): URL {
   const url = new URL(baseUrl); const local = (url.hostname === 'localhost' || url.hostname === '127.0.0.1') && url.protocol === 'http:';
   if ((!local && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash || url.pathname !== '/') throw new AdapterError('INVALID_PAYLOAD', 'Invalid proxy origin');
   return url;
@@ -27,7 +27,7 @@ function invalid(message: string): never { throw new AdapterError('INVALID_PAYLO
 
 /** Downloads an immutable Worker snapshot and proves bytes, digest, identity and the complete app schema. */
 export async function fetchProxyCatalogueUpdate(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<ProxyCatalogueUpdate> {
-  const origin = endpoint(baseUrl); const response = await requestConditionalJson(new URL('/v1/catalogue/manifest', origin).toString(), proxyManifestSchema, options.manifestEtag, options);
+  const origin = proxyOrigin(baseUrl); const response = await requestConditionalJson(new URL('/v1/catalogue/manifest', origin).toString(), proxyManifestSchema, options.manifestEtag, options);
   if (response.notModified) return { snapshot: null, manifestEtag: response.etag };
   const manifest = response.data;
   if (!manifest) return invalid('Proxy manifest response is empty');
