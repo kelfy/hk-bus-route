@@ -1,12 +1,16 @@
 import { parseManifest, shaPattern, versionPattern, type CatalogueBucket } from './catalogue';
+import { aggregateEta, EtaAggregationError, loadActiveSnapshot, type EtaCacheStore } from './etaAggregation';
 
 export interface WorkerEnv {
   ALLOWED_ORIGINS: string;
   VERSION?: { id: string; tag: string; timestamp: string };
   CATALOGUES?: CatalogueBucket;
+  ETA_CACHE?: EtaCacheStore;
+  UPSTREAM_FETCH?: typeof fetch;
+  NOW?: () => number;
 }
 
-interface OperationalLog { op: 'health' | 'preflight' | 'catalogueManifest' | 'catalogueSnapshot' | 'unknown'; status: number; latencyMs: number }
+interface OperationalLog { op: 'health' | 'preflight' | 'catalogueManifest' | 'catalogueSnapshot' | 'eta' | 'unknown'; status: number; latencyMs: number }
 
 const securityHeaders = {
   'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
@@ -79,6 +83,25 @@ async function catalogueSnapshot(request: Request, env: WorkerEnv, requestId: st
   } catch { return errorResponse(request, env, requestId, 503, 'CATALOGUE_UNAVAILABLE', 'Catalogue is unavailable'); }
 }
 
+function platformEtaCache(env: WorkerEnv): EtaCacheStore | undefined {
+  if (env.ETA_CACHE) return env.ETA_CACHE;
+  if (typeof caches === 'undefined') return undefined;
+  return caches.default;
+}
+
+async function etaResponse(request: Request, env: WorkerEnv, requestId: string, operator: string, encodedStopId: string): Promise<Response> {
+  try {
+    let stopId = ''; try { stopId = decodeURIComponent(encodedStopId); } catch { throw new EtaAggregationError('INVALID_REQUEST', 400); }
+    const active = await activeManifest(env); if (!active) throw new EtaAggregationError('CATALOGUE_UNAVAILABLE', 503);
+    const snapshot = await loadActiveSnapshot(env.CATALOGUES, active.manifest);
+    const response = await aggregateEta(operator, stopId, { snapshot, fetcher: env.UPSTREAM_FETCH, cache: platformEtaCache(env), now: env.NOW });
+    const standard = responseHeaders(request, env, requestId); standard.forEach((value, key) => response.headers.set(key, value)); return response;
+  } catch (error) {
+    if (error instanceof EtaAggregationError) return errorResponse(request, env, requestId, error.status, error.code, error.code === 'INVALID_REQUEST' ? 'Invalid request' : error.code === 'SOURCE_UNAVAILABLE' ? 'Source is unavailable' : error.code === 'CATALOGUE_UNAVAILABLE' ? 'Catalogue is unavailable' : 'ETA source is unavailable');
+    return errorResponse(request, env, requestId, 503, 'ETA_UNAVAILABLE', 'ETA is unavailable');
+  }
+}
+
 function writeLog(log: OperationalLog): void {
   console.log(JSON.stringify(log));
 }
@@ -101,6 +124,9 @@ async function handleRequest(request: Request, env: WorkerEnv): Promise<Response
     op = 'catalogueSnapshot'; const encoded = url.pathname.slice('/v1/catalogue/snapshots/'.length, -'.json'.length); let version = '';
     try { version = decodeURIComponent(encoded); } catch { /* Invalid encoded paths stay unavailable. */ }
     response = await catalogueSnapshot(request, env, requestId, version);
+  } else if (url.pathname.startsWith('/v1/eta/')) {
+    op = 'eta'; const parts = url.pathname.slice('/v1/eta/'.length).split('/');
+    response = parts.length === 2 && parts.every(Boolean) ? await etaResponse(request, env, requestId, parts[0], parts[1]) : errorResponse(request, env, requestId, 400, 'INVALID_REQUEST', 'Invalid request');
   } else response = errorResponse(request, env, requestId, 404, 'NOT_FOUND', 'Resource not found');
   writeLog({ op, status: response.status, latencyMs: Math.max(0, Math.round(performance.now() - started)) });
   return response;

@@ -89,6 +89,8 @@ The Worker reads the active static index for occurrence fan-out. Citybus calls r
 three concurrent requests and retain successful route groups when another group fails. Failure codes
 are an allow-list and never include upstream bodies or stack traces. `observedAt` is informational;
 each ETA retains its original `dataTimestamp`/`observedAt` and expiry still follows `SPEC.md` §4.
+The initial bus snapshot enables `KMB`, `CTB` and `MTRBUS`; the reserved rail/LRT/GMB values fail
+closed until those sources have a validated static index in a later phase.
 
 ETA responses use an edge cache no longer than ten seconds and `stale-if-error=120`. The app still
 polls no faster than every 30 seconds. Cache keys contain only public operator/stop identifiers.
@@ -160,6 +162,14 @@ scheduled HKT versioning, R2 staging/read-back/promotion, rollback retention and
 Tests use captured fixtures and injected fetch only.
 
 ### B0.5 — ETA aggregation
+
+**Implemented locally 2026-09-19 for the active bus scope:** the Worker route loads and validates the
+active immutable snapshot, reuses the app's provider parsers/repository, routes KMB stop-wide GETs,
+limits Citybus fan-out to three and uses the official MTR bus POST. Canonical output is validated;
+partial failures use an allow-list. Cache API entries are fresh for ten seconds and retained for a
+120-second stale-if-error window. Cache failure does not hide a valid live response. Offline tests
+cover public cache keys, original timestamps, partial Citybus failure, MTR bus request shape,
+last-good fallback and redacted logs. Deployment integration remains B0.7 owner work.
 
 Implement provider routing, CTB bounded fan-out, MTR bus POST, canonical response validation, partial
 errors and ten-second caching. Tests prove cache keys, original timestamps, stale-if-error and that

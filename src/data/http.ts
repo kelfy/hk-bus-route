@@ -32,13 +32,13 @@ async function attempt(url: string, options: HttpOptions, number: number, format
   try {
     return await Promise.race([stopped, (async () => {
       let response: Response;
-      try { response = await (options.fetcher ?? fetch)(url, { signal: controller.signal, method: options.method, body: options.body, headers: { ...options.headers, Accept: format === 'json' ? 'application/json' : 'text/csv', ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(typeof window === 'undefined' ? { 'User-Agent': 'hkbus-eta/0.1.0' } : {}) } }); }
+      try { response = await (options.fetcher ?? fetch)(url, { signal: controller.signal, method: options.method, body: options.body, headers: { ...options.headers, Accept: format === 'json' ? 'application/json' : 'text/csv', ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(!('window' in globalThis) ? { 'User-Agent': 'hkbus-eta/0.1.0' } : {}) } }); }
       catch (error) { throw new HttpError('NETWORK', 'Provider request failed', number, undefined, { cause: error }); }
       if (!response.ok) return { response, raw: undefined };
       try { const raw: unknown = format === 'json' ? await response.json() : await response.text(); return { response, raw }; }
       catch (error) { throw new HttpError('INVALID_PAYLOAD', 'Provider response is not JSON', number, response.status, { cause: error }); }
     })()]);
-  } finally { clearTimeout(timer); if (abortHandler) options.signal?.removeEventListener('abort', abortHandler); }
+  } finally { if (timer !== undefined) clearTimeout(timer); if (abortHandler) options.signal?.removeEventListener('abort', abortHandler); }
 }
 function retryDelay(response: Response | undefined, attemptNumber: number, options: HttpOptions): number {
   const retryAfter = response?.headers.get('Retry-After');

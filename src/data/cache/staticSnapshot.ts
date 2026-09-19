@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { timestampMillis } from '../../domain/etaTime';
-import type { SqlConnection } from './pinRepository';
+import type { KeyValueStorage, SqlConnection } from './pinRepository';
 const localised = z.object({ tc: z.string(), sc: z.string(), en: z.string() });
 const bus = z.enum(['KMB', 'CTB', 'MTRBUS']);
 const stop = z.object({ id: z.string().regex(/^(kmb|ctb|mtrbus):[^:]+$/), operator: bus, name: localised, lat: z.number().min(-90).max(90), long: z.number().min(-180).max(180) }).refine(item => item.id.startsWith(`${item.operator.toLowerCase()}:`), 'Stop source mismatch');
@@ -73,7 +73,7 @@ export class SqlStaticSnapshot implements StaticSnapshotStorage {
   }
 }
 export class BrowserStaticSnapshot implements StaticSnapshotStorage {
-  constructor(private readonly storage: Pick<Storage, 'getItem' | 'setItem'>, private readonly key = 'hk-transit:static:v1') {}
+  constructor(private readonly storage: KeyValueStorage, private readonly key = 'hk-transit:static:v1') {}
   async load() { const saved = this.storage.getItem(this.key); if (saved === null) return null; const raw: unknown = JSON.parse(saved); return staticSnapshotSchema.parse(raw); }
   async replace(snapshot: StaticSnapshot) { this.storage.setItem(this.key, JSON.stringify(staticSnapshotSchema.parse(snapshot))); }
 }

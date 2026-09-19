@@ -7,6 +7,7 @@ import * as mtrBus from '../adapters/mtrBus';
 import * as lrt from '../adapters/lrt';
 import * as gmb from '../adapters/gmb';
 import type { HttpOptions } from '../http';
+declare const process: { env: { EXPO_PUBLIC_USE_FIXTURES?: string } };
 export type TransportMode = 'live' | 'fixtures';
 export interface GroupFailure { routeId: string; stopSequence: number; error: Error }
 export interface EtaRepositoryResult extends ParsedEtaResponse { mode: TransportMode; failures: GroupFailure[] }

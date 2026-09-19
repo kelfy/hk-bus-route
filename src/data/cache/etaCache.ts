@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { timestampMillis } from '../../domain/etaTime';
 import type { EtaRepositoryResult } from '../repositories/etaRepository';
-import type { SqlConnection } from './pinRepository';
+import type { KeyValueStorage, SqlConnection } from './pinRepository';
 const timestamp = z.string().refine(value => { try { timestampMillis(value); return true; } catch { return false; } }, 'Invalid timestamp');
 const text = z.object({ tc: z.string(), sc: z.string(), en: z.string() });
 const operator = z.enum(['KMB', 'LWB', 'CTB', 'MTRBUS', 'MTR', 'LRT', 'GMB']);
@@ -44,7 +44,7 @@ export class SqlEtaCache implements EtaCacheStorage {
   }
 }
 export class BrowserEtaCache implements EtaCacheStorage {
-  constructor(private readonly storage: Pick<Storage, 'getItem' | 'setItem'>, private readonly key = 'hk-transit:eta:v1') {}
+  constructor(private readonly storage: KeyValueStorage, private readonly key = 'hk-transit:eta:v1') {}
   async load() { const value = this.storage.getItem(this.key); if (value === null) return []; const raw: unknown = JSON.parse(value); return z.array(etaCacheRecordSchema).max(128).parse(raw); }
   async save(record: EtaCacheRecord) { const valid = etaCacheRecordSchema.parse(record); const previous = await this.load(); const key = JSON.stringify(valid.key); const next = [valid, ...previous.filter(item => JSON.stringify(item.key) !== key)].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 128); this.storage.setItem(this.key, JSON.stringify(next)); }
 }

@@ -2,6 +2,7 @@ import { z } from 'zod';
 const pinId = z.string().regex(/^(kmb|ctb|mtrbus|mtr|lrt|gmb):[^:]+$/);
 export const pinListSchema = z.array(pinId).refine(pins => new Set(pins).size === pins.length, 'Duplicate pins');
 export interface PinStorage { load(): Promise<string[] | null>; save(pins: readonly string[]): Promise<void> }
+export interface KeyValueStorage { getItem(key: string): string | null; setItem(key: string, value: string): void }
 export interface SqlConnection {
   execAsync(sql: string): Promise<void>;
   runAsync(sql: string, ...params: (string | number | null)[]): Promise<unknown>;
@@ -35,7 +36,7 @@ export class SqlPinRepository implements PinStorage {
 }
 export const browserPinSchema = z.object({ version: z.literal(1), pins: pinListSchema });
 export class BrowserPinStorage implements PinStorage {
-  constructor(private readonly storage: Pick<Storage, 'getItem' | 'setItem'>, private readonly key = 'hk-transit:pins:v1') {}
+  constructor(private readonly storage: KeyValueStorage, private readonly key = 'hk-transit:pins:v1') {}
   async load(): Promise<string[] | null> { const saved = this.storage.getItem(this.key); if (saved === null) return null; const raw: unknown = JSON.parse(saved); return browserPinSchema.parse(raw).pins; }
   async save(pins: readonly string[]): Promise<void> { this.storage.setItem(this.key, JSON.stringify(browserPinSchema.parse({ version: 1, pins }))); }
 }
