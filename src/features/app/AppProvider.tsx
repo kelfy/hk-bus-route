@@ -9,6 +9,7 @@ import { ThemeProvider, palettes } from '../../ui/theme';
 import { getStaticStorage } from '../../data/cache/staticStorage';
 import { liveStaticSource } from '../../data/repositories/liveStaticSource';
 import { catalogueRefresh } from './catalogueRefresh';
+import { proxyCatalogueRefresh } from './proxyCatalogueRefresh';
 import { loadCatalogue } from '../../data/repositories/loadCatalogue';
 import { developmentCatalogue, productionBootstrap } from '../../data/repositories/staticCatalogue';
 import { getEtaCacheStorage } from '../../data/cache/etaCacheStorage';
@@ -72,7 +73,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let alive = true; let dispose: (() => void) | undefined;
     getStaticStorage('live').then(storage => {
       if (!alive) return;
-      const refresh = catalogueRefresh({ source: liveStaticSource, journal: storage.journal, target: storage.snapshots, now: () => new Date(), foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), onSuccess: catalogue => useAppStore.setState({ catalogue, catalogueError: false }), onError: () => useAppStore.setState({ catalogueError: true }), onProgress: catalogueProgress => useAppStore.setState({ catalogueProgress }), onBusy: catalogueUpdating => useAppStore.setState({ catalogueUpdating, catalogueProgress: undefined }) });
+      const common = { target: storage.snapshots, foreground: () => focusManager.isFocused(), online: () => onlineManager.isOnline(), onSuccess: (catalogue: import('../../data/cache/staticSnapshot').StaticSnapshot) => useAppStore.setState({ catalogue, catalogueError: false }), onError: () => useAppStore.setState({ catalogueError: true }), onBusy: (catalogueUpdating: boolean) => useAppStore.setState({ catalogueUpdating, catalogueProgress: undefined }) };
+      const backend = process.env.EXPO_PUBLIC_BACKEND_URL;
+      const refresh = backend ? proxyCatalogueRefresh({ ...common, baseUrl: backend }) : catalogueRefresh({ ...common, source: liveStaticSource, journal: storage.journal, now: () => new Date(), onProgress: catalogueProgress => useAppStore.setState({ catalogueProgress }) });
       const focus = focusManager.subscribe(() => { void refresh.check(); }); const connection = onlineManager.subscribe(() => { void refresh.check(); });
       dispose = () => { refresh.dispose(); focus(); connection(); }; void refresh.check(retry > 0);
     }).catch(() => { if (alive) useAppStore.setState({ catalogueError: true }); });

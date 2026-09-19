@@ -170,7 +170,9 @@ logs exclude path/query/provider payloads.
 **Download verifier implemented locally 2026-09-19:** HTTPS/local-development origin policy,
 strict manifest, exact UTF-8 byte length, Expo SHA-256, full `StaticSnapshot` Zod validation and
 manifest/snapshot identity checks. Offline tests cover size, digest, schema and identity corruption.
-Transport configuration, 304 handling, atomic storage wiring and deployed integration remain open.
+`EXPO_PUBLIC_BACKEND_URL` now selects proxy refresh explicitly, skips an already-current manifest,
+promotes only after full verification and never falls back to direct providers on failure. 304
+handling and deployed integration remain open; unset builds retain the current direct beta mode.
 
 Add explicit `direct | proxy` configuration and manifest/snapshot download. Validate digest and Zod
 before atomic promotion. Do not silently call providers if proxy mode fails. Offline tests cover 304,

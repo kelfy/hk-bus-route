@@ -12,6 +12,7 @@ export const proxyManifestSchema = z.object({
 });
 export type ProxyManifest = z.infer<typeof proxyManifestSchema>;
 export type ProxyHasher = (text: string) => Promise<string>;
+export interface ProxyCatalogueOptions extends HttpOptions { hasher?: ProxyHasher; currentVersion?: string }
 
 function endpoint(baseUrl: string): URL {
   const url = new URL(baseUrl); const local = (url.hostname === 'localhost' || url.hostname === '127.0.0.1') && url.protocol === 'http:';
@@ -24,8 +25,9 @@ async function expoSha256(text: string): Promise<string> {
 function invalid(message: string): never { throw new AdapterError('INVALID_PAYLOAD', message); }
 
 /** Downloads an immutable Worker snapshot and proves bytes, digest, identity and the complete app schema. */
-export async function fetchProxyCatalogue(baseUrl: string, options: HttpOptions & { hasher?: ProxyHasher } = {}): Promise<StaticSnapshot> {
+export async function fetchProxyCatalogueUpdate(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<StaticSnapshot | null> {
   const origin = endpoint(baseUrl); const manifest = await requestJson(new URL('/v1/catalogue/manifest', origin).toString(), proxyManifestSchema, options);
+  if (manifest.version === options.currentVersion) return null;
   const raw = await requestText(new URL(manifest.path, origin).toString(), options); const bytes = new TextEncoder().encode(raw).byteLength;
   if (bytes !== manifest.bytes) return invalid('Proxy snapshot size mismatch');
   if (await (options.hasher ?? expoSha256)(raw) !== manifest.sha256) return invalid('Proxy snapshot digest mismatch');
@@ -34,4 +36,7 @@ export async function fetchProxyCatalogue(baseUrl: string, options: HttpOptions 
   const snapshot = parsed.data;
   if (snapshot.metadata.version !== manifest.version || snapshot.metadata.capturedAt !== manifest.capturedAt || snapshot.metadata.mtrBusCapturedAt !== manifest.mtrBusCapturedAt) return invalid('Proxy snapshot identity mismatch');
   return snapshot;
+}
+export async function fetchProxyCatalogue(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<StaticSnapshot> {
+  const snapshot = await fetchProxyCatalogueUpdate(baseUrl, options); if (!snapshot) return invalid('Proxy catalogue is already current'); return snapshot;
 }
