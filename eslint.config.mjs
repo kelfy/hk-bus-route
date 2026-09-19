@@ -3,5 +3,5 @@ import expo from 'eslint-config-expo/flat.js';
 
 export default defineConfig([
   expo,
-  { ignores: ['node_modules/**', '.expo/**', 'dist/**', 'work/**', 'fixtures/**', 'public/maplibre/**'] },
+  { ignores: ['node_modules/**', '.expo/**', 'dist/**', 'work/**', 'fixtures/**', 'public/maplibre/**', 'worker/.wrangler/**', 'worker/worker-configuration.d.ts'] },
 ]);

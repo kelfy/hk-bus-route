@@ -1,0 +1,12 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "hk-transit-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-19",
+  "version_metadata": {
+    "binding": "VERSION"
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:8081,http://localhost:8099"
+  }
+}

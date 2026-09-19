@@ -39,14 +39,15 @@
     "eslint": "^9.39.0",
     "eslint-config-expo": "~57.0.0",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.0",
+    "wrangler": "^4.135.0"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && npm run worker:typecheck",
     "lint": "eslint .",
     "test": "vitest run",
     "smoke": "bash scripts/api-smoke.sh",
@@ -55,7 +56,10 @@
     "preweb": "npm run prepare:maps",
     "export": "expo export",
     "preexport": "npm run prepare:maps",
-    "capture:production": "node scripts/capture-production.mjs"
+    "capture:production": "node scripts/capture-production.mjs",
+    "worker:typecheck": "WRANGLER_SEND_METRICS=false wrangler types worker/worker-configuration.d.ts --config worker/wrangler.jsonc --check && tsc -p worker/tsconfig.json --noEmit",
+    "worker:test": "vitest run --config worker/vitest.config.mts",
+    "worker:dev": "WRANGLER_SEND_METRICS=false wrangler dev --config worker/wrangler.jsonc"
   },
   "private": true
 }

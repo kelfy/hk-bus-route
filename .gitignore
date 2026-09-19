@@ -49,3 +49,4 @@ __pycache__/
 !.env.example
 
 /public/maplibre/
+/worker/.wrangler/
