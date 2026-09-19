@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { HttpError, requestJson } from './http';
+import { HttpError, requestConditionalJson, requestJson } from './http';
 const schema = z.object({ value: z.number() });
 const json = (value: unknown, status = 200, headers?: HeadersInit) => new Response(JSON.stringify(value), { status, headers });
 afterEach(() => { vi.useRealTimers(); });
@@ -9,6 +9,14 @@ describe('HTTP transport, injected fetch only (offline)', () => {
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(json({ value: 4 }));
     expect(await requestJson('https://example.test', schema, { fetcher })).toEqual({ value: 4 });
     expect(fetcher.mock.calls[0][1]?.headers).toMatchObject({ 'User-Agent': 'hkbus-eta/0.1.0', Accept: 'application/json' });
+  });
+  it('uses validators for conditional JSON and accepts a 304 without parsing or retrying', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 304, headers: { ETag: '"catalogue-1"' } }));
+    await expect(requestConditionalJson('https://example.test', schema, '"catalogue-1"', { fetcher })).resolves.toEqual({ data: undefined, etag: '"catalogue-1"', notModified: true });
+    expect(fetcher).toHaveBeenCalledOnce();
+    expect(fetcher.mock.calls[0][1]?.headers).toMatchObject({ 'If-None-Match': '"catalogue-1"' });
+    const changed = vi.fn<typeof fetch>().mockResolvedValue(json({ value: 7 }, 200, { ETag: '"catalogue-2"' }));
+    await expect(requestConditionalJson('https://example.test', schema, '"catalogue-1"', { fetcher: changed })).resolves.toEqual({ data: { value: 7 }, etag: '"catalogue-2"', notModified: false });
   });
   it('times out each attempt, retries twice with backoff, and returns a typed timeout', async () => {
     vi.useFakeTimers();

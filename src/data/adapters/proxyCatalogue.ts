@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { requestJson, requestText, type HttpOptions } from '../http';
+import { requestConditionalJson, requestText, type HttpOptions } from '../http';
 import { staticSnapshotSchema, type StaticSnapshot } from '../cache/staticSnapshot';
 import { AdapterError } from './parseContext';
 
@@ -12,7 +12,8 @@ export const proxyManifestSchema = z.object({
 });
 export type ProxyManifest = z.infer<typeof proxyManifestSchema>;
 export type ProxyHasher = (text: string) => Promise<string>;
-export interface ProxyCatalogueOptions extends HttpOptions { hasher?: ProxyHasher; currentVersion?: string }
+export interface ProxyCatalogueOptions extends HttpOptions { hasher?: ProxyHasher; currentVersion?: string; manifestEtag?: string }
+export interface ProxyCatalogueUpdate { snapshot: StaticSnapshot | null; manifestEtag?: string }
 
 function endpoint(baseUrl: string): URL {
   const url = new URL(baseUrl); const local = (url.hostname === 'localhost' || url.hostname === '127.0.0.1') && url.protocol === 'http:';
@@ -25,9 +26,12 @@ async function expoSha256(text: string): Promise<string> {
 function invalid(message: string): never { throw new AdapterError('INVALID_PAYLOAD', message); }
 
 /** Downloads an immutable Worker snapshot and proves bytes, digest, identity and the complete app schema. */
-export async function fetchProxyCatalogueUpdate(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<StaticSnapshot | null> {
-  const origin = endpoint(baseUrl); const manifest = await requestJson(new URL('/v1/catalogue/manifest', origin).toString(), proxyManifestSchema, options);
-  if (manifest.version === options.currentVersion) return null;
+export async function fetchProxyCatalogueUpdate(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<ProxyCatalogueUpdate> {
+  const origin = endpoint(baseUrl); const response = await requestConditionalJson(new URL('/v1/catalogue/manifest', origin).toString(), proxyManifestSchema, options.manifestEtag, options);
+  if (response.notModified) return { snapshot: null, manifestEtag: response.etag };
+  const manifest = response.data;
+  if (!manifest) return invalid('Proxy manifest response is empty');
+  if (manifest.version === options.currentVersion) return { snapshot: null, manifestEtag: response.etag };
   const raw = await requestText(new URL(manifest.path, origin).toString(), options); const bytes = new TextEncoder().encode(raw).byteLength;
   if (bytes !== manifest.bytes) return invalid('Proxy snapshot size mismatch');
   if (await (options.hasher ?? expoSha256)(raw) !== manifest.sha256) return invalid('Proxy snapshot digest mismatch');
@@ -35,8 +39,8 @@ export async function fetchProxyCatalogueUpdate(baseUrl: string, options: ProxyC
   const parsed = staticSnapshotSchema.safeParse(decoded); if (!parsed.success) return invalid('Proxy snapshot failed validation');
   const snapshot = parsed.data;
   if (snapshot.metadata.version !== manifest.version || snapshot.metadata.capturedAt !== manifest.capturedAt || snapshot.metadata.mtrBusCapturedAt !== manifest.mtrBusCapturedAt) return invalid('Proxy snapshot identity mismatch');
-  return snapshot;
+  return { snapshot, manifestEtag: response.etag };
 }
 export async function fetchProxyCatalogue(baseUrl: string, options: ProxyCatalogueOptions = {}): Promise<StaticSnapshot> {
-  const snapshot = await fetchProxyCatalogueUpdate(baseUrl, options); if (!snapshot) return invalid('Proxy catalogue is already current'); return snapshot;
+  const { snapshot } = await fetchProxyCatalogueUpdate(baseUrl, options); if (!snapshot) return invalid('Proxy catalogue is already current'); return snapshot;
 }
