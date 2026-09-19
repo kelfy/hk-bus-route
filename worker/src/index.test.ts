@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import worker, { type CatalogueManifest, type CatalogueObjectBody, type WorkerEnv } from './index';
+import worker, { type WorkerEnv } from './index';
+import type { CatalogueManifest, CatalogueObjectBody } from './catalogue';
 
 const env: WorkerEnv = { ALLOWED_ORIGINS: 'https://app.example.test,http://localhost:8099', VERSION: { id: 'preview-123', tag: '', timestamp: '' } };
 const version = 'v1:live:2026-09-19:mtrbus2'; const sha256 = 'ab'.repeat(32); const snapshot = JSON.stringify({ metadata: { version } });

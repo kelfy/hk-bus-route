@@ -1,25 +1,9 @@
+import { parseManifest, shaPattern, versionPattern, type CatalogueBucket } from './catalogue';
+
 export interface WorkerEnv {
   ALLOWED_ORIGINS: string;
   VERSION?: { id: string; tag: string; timestamp: string };
   CATALOGUES?: CatalogueBucket;
-}
-
-export interface CatalogueObjectBody {
-  body: ReadableStream;
-  size: number;
-  httpEtag: string;
-  customMetadata?: Record<string, string>;
-  text(): Promise<string>;
-}
-export interface CatalogueBucket { get(key: string): Promise<CatalogueObjectBody | null> }
-export interface CatalogueManifest {
-  schemaVersion: 1;
-  version: string;
-  capturedAt: string;
-  mtrBusCapturedAt?: string;
-  path: string;
-  sha256: string;
-  bytes: number;
 }
 
 interface OperationalLog { op: 'health' | 'preflight' | 'catalogueManifest' | 'catalogueSnapshot' | 'unknown'; status: number; latencyMs: number }
@@ -60,22 +44,7 @@ function errorResponse(request: Request, env: WorkerEnv, requestId: string, stat
   return json(request, env, requestId, { error: { code, message } }, status);
 }
 
-const versionPattern = /^v1:live:\d{4}-\d{2}-\d{2}:mtrbus2$/;
-const shaPattern = /^[a-f0-9]{64}$/;
-const offsetTimestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
-function parseManifest(raw: string): CatalogueManifest | null {
-  try {
-    const value: unknown = JSON.parse(raw); if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-    const item = value as Record<string, unknown>; const allowed = new Set(['schemaVersion', 'version', 'capturedAt', 'mtrBusCapturedAt', 'path', 'sha256', 'bytes']);
-    if (Object.keys(item).some(key => !allowed.has(key)) || item.schemaVersion !== 1 || typeof item.version !== 'string' || !versionPattern.test(item.version)) return null;
-    if (typeof item.capturedAt !== 'string' || !offsetTimestamp.test(item.capturedAt) || typeof item.sha256 !== 'string' || !shaPattern.test(item.sha256)) return null;
-    if (typeof item.bytes !== 'number' || !Number.isSafeInteger(item.bytes) || item.bytes <= 0 || item.path !== `/v1/catalogue/snapshots/${encodeURIComponent(item.version)}.json`) return null;
-    if (item.mtrBusCapturedAt !== undefined && (typeof item.mtrBusCapturedAt !== 'string' || !offsetTimestamp.test(item.mtrBusCapturedAt))) return null;
-    return item as unknown as CatalogueManifest;
-  } catch { return null; }
-}
-
-async function activeManifest(env: WorkerEnv): Promise<{ manifest: CatalogueManifest; object: CatalogueObjectBody } | null> {
+async function activeManifest(env: WorkerEnv) {
   if (!env.CATALOGUES) return null; const object = await env.CATALOGUES.get('catalogue/manifest.json'); if (!object) return null;
   const manifest = parseManifest(await object.text()); return manifest ? { manifest, object } : null;
 }

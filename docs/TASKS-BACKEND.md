@@ -150,6 +150,11 @@ corrupt object behaviour. Tests use an in-memory binding and assert there is no 
 
 ### B0.4 — Static import workflow
 
+**Publication foundation implemented locally 2026-09-19:** immutable snapshot serialization,
+SHA-256/size metadata, storage read-back, caller-supplied full schema revalidation and manifest-last
+promotion. Offline tests prove failed promotion/corrupt read-back leave the prior pointer untouched.
+Provider import checkpoints, Workflow scheduling and deployed R2 remain outstanding in this task.
+
 Move shared parsing/import orchestration into a runtime-neutral module. Add Workflow checkpoints,
 scheduled HKT versioning, R2 staging/read-back/promotion, rollback retention and bounded concurrency.
 Tests use captured fixtures and injected fetch only.
