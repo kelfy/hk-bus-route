@@ -50,3 +50,4 @@ __pycache__/
 
 /public/maplibre/
 /worker/.wrangler/
+/.wrangler/

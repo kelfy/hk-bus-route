@@ -57,6 +57,7 @@
     "preweb": "npm run prepare:maps",
     "export": "expo export",
     "preexport": "npm run prepare:maps",
+    "web:export": "npm run prepare:maps && expo export --platform web && node scripts/verify-web-export.mjs",
     "capture:production": "node scripts/capture-production.mjs",
     "worker:typecheck": "WRANGLER_SEND_METRICS=false wrangler types worker/worker-configuration.d.ts --config worker/wrangler.jsonc --check && tsc -p worker/tsconfig.json --noEmit",
     "worker:test": "vitest run --config worker/vitest.config.mts",

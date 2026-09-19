@@ -15,6 +15,11 @@ npm test
 npm start
 ```
 
+`npm run web:export` creates and validates a Web-only SPA in `dist/`, including the MapLibre worker,
+platform-specific deep-link handling and cache headers. See `docs/WEB-HOSTING.md` for Cloudflare
+Pages, Netlify and ordinary Nginx/Apache deployment requirements. Set `EXPO_PUBLIC_BACKEND_URL` at
+build time only after the selected Worker environment passes the backend deployment checkpoint.
+
 `npm run ios` / `npm run android` launch available simulators. `npm run smoke` manually validates 13
 official live endpoints, including the MTR bus POST API; unit tests remain offline. Fixture replacement
 requires the explicit `npm run smoke -- --save` form and a subsequent full test run.
