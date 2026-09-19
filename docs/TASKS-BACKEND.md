@@ -152,10 +152,12 @@ corrupt object behaviour. Tests use an in-memory binding and assert there is no 
 
 ### B0.4 — Static import workflow
 
-**Publication foundation implemented locally 2026-09-19:** immutable snapshot serialization,
-SHA-256/size metadata, storage read-back, caller-supplied full schema revalidation and manifest-last
-promotion. Offline tests prove failed promotion/corrupt read-back leave the prior pointer untouched.
-Provider import checkpoints, Workflow scheduling and deployed R2 remain outstanding in this task.
+**Workflow core implemented locally 2026-09-19:** the runtime-neutral importer now composes with
+immutable snapshot serialization, SHA-256/size metadata, storage read-back, full schema revalidation
+and manifest-last promotion. It derives the 05:00 HKT service day, resumes provider checkpoints and
+performs zero upstream work when the active manifest already names that day. Offline tests prove
+interrupted runs resume and failed imports/corrupt read-back leave the prior pointer untouched.
+Cloudflare Workflow step bindings, Cron invocation and deployed R2 remain outstanding in B0.7.
 
 Move shared parsing/import orchestration into a runtime-neutral module. Add Workflow checkpoints,
 scheduled HKT versioning, R2 staging/read-back/promotion, rollback retention and bounded concurrency.
