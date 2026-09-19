@@ -89,6 +89,21 @@ def validate(kind, value):
                         integer(train[field])
                     count += 1
             return 'ok' if count else 'empty'
+        if kind == 'mtrbus-eta':
+            require(d.get('status') in ('0', '1'), 'unknown MTR bus status')
+            string(d['routeName']); timestamp(d['routeStatusTime'].replace('/', '-').replace('/', '-'), False)
+            require(d.get('footerRemarks') is None or isinstance(d.get('footerRemarks'), str), 'invalid footer remarks')
+            count = 0
+            for stop in rows(d['busStop']):
+                obj(stop); string(stop['busStopId']); require(stop['isSuspended'] in ('0', '1'), 'invalid suspension flag')
+                for bus in rows(stop['bus']):
+                    obj(bus)
+                    for field in ('arrivalTimeInSecond', 'arrivalTimeText', 'departureTimeInSecond', 'departureTimeText', 'lineRef'):
+                        string(bus[field])
+                    require(bus['arrivalTimeInSecond'].lstrip('-').isdigit() and bus['departureTimeInSecond'].lstrip('-').isdigit(), 'invalid seconds')
+                    require(bus['lineRef'] != '' and bus['isScheduled'] in ('0', '1'), 'invalid bus service')
+                    count += 1
+            return 'ok' if count else 'empty'
         data = wrapper(d)
         if kind == 'gmb-routes':
             obj(data); timestamp(data['data_timestamp'])

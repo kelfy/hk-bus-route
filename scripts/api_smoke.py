@@ -26,17 +26,25 @@ CHECKS = [
  ('mtr_lrt_600.json', 'https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=600&with_special=1', 'lrt'),
  ('gmb_route_list.json', 'https://data.etagmb.gov.hk/route', 'gmb-routes'),
  ('gmb_stop_eta.json', 'https://data.etagmb.gov.hk/eta/stop/20000010', 'gmb-eta'),
+ ('mtr_bus_eta_K12.json', 'https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule', 'mtrbus-eta',
+  {'method':'POST', 'body':{'language':'zh', 'routeName':'K12'}}),
 ]
 
 def capture(check):
-    name, url, kind = check
-    request = urllib.request.Request(url, headers={'User-Agent':'hkbus-eta-smoke/1.0','Accept':'application/json'})
+    name, url, kind, *request_options = check
+    options = request_options[0] if request_options else {}
+    body = json.dumps(options['body']).encode() if 'body' in options else None
+    headers={'User-Agent':'hkbus-eta-smoke/1.0','Accept':'application/json'}
+    if body is not None: headers['Content-Type']='application/json'
+    request = urllib.request.Request(url, data=body, method=options.get('method','GET'), headers=headers)
     with urllib.request.urlopen(request, timeout=25) as response:
         if response.status != 200:
             raise ValueError('HTTP '+str(response.status))
         payload = json.load(response)
     outcome = validate(kind,payload)
-    return name, payload, outcome, {'file':name, 'url':url, 'capturedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(), 'trimmed':False}
+    record = {'file':name, 'url':url, 'capturedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(), 'trimmed':False}
+    if options: record['request'] = options
+    return name, payload, outcome, record
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

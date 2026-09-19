@@ -19,7 +19,8 @@ class SmokeValidationTests(unittest.TestCase):
           ('ctb-routes','ctb_route_list.json'),('ctb-route-stops','ctb_route_stop.json'),
           ('ctb-stop','ctb_stop_001027.json'),('ctb-eta','ctb_eta.json'),
           ('mtr','mtr_schedule_TML_TWW.json'),('lrt','mtr_lrt_600.json'),
-          ('gmb-routes','gmb_route_list.json'),('gmb-eta','gmb_stop_eta.json')]:
+          ('gmb-routes','gmb_route_list.json'),('gmb-eta','gmb_stop_eta.json'),
+          ('mtrbus-eta','mtr_bus_eta_K12.json')]:
             with self.subTest(kind=kind): self.assertIn(validate(kind,fixture(name)),('ok','empty'))
 
     def test_empty_object_and_http_200_error_are_not_success(self):
@@ -41,6 +42,25 @@ class SmokeValidationTests(unittest.TestCase):
         with self.assertRaises(InvalidPayload): validate('mtr',d)
         d=fixture('mtr_lrt_600.json'); d['status']=0
         with self.assertRaises(InvalidPayload): validate('lrt',d)
+        d=fixture('mtr_bus_eta_K12.json'); d['status']='unknown'
+        with self.assertRaises(InvalidPayload): validate('mtrbus-eta',d)
+
+    def test_mtr_bus_rejects_invalid_seconds_and_accepts_an_empty_service(self):
+        d=fixture('mtr_bus_eta_K12.json'); d['busStop'][0]['bus'][0]['arrivalTimeInSecond']='soon'
+        with self.assertRaises(InvalidPayload): validate('mtrbus-eta',d)
+        d=fixture('mtr_bus_eta_K12.json'); d['busStop']=[]
+        self.assertEqual(validate('mtrbus-eta',d),'empty')
+
+    def test_mtr_bus_smoke_uses_the_required_post_body(self):
+        response=unittest.mock.MagicMock(); response.status=200
+        response.__enter__.return_value=response
+        response.read.return_value=json.dumps(fixture('mtr_bus_eta_K12.json')).encode()
+        with patch('urllib.request.urlopen',return_value=response) as opened:
+            result=api_smoke.capture(next(check for check in api_smoke.CHECKS if check[2]=='mtrbus-eta'))
+        request=opened.call_args.args[0]
+        self.assertEqual(request.get_method(),'POST')
+        self.assertEqual(json.loads(request.data),{'language':'zh','routeName':'K12'})
+        self.assertEqual(result[3]['request']['body']['routeName'],'K12')
 
     def test_documented_mtr_empty_envelope(self):
         # Synthetic documented edge input, not a captured response.
