@@ -1,9 +1,9 @@
-# HK Transit ETA — development scaffold
+# HK Transit ETA
 
-Independent, ad-free Hong Kong ETA app. Foundations through T0.2: no production ETA/search/widget UI yet.
-Expo SDK 57 official blank TypeScript template, React Native 0.86.3 (owner-approved SDK pairing),
-Expo Router, strict TypeScript, ESLint and offline Vitest tests. App name is provisional;
-template icons are placeholders, not release branding. No final bundle IDs or account deployment.
+Independent, ad-free Hong Kong transit ETA app for iOS, Android and Web. The current beta includes
+complete KMB/LWB and Citybus catalogues, all published MTR bus/feeder-bus routes, multilingual search,
+interactive route maps and station timelines, next-three arrivals, ordered pins, persisted last-good
+ETA data and a prepared iOS widget timeline. App name, icon and bundle IDs remain provisional.
 
 Node 22 LTS and npm; Python 3.12+ for smoke validation/integrity regression tests.
 
@@ -15,28 +15,31 @@ npm test
 npm start
 ```
 
-`npm run ios` / `npm run android` launch available simulators (not required for Node unit tests).
-`npm run smoke` is a manual live network check (25 s timeout, concurrency 3; separate from
-the planned app HTTP wrapper's 8 s timeout); `npm run smoke -- --save` stages checked responses
-and only saves if all validate. Refresh is per-file atomic, not an all-files snapshot transaction;
-run `npm test` after refreshing to detect broken cross-capture joins.
-No live requests are made by unit tests or the scaffold app.
+`npm run ios` / `npm run android` launch available simulators. `npm run smoke` manually validates 13
+official live endpoints, including the MTR bus POST API; unit tests remain offline. Fixture replacement
+requires the explicit `npm run smoke -- --save` form and a subsequent full test run.
 
 Read docs/SPEC.md first for implementation authority, then AGENTS.md, API-CONTRACTS.md and DESIGN.md.
-Phase 1 is direct operator transport via adapters; shared Worker is later. Widgets update on app
-foreground first; OS background schedules are not guaranteed. Stale data suppresses live countdowns.
-Fixtures are captured test examples, never the production bootstrap snapshot. T1.5 must supply
-full-network route-stop coverage/import, atomic snapshot switch, resumability and migrations.
+Fixtures are captured test examples, never the production bootstrap snapshot. Live ETA polling runs
+only for visible foreground screens and retains the prior result during refresh/failure. Static data
+uses validated complete snapshots and atomic promotion. Widgets update on app foreground first; OS
+background schedules are not guaranteed. Stale data suppresses live countdowns.
 
-Scaffold origin: official `expo-template-blank-typescript@57.0.25` tarball. create-expo-app rejected
-npm 12's keyed JSON output, so template files were copied selectively without touching existing docs.
-Router required peers are installed using `expo install`; future feature dependencies remain deferred.
+## Shared backend development
 
-## T0.2 component preview
+The privacy-safe Cloudflare Worker shell and immutable catalogue contract are under `worker/` and
+`docs/TASKS-BACKEND.md`. Run:
 
-Open `/dev/kitchen-sink` after `npm start` (`--web` for browser preview). Dark/light controls show
-RoutePill, OperatorChip, Countdown and FreshnessLine. `?lang=en` / `?lang=sc` preview language
-variants. State examples are fixed-clock illustrative data, not live arrivals. Primitives receive
-minutes/observation age from their parent; no fetch or hidden timer. Exact original palette retained
-pending owner choice on light contrast. Typography currently inherits system fallback, uses bold
-tabular numerals and permits native font scaling; SF Pro Rounded/native AX3 are not verified.
+```
+npm run worker:typecheck
+npm run worker:test
+npm run worker:dev
+```
+
+`EXPO_PUBLIC_BACKEND_URL` is an explicit opt-in. Leave it unset until a deployed Worker and R2 snapshot
+pass the B0.7 rollback/integration checks. Proxy failure never silently falls back to direct providers.
+No Cloudflare resource has been created or deployed from this repository yet.
+
+The iOS widget still needs an owner-selected independent bundle ID and simulator/device acceptance.
+Source-specific reuse terms, native restart/airplane-mode checks and release migration testing remain
+open. See `docs/TASKS-PHASE-0-1.md` and `docs/TASKS-BACKEND.md` for verified and pending work.
