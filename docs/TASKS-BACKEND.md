@@ -130,11 +130,20 @@ This document. Review the payload examples, privacy boundary and direct-to-proxy
 
 ### B0.2 — Worker request shell
 
+**Implemented locally 2026-09-19:** strict Worker request shell, generated runtime/binding types,
+health, configured CORS, security headers, generic errors and redacted operational logs. Wrangler
+runtime and offline unit tests pass; no Cloudflare resources are created or deployed.
+
 Create a strict TypeScript Worker with `/v1/health`, JSON errors, security headers, configured CORS,
 request IDs generated inside the Worker and operational log redaction. Unit tests run locally with no
 Cloudflare account and no network.
 
 ### B0.3 — Immutable snapshot reads
+
+**Implemented locally 2026-09-19:** validated manifest reads, health metadata, conditional ETags,
+immutable snapshot streaming and required version/SHA-256 object metadata using a structural R2
+binding. Corrupt/missing/arbitrary objects fail closed in offline tests. The deployment binding and
+real R2 integration remain B0.7 owner work.
 
 Implement R2 manifest/snapshot reads, conditional ETag responses, byte/digest metadata and missing or
 corrupt object behaviour. Tests use an in-memory binding and assert there is no partial promotion.
