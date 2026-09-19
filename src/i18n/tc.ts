@@ -46,6 +46,12 @@ export const tc = {
   appSwitchDirection: '轉往',
   appRouteMapDemo: '查看全線地圖 demo',
   appRouteUnavailable: '此路線嘅車站次序尚未匯入；請先試 1A 去程、城巴 1 號或 A11 回程。',
+  appNearbyHint: '拖動或縮放地圖瀏覽站頭；點標記或下方站名查看到站資料。',
+  appNearbyAll: '全港',
+  appNearbyVisible: '目前地圖範圍內：{count} 個站頭',
+  appNearbyList: '地圖內站頭 · 最多列出 20 個',
+  appNearbyScope: '顯示目前完整路線目錄內 KMB／CTB／MTR Bus 站頭嘅官方座標；不使用裝置定位。',
+  appNearbyOpenStop: '查看完整車站詳情',
 
   routeOutbound: '去程',
   routeInbound: '回程',

@@ -49,7 +49,7 @@ Report format: **what changed / commands run / actual output / anything unverifi
 ## Phase 1 — MVP
 
 ### T1.1 — Home screen shell
-**Implemented 2026-09-19:** formal Home/Settings tabs and empty pins state; root now opens Home while /demo stays available. Web verified; native simulator acceptance remains unverified.
+**Implemented 2026-09-19:** formal Home/Nearby/Settings tabs and empty pins state; root now opens Home while /demo stays available. Nearby was promoted at the owner's explicit request and uses every validated KMB/CTB/MTRBUS stop in the active catalogue, local clustering, pan/zoom, in-bounds names, marker/list selection, live next-three groups and Stop Detail navigation. Web verified with 6,673 stops in the initial viewport and a selected live KMB stop; native simulator acceptance remains unverified.
 Route `app/(tabs)/index.tsx`: search field (non-functional yet), empty pinned state, `OfflineBanner` placeholder. Follows `docs/DESIGN.md` §5.1 / §7.
 **Acceptance:** renders in the simulator in dark + light, matches `mockups/home-stop-detail.html (Home panel)` structure; screenshot in the report.
 

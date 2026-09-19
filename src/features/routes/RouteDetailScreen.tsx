@@ -42,13 +42,13 @@ function MappedRoute({ route }: { route: Route }) {
     <AppText size={13} muted>{copy(lang, 'routeHint')}</AppText>
     <View testID="route-map" style={{ height: 320, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>
       <StableStopMap key={`${route.id}:${reset}:${lang}`} data={data} routeBounds={bounds} selectedId={selectedId} camera={camera} onSelect={selectPin} onBounds={ignoreBounds} onError={onMapError} onReady={onMapReady} zoomInLabel={copy(lang, 'mapZoomIn')} zoomOutLabel={copy(lang, 'mapZoomOut')} accessibilityLabel={copy(lang, 'routeFull')} nativeMessage={copy(lang, 'mapNative')} />
-      {selected && <View pointerEvents="none" style={{ position: 'absolute', top: 12, left: 12, right: 52, borderRadius: 10, backgroundColor: p.surface, padding: 12 }}><AppText size={13}>{`${selected.seq}. ${selected.names[lang]}`}</AppText></View>}
+      {selected && <View style={{ pointerEvents: 'none', position: 'absolute', top: 12, left: 12, right: 52, borderRadius: 10, backgroundColor: p.surface, padding: 12 }}><AppText size={13}>{`${selected.seq}. ${selected.names[lang]}`}</AppText></View>}
     </View>
     {error && <AppText size={13} warn>{copy(lang, 'routeLoadError')}</AppText>}
     <AppText size={22}>{copy(lang, 'routeCount', { count: stops.length })}</AppText>
     <ScrollView ref={list} nestedScrollEnabled style={{ maxHeight: 420, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface }}>
       {stops.map((stop, index) => <View key={stop.id} onLayout={event => { positions.current[stop.id] = event.nativeEvent.layout.y; }} style={{ borderBottomWidth: 1, borderColor: p.border, padding: 16, gap: 12, backgroundColor: selectedId === stop.id ? p.surfaceRaised : p.surface }}>
-        <View pointerEvents="none" accessible={false} style={{ position: 'absolute', left: 24, top: 0, bottom: 0, width: 16 }}>
+        <View accessible={false} style={{ pointerEvents: 'none', position: 'absolute', left: 24, top: 0, bottom: 0, width: 16 }}>
           {index > 0 && <View style={{ position: 'absolute', left: 7, top: 0, height: 38, width: 2, backgroundColor: p.accent }} />}
           {index < stops.length - 1 && <View style={{ position: 'absolute', left: 7, top: 38, bottom: -1, width: 2, backgroundColor: p.accent }} />}
           <View style={{ position: 'absolute', left: 5, top: 35, width: 6, height: 6, borderRadius: 3, backgroundColor: selectedId === stop.id ? p.accent : p.textSecondary }} />

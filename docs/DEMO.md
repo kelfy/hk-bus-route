@@ -16,7 +16,7 @@
 
 設定及釘選透過 demo layout 的記憶體 context 共用；完整重新載入會重設。沒有即時 ETA 網絡存取、定位、背景刷新、持久化、widgets 或 Live Activities。地圖圖磚由 MapLibre 載入 OpenStreetMap。重播更新只是將更新年齡設為零。
 
-按用戶要求，Nearby 已提前加入可操作地圖預覽，正式 Phase 1 仍遵從 Home / Settings 兩個 tab 的計劃。三語使用現有 i18n 字典；畫面沿用已批准的色系及 system font fallback。原生 Dynamic Type AX3、真機 safe area 和原生互動仍需另行驗證。
+按用戶要求，Nearby 已由地圖預覽升級為正式第三個 tab：使用 active catalogue 內所有 KMB／CTB／MTR Bus 站頭、可拖動縮放、本地 cluster、範圍內站名、選站即時 ETA 及 Stop Detail 導航。2026-09-19 Web 實測初始範圍 6,673 站；選取竹園邨總站後顯示 23 個附近站及兩個方向各最多三班，沒有 uncaught error。三語使用現有 i18n 字典；畫面沿用已批准的色系及 system font fallback。原生 Dynamic Type AX3、真機 safe area 和原生互動仍需另行驗證。
 
 開發：`npm run web -- --port 8099`。元件展示保留在 `/dev/kitchen-sink`。
 

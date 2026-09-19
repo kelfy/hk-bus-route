@@ -2,7 +2,7 @@
 
 Independent, ad-free Hong Kong transit ETA app for iOS, Android and Web. The current beta includes
 complete KMB/LWB and Citybus catalogues, all published MTR bus/feeder-bus routes, multilingual search,
-interactive route maps and station timelines, next-three arrivals, ordered pins, persisted last-good
+an interactive full-catalogue stop map, route maps and station timelines, next-three arrivals, ordered pins, persisted last-good
 ETA data and a prepared iOS widget timeline. App name, icon and bundle IDs remain provisional.
 
 Node 22 LTS and npm; Python 3.12+ for smoke validation/integrity regression tests.

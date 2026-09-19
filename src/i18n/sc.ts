@@ -47,6 +47,12 @@ export const sc: Record<keyof typeof tc, string> = {
   appSwitchDirection: '转往',
   appRouteMapDemo: '查看全线地图 demo',
   appRouteUnavailable: '此路线的站点次序尚未导入；请先试 1A 去程、城巴 1 号或 A11 回程。',
+  appNearbyHint: '拖动或缩放地图浏览站点；点标记或下方站名查看到站数据。',
+  appNearbyAll: '全港',
+  appNearbyVisible: '当前地图范围内：{count} 个站点',
+  appNearbyList: '地图内站点 · 最多列出 20 个',
+  appNearbyScope: '显示当前完整路线目录内 KMB／CTB／MTR Bus 站点的官方坐标；不使用设备定位。',
+  appNearbyOpenStop: '查看完整站点详情',
 
   routeOutbound: '去程',
   routeInbound: '回程',

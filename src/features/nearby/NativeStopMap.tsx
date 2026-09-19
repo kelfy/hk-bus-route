@@ -16,7 +16,7 @@ export function NativeStopMap(props: StopMapProps) {
   }}>
     <Images images={{ 'stop-pin': require('../../../assets/stop-pin.png') }} />
     <Camera ref={camera} initialViewState={props.routeBounds ? { bounds: props.routeBounds, padding: { top: 40, bottom: 40, left: 40, right: 40 } } : { center: [props.camera.longitude, props.camera.latitude], zoom: props.camera.zoom }} />
-    <GeoJSONSource id="stops" ref={source} data={props.data ?? stopGeoJSON} cluster={!props.data} clusterRadius={44} clusterMaxZoom={15} onPress={async event => {
+    <GeoJSONSource id="stops" ref={source} data={props.data ?? stopGeoJSON} cluster={props.cluster ?? !props.data} clusterRadius={44} clusterMaxZoom={15} onPress={async event => {
       const feature = event.nativeEvent.features[0]; const id: unknown = feature?.properties?.id; const clusterId: unknown = feature?.properties?.cluster_id;
       if (typeof id === 'string') props.onSelect(id);
       else if (typeof clusterId === 'number' && feature.geometry.type === 'Point') {

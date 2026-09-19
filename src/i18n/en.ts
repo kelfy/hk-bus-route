@@ -47,6 +47,12 @@ export const en: Record<keyof typeof tc, string> = {
   appSwitchDirection: 'Switch towards',
   appRouteMapDemo: 'View full route map demo',
   appRouteUnavailable: 'Stop sequences have not been imported for this route. Try 1A outbound, Citybus 1, or A11 inbound.',
+  appNearbyHint: 'Pan or zoom to browse stops. Select a marker or a stop name below for arrivals.',
+  appNearbyAll: 'Hong Kong',
+  appNearbyVisible: 'Stops in the current map area: {count}',
+  appNearbyList: 'Stops on map · showing up to 20',
+  appNearbyScope: 'Official coordinates for KMB, CTB and MTR Bus stops in the current full route catalogue. Device location is not used.',
+  appNearbyOpenStop: 'Open full stop detail',
 
   routeOutbound: 'Out',
   routeInbound: 'In',

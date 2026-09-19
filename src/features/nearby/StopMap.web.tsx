@@ -29,19 +29,9 @@ export function StopMap(props: StopMapProps) {
       ctx.beginPath(); ctx.roundRect(2, 2, 52, 52, 16); ctx.fill(); ctx.stroke();
       ctx.fillStyle = color.textPrimary; ctx.fillRect(21, 16, 14, 18); ctx.fillRect(18, 34, 20, 4);
       map.addImage('stop-pin', ctx.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
-      map.addSource('stops', { type: 'geojson', data: handlers.current.data ?? stopGeoJSON, cluster: !handlers.current.data, clusterRadius: 44, clusterMaxZoom: 15 });
-      // Cluster numbers are generated locally: no remote glyph/font dependency.
-      map.on('styleimagemissing', event => {
-        if (!event.id.startsWith('cluster-')) return;
-        const count = event.id.slice(8);
-        const image = document.createElement('canvas'); image.width = 88; image.height = 88;
-        const context = image.getContext('2d'); if (!context) return;
-        context.fillStyle = color.surface; context.strokeStyle = color.accent; context.lineWidth = 4;
-        context.beginPath(); context.arc(44, 44, 38, 0, Math.PI * 2); context.fill(); context.stroke();
-        context.fillStyle = color.textPrimary; context.font = 'bold 28px sans-serif'; context.textAlign = 'center'; context.textBaseline = 'middle'; context.fillText(count, 44, 44, 64);
-        if (!map.hasImage(event.id)) map.addImage(event.id, context.getImageData(0, 0, 88, 88), { pixelRatio: 2 });
-      });
-      map.addLayer({ id: 'clusters', type: 'symbol', source: 'stops', filter: ['has', 'point_count'], layout: { 'icon-image': ['concat', 'cluster-', ['to-string', ['get', 'point_count']]], 'icon-allow-overlap': true } });
+      map.addSource('stops', { type: 'geojson', data: handlers.current.data ?? stopGeoJSON, cluster: handlers.current.cluster ?? !handlers.current.data, clusterRadius: 44, clusterMaxZoom: 15 });
+      // Match native clusters with a local circle; no remote glyph/font or generated-image warnings.
+      map.addLayer({ id: 'clusters', type: 'circle', source: 'stops', filter: ['has', 'point_count'], paint: { 'circle-color': color.surface, 'circle-radius': 18, 'circle-stroke-width': 2, 'circle-stroke-color': color.accent } });
       map.addLayer({ id: 'stops', type: 'symbol', source: 'stops', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': 'stop-pin', 'icon-allow-overlap': true } });
       map.on('click', 'stops', event => { const id: unknown = event.features?.[0]?.properties?.id; if (typeof id === 'string') handlers.current.onSelect(id); });
       map.on('click', 'clusters', async event => {

@@ -34,13 +34,13 @@ export function RouteMapScreen({ routeId, stopId }: { routeId?: string; stopId?:
     <Text style={text}>{copy(lang, 'routeHint')}</Text>
     <View style={{ height: 320, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>
       <StopMap key={`${route.id}:${reset}`} data={data} routeBounds={bounds} selectedId={selectedId} camera={camera} onSelect={selectPin} onBounds={() => {}} onError={() => setError(true)} onReady={() => setError(false)} zoomInLabel={copy(lang, 'mapZoomIn')} zoomOutLabel={copy(lang, 'mapZoomOut')} accessibilityLabel={copy(lang, 'routeFull')} nativeMessage={copy(lang, 'mapNative')} />
-      {selected && <View pointerEvents="none" style={{ position: 'absolute', top: 12, left: 12, right: 52, borderRadius: 10, backgroundColor: p.surface, padding: 12 }}><Text style={{ ...text, color: p.textPrimary }}>{`${selected.seq}. ${selected.names[lang]}`}</Text></View>}
+      {selected && <View style={{ pointerEvents: 'none', position: 'absolute', top: 12, left: 12, right: 52, borderRadius: 10, backgroundColor: p.surface, padding: 12 }}><Text style={{ ...text, color: p.textPrimary }}>{`${selected.seq}. ${selected.names[lang]}`}</Text></View>}
     </View>
     {error && <Text style={{ ...text, color: p.warn }}>{copy(lang, 'routeLoadError')}</Text>}
     <Text style={{ ...text, color: p.textPrimary, fontSize: 22 }}>{copy(lang, 'routeCount', { count: route.stops.length })}</Text>
     <ScrollView ref={list} nestedScrollEnabled style={{ maxHeight: 420, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, backgroundColor: p.surface }}>
       {route.stops.map((stop, index) => <View key={stop.id} onLayout={event => { positions.current[stop.id] = event.nativeEvent.layout.y; }} style={{ borderBottomWidth: 1, borderColor: p.border, padding: 16, gap: 12, backgroundColor: selectedId === stop.id ? p.surfaceRaised : p.surface }}>
-        <View pointerEvents="none" accessible={false} style={{ position: 'absolute', left: 24, top: 0, bottom: 0, width: 16 }}>
+        <View accessible={false} style={{ pointerEvents: 'none', position: 'absolute', left: 24, top: 0, bottom: 0, width: 16 }}>
           {index > 0 && <View style={{ position: 'absolute', left: 7, top: 0, height: 38, width: 2, backgroundColor: p.accent }} />}
           {index < route.stops.length - 1 && <View style={{ position: 'absolute', left: 7, top: 38, bottom: -1, width: 2, backgroundColor: p.accent }} />}
           <View style={{ position: 'absolute', left: 5, top: 35, width: 6, height: 6, borderRadius: 3, backgroundColor: selectedId === stop.id ? p.accent : p.textSecondary }} />
