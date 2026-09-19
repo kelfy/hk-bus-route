@@ -48,6 +48,7 @@ export const en: Record<keyof typeof tc, string> = {
   appRouteMapDemo: 'View full route map demo',
   appRouteUnavailable: 'Stop sequences have not been imported for this route. Try 1A outbound, Citybus 1, or A11 inbound.',
   appNearbyHint: 'Pan or zoom to browse stops. Select a marker or a stop name below for arrivals.',
+  appNearbySearch: 'Search map stops',
   appNearbyAll: 'Hong Kong',
   appNearbyVisible: 'Stops in the current map area: {count}',
   appNearbyList: 'Stops on map · showing up to 20',

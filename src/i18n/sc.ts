@@ -48,6 +48,7 @@ export const sc: Record<keyof typeof tc, string> = {
   appRouteMapDemo: '查看全线地图 demo',
   appRouteUnavailable: '此路线的站点次序尚未导入；请先试 1A 去程、城巴 1 号或 A11 回程。',
   appNearbyHint: '拖动或缩放地图浏览站点；点标记或下方站名查看到站数据。',
+  appNearbySearch: '搜索地图站点',
   appNearbyAll: '全港',
   appNearbyVisible: '当前地图范围内：{count} 个站点',
   appNearbyList: '地图内站点 · 最多列出 20 个',

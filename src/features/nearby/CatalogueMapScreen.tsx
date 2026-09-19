@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { router } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 import { stopsInBounds, type Bounds } from '../../data/adapters/mapStops';
 import { toGeoJSON, type MapStop } from '../../domain/mapStops';
 import { groupEtas } from '../../domain/eta';
+import { search } from '../../domain/search';
 import { attribution } from '../../i18n/attribution';
 import { copy } from '../../i18n';
 import { OperatorChip } from '../../ui/OperatorChip';
@@ -24,12 +25,16 @@ const central = { longitude: 114.1588, latitude: 22.2819 };
 export function CatalogueMapScreen() {
   const catalogue = useCatalogue(); const lang = useAppStore(state => state.lang); const p = usePalette();
   const stops = useMemo(() => catalogueMapStops(catalogue.snapshot), [catalogue.snapshot]); const data = useMemo(() => toGeoJSON(stops), [stops]);
-  const [bounds, setBounds] = useState<Bounds | null>(null); const [selectedId, setSelectedId] = useState<string>(); const [camera, setCamera] = useState(hongKong); const [error, setError] = useState(false); const [ready, setReady] = useState(false);
+  const [bounds, setBounds] = useState<Bounds | null>(null); const [selectedId, setSelectedId] = useState<string>(); const [camera, setCamera] = useState(hongKong); const [error, setError] = useState(false); const [ready, setReady] = useState(false); const [query, setQuery] = useState('');
   const visible = useMemo(() => bounds ? stopsInBounds(stops, bounds) : [], [bounds, stops]); const selected = catalogue.stops.find(stop => stop.id === selectedId);
+  const matches = useMemo(() => query.trim() ? search(query, catalogue.index, 1_000).filter(result => result.kind === 'stop').slice(0, 8) : [], [catalogue.index, query]);
   const focus = (stop: MapStop) => { setSelectedId(stop.id); setCamera(current => ({ longitude: stop.longitude, latitude: stop.latitude, zoom: 16, revision: current.revision + 1 })); };
   const move = (longitude: number, latitude: number, zoom: number) => { setSelectedId(undefined); setCamera(current => ({ longitude, latitude, zoom, revision: current.revision + 1 })); };
   return <AppPage title={copy(lang, 'demoNearby')} back={false}>
     <AppText size={13} muted>{copy(lang, 'appNearbyHint')}</AppText>
+    <TextInput testID="nearby-search-input" accessibilityLabel={copy(lang, 'appNearbySearch')} placeholder={copy(lang, 'appNearbySearch')} placeholderTextColor={p.textSecondary} value={query} onChangeText={setQuery} autoCapitalize="none" style={{ minHeight: 52, backgroundColor: p.surface, color: p.textPrimary, borderWidth: 1, borderColor: p.border, borderRadius: 10, padding: 16, fontSize: 17 }} />
+    {!!query.trim() && !matches.length && <AppText muted>{copy(lang, 'demoNoResults')}</AppText>}
+    {!!matches.length && <View style={{ gap: 8 }}>{matches.map(result => <AppButton testID={`nearby-search-result-${result.id}`} key={result.id} onPress={() => focus(stops.find(stop => stop.id === result.id)!)}><View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}><View style={{ flex: 1 }}><AppText>{result.stop.name[lang]}</AppText></View><OperatorChip operator={result.stop.operator} /></View></AppButton>)}</View>}
     <View style={{ flexDirection: 'row', gap: 12 }}><AppButton testID="nearby-show-hong-kong" onPress={() => move(hongKong.longitude, hongKong.latitude, hongKong.zoom)}><AppText size={13}>{copy(lang, 'appNearbyAll')}</AppText></AppButton><AppButton testID="nearby-show-central" onPress={() => move(central.longitude, central.latitude, 15)}><AppText size={13}>{copy(lang, 'mapCentral')}</AppText></AppButton></View>
     <View testID="nearby-map" style={{ height: 420, borderRadius: radius.card, borderWidth: 1, borderColor: p.border, overflow: 'hidden', backgroundColor: p.surfaceRaised }}>
       <StopMap data={data} cluster zoomInLabel={copy(lang, 'mapZoomIn')} zoomOutLabel={copy(lang, 'mapZoomOut')} camera={camera} onSelect={setSelectedId} onBounds={setBounds} onError={() => setError(true)} onReady={() => { setReady(true); setError(false); }} accessibilityLabel={copy(lang, 'demoNearby')} nativeMessage={copy(lang, 'mapNative')} />
